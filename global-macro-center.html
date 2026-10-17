@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球宏观研究中心 · Global Macro Research Center</title>
+<meta name="description" content="SAC 宏观系列课程知识中枢：13 门券商宏观研究框架课程的理论体系、分析框架、研究方法、核心观点与投资理念全景汇总。">
+<style>
+/* ============================================================
+   全球宏观研究中心 · Design System
+   宣纸底 · 青绿墨 · 等宽数据 · 研究台风格
+   ============================================================ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#eef4f1;
+  --bg-deep:#e6efe9;
+  --surface:rgba(255,255,255,0.74);
+  --surface-solid:#f8fbfa;
+  --elevated:#ffffff;
+
+  --teal:#1f7a6b;
+  --teal-bright:#12866f;
+  --slate:#3d6f8e;
+  --violet:#4a7fa5;
+  --gold:#b0703a;
+  --cyan:#2fa39b;
+  --rose:#b4555c;
+
+  --ink:#172723;
+  --ink-2:#41534e;
+  --ink-3:#71837e;
+  --ink-4:#9aa9a4;
+
+  --line:rgba(23,72,64,0.13);
+  --line-soft:rgba(23,72,64,0.07);
+  --line-strong:rgba(31,122,107,0.34);
+
+  --radius:16px;
+  --radius-sm:10px;
+  --maxw:1280px;
+
+  --mono:'JetBrains Mono','SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC','PingFang SC',sans-serif;
+
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+  --ease-out:cubic-bezier(0.16,1,0.3,1);
+  --tr:all .45s var(--ease);
+  --tr-fast:all .22s var(--ease-out);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.72;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(31,122,107,0.18);color:var(--ink)}
+
+/* ---------- 背景层 ---------- */
+#macro-net{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg-grid{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(61,111,142,.035) 1px,transparent 1px);
+  background-size:60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse 78% 62% at 50% 32%,#000 0%,transparent 82%);
+  mask-image:radial-gradient(ellipse 78% 62% at 50% 32%,#000 0%,transparent 82%);
+}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(92px)}
+.orb-a{top:0;left:-8%;width:540px;height:540px;background:radial-gradient(circle,var(--cyan),transparent 70%);opacity:.10}
+.orb-b{top:26%;right:-10%;width:580px;height:580px;background:radial-gradient(circle,var(--slate),transparent 70%);opacity:.09}
+.orb-c{bottom:-6%;left:26%;width:560px;height:560px;background:radial-gradient(circle,var(--gold),transparent 70%);opacity:.11}
+
+.wrap{position:relative;z-index:2}
+
+/* ---------- 进度条 ---------- */
+.progress{
+  position:fixed;top:0;left:0;height:2.5px;width:0;z-index:200;
+  background:linear-gradient(90deg,var(--teal),var(--slate),var(--gold));
+  transition:width .1s linear;
+}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,250,248,0.86);
+  backdrop-filter:blur(28px) saturate(1.5);
+  -webkit-backdrop-filter:blur(28px) saturate(1.5);
+  border-bottom:1px solid var(--line);
+  transition:var(--tr-fast);
+}
+.nav.scrolled{background:rgba(246,250,248,0.97);border-bottom-color:var(--line-strong)}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.2px}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--teal),var(--slate));
+  color:#fff;font-size:14px;font-weight:900;font-family:var(--mono);
+  box-shadow:0 3px 12px rgba(31,122,107,.26);
+}
+.brand-text{
+  background:linear-gradient(135deg,var(--teal),var(--slate),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:4px;list-style:none;align-items:center;flex-wrap:wrap}
+.nav-links a{
+  display:block;color:var(--ink-2);text-decoration:none;font-size:13px;font-weight:500;
+  padding:6px 11px;border-radius:8px;transition:var(--tr-fast);white-space:nowrap;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(31,122,107,.09)}
+.nav-links a.active{color:var(--teal);background:rgba(31,122,107,.11);font-weight:600}
+.nav-cta{
+  padding:7px 16px;border-radius:9px;font-size:12.5px;font-weight:600;color:#fff!important;
+  background:linear-gradient(135deg,var(--teal),var(--violet));
+  box-shadow:0 3px 12px rgba(31,122,107,.24);
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(31,122,107,.34)}
+
+/* ---------- Hero ---------- */
+.hero{max-width:var(--maxw);margin:0 auto;padding:104px 26px 56px;text-align:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 16px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.4px;
+  font-family:var(--mono);color:var(--teal);
+  background:rgba(255,255,255,.72);border:1px solid var(--line-strong);
+  box-shadow:0 2px 14px rgba(23,72,64,.07);
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 0 rgba(18,134,111,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(18,134,111,.45)}70%{box-shadow:0 0 0 11px rgba(18,134,111,0)}100%{box-shadow:0 0 0 0 rgba(18,134,111,0)}}
+
+h1.hero-title{
+  margin:26px 0 8px;font-size:clamp(34px,5.4vw,60px);line-height:1.12;font-weight:800;letter-spacing:-1.4px;
+}
+h1.hero-title .grad{
+  background:linear-gradient(120deg,var(--teal) 0%,var(--slate) 46%,var(--gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:var(--mono);font-size:13px;letter-spacing:2.6px;text-transform:uppercase;
+  color:var(--ink-3);margin-bottom:16px;
+}
+.hero-desc{
+  max-width:760px;margin:0 auto;color:var(--ink-2);font-size:16.5px;line-height:1.85;
+}
+.hero-desc b{color:var(--teal);font-weight:600}
+.hero-line{
+  width:120px;height:2px;margin:34px auto 0;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+}
+
+/* Hero 指标 */
+.metrics{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px 10px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;
+}
+.metric{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;text-align:center;backdrop-filter:blur(14px);
+  box-shadow:0 4px 22px rgba(23,72,64,.05);transition:var(--tr);
+}
+.metric:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 10px 30px rgba(23,72,64,.09)}
+.metric-num{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--teal);line-height:1.1;letter-spacing:-1px}
+.metric-num .unit{font-size:15px;color:var(--ink-3);font-weight:500;margin-left:2px}
+.metric-label{font-size:12.5px;color:var(--ink-3);margin-top:6px;letter-spacing:.3px}
+
+/* ---------- 区块 ---------- */
+.section{max-width:var(--maxw);margin:0 auto;padding:76px 26px 8px;scroll-margin-top:80px}
+.section-head{margin-bottom:34px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--teal);
+}
+.eyebrow .bar{width:26px;height:2px;background:var(--teal);border-radius:2px}
+.section-head h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.7px;margin:12px 0 8px}
+.section-head h2 .accent{
+  background:linear-gradient(120deg,var(--teal),var(--slate));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-head p{color:var(--ink-2);font-size:15px;max-width:820px}
+
+/* ---------- 玻璃卡 ---------- */
+.glass{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 4px 24px rgba(23,72,64,.05);
+}
+
+/* ---------- 研究操作系统总纲 ---------- */
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:6px}
+.os-layer{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px 20px;transition:var(--tr);overflow:hidden;
+}
+.os-layer::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--slate));
+  opacity:.55;transition:var(--tr);
+}
+.os-layer:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 12px 32px rgba(23,72,64,.10)}
+.os-layer:hover::before{opacity:1}
+.os-step{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1.6px}
+.os-layer h3{font-size:17px;font-weight:700;margin:8px 0 10px;letter-spacing:-.2px}
+.os-layer ul{list-style:none}
+.os-layer li{
+  font-size:13.4px;color:var(--ink-2);padding:5px 0 5px 15px;position:relative;line-height:1.6;
+}
+.os-layer li::before{
+  content:'';position:absolute;left:0;top:12px;width:5px;height:5px;border-radius:50%;background:var(--cyan);opacity:.7;
+}
+.os-arrow{
+  display:flex;align-items:center;justify-content:center;color:var(--ink-4);
+  font-family:var(--mono);font-size:18px;
+}
+@media(max-width:900px){.os-arrow{display:none}}
+
+/* ---------- 对比矩阵 ---------- */
+.matrix-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+table.matrix{border-collapse:collapse;width:100%;min-width:940px;font-size:13.3px}
+table.matrix thead th{
+  position:sticky;top:0;background:rgba(240,247,244,.96);backdrop-filter:blur(10px);
+  text-align:left;padding:14px 16px;font-weight:700;font-size:12px;letter-spacing:.9px;
+  color:var(--teal);border-bottom:1px solid var(--line);white-space:nowrap;
+  font-family:var(--mono);text-transform:uppercase;
+}
+table.matrix td{padding:14px 16px;border-bottom:1px solid var(--line-soft);color:var(--ink-2);vertical-align:top;line-height:1.65}
+table.matrix tbody tr{transition:var(--tr-fast)}
+table.matrix tbody tr:hover{background:rgba(31,122,107,.045)}
+table.matrix tbody tr:last-child td{border-bottom:none}
+table.matrix td.org{font-weight:700;color:var(--ink);white-space:nowrap}
+table.matrix td .tag{
+  display:inline-block;font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:5px;
+  background:rgba(31,122,107,.10);color:var(--teal);margin:2px 3px 2px 0;
+}
+.num{font-family:var(--mono);color:var(--teal);font-weight:600}
+
+/* ---------- 课程区控制条 ---------- */
+.controls{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:14px;border-radius:var(--radius);border:1px solid var(--line);
+  background:var(--surface);margin-bottom:18px;
+  backdrop-filter:blur(14px);
+}
+.search-box{position:relative;flex:1;min-width:200px}
+.search-box input{
+  width:100%;padding:9px 34px 9px 34px;border-radius:9px;font-size:13.5px;
+  border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--ink);
+  font-family:var(--sans);transition:var(--tr-fast);
+}
+.search-box input:focus{outline:none;border-color:var(--line-strong);box-shadow:0 0 0 3px rgba(31,122,107,.10)}
+.search-box .icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-4);font-size:13px}
+.search-box .kbd{
+  position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:10px;color:var(--ink-4);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:rgba(255,255,255,.7);
+}
+.chip{
+  font-size:12.5px;padding:6px 13px;border-radius:999px;cursor:pointer;user-select:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.6);color:var(--ink-2);
+  transition:var(--tr-fast);white-space:nowrap;
+}
+.chip:hover{border-color:var(--line-strong);color:var(--ink)}
+.chip.on{background:linear-gradient(135deg,var(--teal),var(--violet));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(31,122,107,.22)}
+.btn-ghost{
+  font-size:12.5px;padding:6px 13px;border-radius:9px;cursor:pointer;
+  border:1px dashed var(--line-strong);background:transparent;color:var(--teal);
+  font-family:var(--mono);transition:var(--tr-fast);
+}
+.btn-ghost:hover{background:rgba(31,122,107,.07)}
+.count{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-left:auto}
+.count b{color:var(--teal)}
+
+/* ---------- 课程卡片 ---------- */
+.courses{display:grid;gap:14px}
+.course{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:var(--tr);backdrop-filter:blur(14px);
+  box-shadow:0 3px 18px rgba(23,72,64,.045);
+}
+.course:hover{border-color:var(--line-strong);box-shadow:0 10px 30px rgba(23,72,64,.09)}
+.course.open{border-color:var(--line-strong);box-shadow:0 14px 40px rgba(23,72,64,.11)}
+.course-head{
+  display:flex;align-items:flex-start;gap:16px;padding:20px 22px;cursor:pointer;
+  transition:var(--tr-fast);position:relative;
+}
+.course-head:hover{background:rgba(31,122,107,.035)}
+.course-idx{
+  flex:0 0 auto;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:14px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--teal),var(--slate));
+  box-shadow:0 3px 10px rgba(31,122,107,.22);
+}
+.course-title-wrap{flex:1;min-width:0}
+.course-title{font-size:16.5px;font-weight:700;letter-spacing:-.2px;line-height:1.4}
+.course-meta{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:3px;letter-spacing:.2px}
+.course-thesis{font-size:13.6px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.course-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.ctag{
+  font-family:var(--mono);font-size:10.5px;padding:2.5px 8px;border-radius:5px;
+  background:rgba(61,111,142,.10);color:var(--slate);
+}
+.ctag.t0{background:rgba(31,122,107,.11);color:var(--teal)}
+.ctag.t1{background:rgba(176,112,58,.12);color:var(--gold)}
+.ctag.t2{background:rgba(180,85,92,.10);color:var(--rose)}
+.course-toggle{
+  flex:0 0 auto;color:var(--ink-4);font-size:18px;transition:var(--tr-fast);
+  width:28px;height:28px;display:grid;place-items:center;border-radius:7px;
+}
+.course.open .course-toggle{transform:rotate(45deg);color:var(--teal)}
+.course-head:hover .course-toggle{background:rgba(31,122,107,.08);color:var(--teal)}
+
+.course-body{display:none;padding:0 22px 24px;border-top:1px solid var(--line-soft)}
+.course.open .course-body{display:block;animation:slideDown .38s var(--ease-out)}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:20px}
+.block{background:rgba(255,255,255,.62);border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:16px 18px}
+.block h4{
+  font-family:var(--mono);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:11px;display:flex;align-items:center;gap:8px;
+}
+.block h4::after{content:'';flex:1;height:1px;background:var(--line-soft)}
+.block ul{list-style:none}
+.block li{font-size:13.5px;color:var(--ink-2);padding:5px 0 5px 16px;position:relative;line-height:1.68}
+.block li::before{content:'▸';position:absolute;left:0;color:var(--cyan);font-size:11px;top:6px}
+.block li b,.block li strong{color:var(--teal);font-weight:600}
+.block li .k{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:600}
+
+/* 框架链 */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chain-node{
+  font-size:12.6px;padding:5px 10px;border-radius:7px;line-height:1.45;
+  background:rgba(31,122,107,.075);border:1px solid var(--line-soft);color:var(--ink);
+}
+.chain-node.hi{background:linear-gradient(135deg,rgba(31,122,107,.16),rgba(61,111,142,.14));border-color:var(--line-strong);font-weight:600}
+.chain-arrow{color:var(--ink-4);font-family:var(--mono);font-size:11px}
+
+/* 金句 */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:20px}
+.quote{
+  position:relative;padding:16px 18px 16px 44px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.62);border:1px solid var(--line-soft);
+  font-size:13.8px;color:var(--ink-2);line-height:1.7;font-style:italic;
+}
+.quote::before{
+  content:'"';position:absolute;left:14px;top:8px;font-size:30px;
+  color:var(--teal);opacity:.35;font-family:Georgia,serif;line-height:1;
+}
+
+/* ---------- 工具箱 ---------- */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tool{padding:22px 20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);transition:var(--tr)}
+.tool:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 12px 30px rgba(23,72,64,.09)}
+.tool-icon{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;margin-bottom:13px;
+  background:linear-gradient(135deg,rgba(31,122,107,.14),rgba(61,111,142,.12));border:1px solid var(--line-soft);
+}
+.tool h3{font-size:15.5px;font-weight:700;margin-bottom:10px}
+.tool ul{list-style:none}
+.tool li{font-size:13.2px;color:var(--ink-2);padding:4px 0 4px 15px;position:relative;line-height:1.6}
+.tool li::before{content:'·';position:absolute;left:3px;color:var(--cyan);font-weight:700}
+.tool li code{
+  font-family:var(--mono);font-size:12px;background:rgba(31,122,107,.09);
+  color:var(--teal);padding:1px 5px;border-radius:4px;
+}
+
+/* ---------- 配置罗盘（SVG 区） ---------- */
+.compass{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch;
+}
+@media(max-width:900px){.compass{grid-template-columns:1fr}}
+.compass-box{padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.compass-box h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
+.compass-box .hint{font-size:12.5px;color:var(--ink-3);margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+
+/* ---------- 金句墙 ---------- */
+.wall{columns:3;column-gap:14px}
+@media(max-width:1000px){.wall{columns:2}}
+@media(max-width:640px){.wall{columns:1}}
+.wall-item{
+  break-inside:avoid;margin-bottom:14px;padding:18px 20px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);transition:var(--tr);
+}
+.wall-item:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 10px 26px rgba(23,72,64,.09)}
+.wall-text{font-size:14.2px;color:var(--ink);line-height:1.75;font-style:italic}
+.wall-src{font-family:var(--mono);font-size:11px;color:var(--ink-4);margin-top:10px;letter-spacing:.3px}
+
+/* ---------- 尾注 ---------- */
+.note{
+  margin-top:26px;padding:16px 18px;border-radius:var(--radius-sm);
+  border:1px dashed var(--line-strong);background:rgba(176,112,58,.05);
+  font-size:12.8px;color:var(--ink-2);line-height:1.7;
+}
+.note b{color:var(--gold)}
+
+footer.foot{
+  margin-top:80px;padding:44px 26px 54px;text-align:center;
+  border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(230,239,233,.7));
+}
+.foot-brand{font-weight:800;font-size:15px;letter-spacing:-.2px}
+.foot-text{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);margin-top:8px;letter-spacing:.5px}
+.foot-links{margin-top:16px;display:flex;gap:18px;justify-content:center}
+.foot-links a{color:var(--teal);text-decoration:none;font-size:13px;transition:var(--tr-fast)}
+.foot-links a:hover{color:var(--slate)}
+
+/* ---------- 回到顶部 ---------- */
+.top-btn{
+  position:fixed;right:22px;bottom:22px;z-index:120;width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;cursor:pointer;color:#fff;font-size:16px;
+  background:linear-gradient(135deg,var(--teal),var(--violet));
+  box-shadow:0 6px 20px rgba(31,122,107,.28);
+  opacity:0;pointer-events:none;transition:var(--tr);border:none;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{transform:translateY(-3px)}
+
+/* ---------- 动效 ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:820px){
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;
+    background:rgba(246,250,248,.98);border-bottom:1px solid var(--line);padding:10px 16px;gap:2px;
+    backdrop-filter:blur(20px);
+  }
+  .nav-toggle{display:flex}
+  .hero{padding:72px 20px 40px}
+  .section{padding:56px 20px 8px}
+  .metrics,.controls{padding-left:20px;padding-right:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+body.embedded .nav{display:none}
+body.embedded .hero{padding-top:72px}
+body.embedded .section{scroll-margin-top:0}
+
+</style>
+</head>
+<body>
+
+<canvas id="macro-net"></canvas>
+<div class="bg-grid"></div>
+<div class="orb orb-a"></div>
+<div class="orb orb-b"></div>
+<div class="orb orb-c"></div>
+<div class="progress" id="progress"></div>
+
+<div class="wrap">
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <span class="brand">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">全球宏观研究中心</span>
+    </span>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#os">研究总纲</a></li>
+      <li><a href="#matrix">框架矩阵</a></li>
+      <li><a href="#courses">课程全景</a></li>
+      <li><a href="#toolbox">方法工具箱</a></li>
+      <li><a href="#allocation">配置理念</a></li>
+      <li><a href="#quotes">金句墙</a></li>
+      <li><a href="index.html" class="nav-cta">返回主站</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-badge"><span class="pulse"></span>SAC 宏观系列课程 · 知识体系中枢</div>
+  <h1 class="hero-title"><span class="grad">全球宏观研究中心</span></h1>
+  <div class="hero-sub">Global Macro Research Center</div>
+  <p class="hero-desc">
+    以 <b>13 门券商宏观研究框架课程</b>、<b>500+ 页课件</b> 为底稿，重构卖方宏观研究的完整方法论：
+    从<b>理论谱系</b>到<b>分析框架</b>，从<b>高频指标构造</b>到<b>预期差定价</b>，从<b>政策传导链条</b>到<b>大类资产配置</b>。
+    这不是课程笔记的堆砌，而是一台可复用的宏观研究机器。
+  </p>
+  <div class="hero-line"></div>
+</header>
+
+<section class="metrics" aria-label="课程规模">
+  <div class="metric"><div class="metric-num" data-count="13">0</div><div class="metric-label">门核心课程</div></div>
+  <div class="metric"><div class="metric-num" data-count="502">0</div><div class="metric-label">页课件解构</div></div>
+  <div class="metric"><div class="metric-num" data-count="10">0</div><div class="metric-label">家研究机构</div></div>
+  <div class="metric"><div class="metric-num" data-count="5">0</div><div class="metric-label">层研究范式</div></div>
+  <div class="metric"><div class="metric-num" data-count="60" data-suffix="+">0</div><div class="metric-label">个可跟踪指标</div></div>
+</section>
+
+<!-- ==================== 研究操作系统 ==================== -->
+<section class="section" id="os">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>THE OPERATING SYSTEM</span>
+    <h2>宏观研究的<span class="accent">五层操作系统</span></h2>
+    <p>把 13 门课拆散重组后得到的统一工作流：任何一次宏观判断，都应能在这条流水线上被定位、被复现、被证伪。</p>
+  </div>
+
+  <div class="os-grid">
+    <div class="os-layer reveal">
+      <div class="os-step">LAYER 01</div>
+      <h3>理论谱系</h3>
+      <ul>
+        <li>货币中性 / 非中性（MV=PQ vs 流动性偏好）</li>
+        <li>金融抑制与金融深化（麦金农 · 肖）</li>
+        <li>内生增长与工程师红利</li>
+        <li>IS-MP / AD-AS 与财政乘数</li>
+        <li>金融周期 15–20 年 vs 经济周期 1–8 年</li>
+      </ul>
+    </div>
+    <div class="os-layer reveal">
+      <div class="os-step">LAYER 02</div>
+      <h3>分析框架</h3>
+      <ul>
+        <li>政策 → 传导 → 目标（申万宏源）</li>
+        <li>增长 / 通胀 / 流动性三块（中金）</li>
+        <li>预期差定价与信贷脉冲（大类资产配置）</li>
+        <li>数量 → 质量 → 两路径（十四五规划）</li>
+        <li>GVC 参与度与先立后破（逆全球化）</li>
+      </ul>
+    </div>
+    <div class="os-layer reveal">
+      <div class="os-step">LAYER 03</div>
+      <h3>数据与指标</h3>
+      <ul>
+        <li>高频合成：CMI（25 项）· 30 维活动指数</li>
+        <li>三黑一色拟合 PPI · 猪油定 CPI</li>
+        <li>准 M2 · 金融条件指数 · 财政脉冲</li>
+        <li>名义 vs 实际：平减指数为第一道分水岭</li>
+        <li>口径意识：赤字率 / 社融 / 四本账</li>
+      </ul>
+    </div>
+    <div class="os-layer reveal">
+      <div class="os-step">LAYER 04</div>
+      <h3>研究方法</h3>
+      <ul>
+        <li>高频拟合低频 + 结构分解 + 历史类比</li>
+        <li>领先滞后相关：信贷脉冲领先商品 10 个月</li>
+        <li>一致预期差：实际值 − Wind 预期</li>
+        <li>国际比较：美日韩利率市场化 16/19/16 年</li>
+        <li>文本层级解读：建议 → 纲要 → 专栏 → 专项</li>
+      </ul>
+    </div>
+    <div class="os-layer reveal">
+      <div class="os-step">LAYER 05</div>
+      <h3>投资决策</h3>
+      <ul>
+        <li>增长定方向 · 通胀定节奏 · 脉冲定拐点</li>
+        <li>风险溢价定赔率（沪深300 准确度 76.3%）</li>
+        <li>股债商汇四类资产各有宏观锚</li>
+        <li>财政乘数周期不对称决定仓位弹性</li>
+        <li>约束性指标密集处即产业配置处</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <b>使用说明：</b>五层不是并列的知识模块，而是有严格先后依赖的流水线——理论决定你看见什么变量，框架决定变量如何连接，
+    数据决定连接能否被观测，方法决定观测能否外推，决策则要求前面四层全部可证伪。
+    任何跳过第 3 层（数据与口径）直接给结论的判断，在实盘中等价于没有判断。
+  </div>
+</section>
+
+<!-- ==================== 框架矩阵 ==================== -->
+<section class="section" id="matrix">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>FRAMEWORK MATRIX</span>
+    <h2>卖方宏观框架<span class="accent">对照矩阵</span></h2>
+    <p>同样是"看宏观"，各家切入的变量、领先指标与落地结论并不相同。横向对比才能看清方法论的分歧点在哪里。</p>
+  </div>
+
+  <div class="matrix-scroll reveal">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>机构 / 课程</th><th>底层理论</th><th>核心分析框架</th><th>标志性领先指标</th><th>配置结论</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="org">中金公司<span class="tag">宏观</span></td>
+          <td>货币非中性 · 金融周期 · 内生/外生货币</td>
+          <td>增长 / 通胀 / 流动性三块 × 供给需求、总量结构、金融实体三视角</td>
+          <td>中金月度景气指数 <span class="num">CMI</span>（25 项高频）· 地价领先 Shibor <span class="num">2–9</span> 个月</td>
+          <td>金融周期下半场：紧信用、松货币、宽财政；实体资产优于金融资产</td>
+        </tr>
+        <tr>
+          <td class="org">中金 · 大类资产配置</td>
+          <td>预期差定价 · 美林时钟中国修正</td>
+          <td>活动指数 → 分资产回归反推隐含增长 → 预期差 → 配置</td>
+          <td>信贷脉冲领先商品 <span class="num">10</span> 个月 / 盈利 <span class="num">12</span> 个月 · 风险溢价准确度 <span class="num">76.3%</span></td>
+          <td>股票机会大于风险 · 债券中性 · 商品低配</td>
+        </tr>
+        <tr>
+          <td class="org">申万宏源<span class="tag">秦泰</span></td>
+          <td>制造业高级化 · 可贸易品实体锚</td>
+          <td>政策 → 传导 → 目标；PPI 双主线（石化链 / 煤冶链）</td>
+          <td>住宅竣工领先汽车家电零售 <span class="num">6</span> 个月 · 集装箱运价映射出口</td>
+          <td>长期聚焦先进制造与双循环；债市震荡；地产"不下滑太多即好消息"</td>
+        </tr>
+        <tr>
+          <td class="org">华泰证券</td>
+          <td>M2 与社融一体两面 · 金融条件领先论</td>
+          <td>货币创造拆解 → 广义财政还原 → 金融条件 → 名义 GDP</td>
+          <td>准 M2 <span class="num">7.7%</span> · 金融条件指数 <span class="num">99.1</span> · 财政存款同比</td>
+          <td>利率下行是趋势判断；M1 回升对应股市上行周期</td>
+        </tr>
+        <tr>
+          <td class="org">国泰君安<span class="tag">黄汝南</span></td>
+          <td>IS-MP / AD-AS · 金融加速器</td>
+          <td>工具 → 操作目标 → 中介目标 → 六条传导渠道 → 实体与资产价格</td>
+          <td>财政乘数 <span class="num">1/(0.64r+0.71)</span> · 5Y LPR−MLF 利差 · 结构性工具占比 <span class="num">16.8%</span></td>
+          <td>"三看"确认宽信用；宏观审慎压制处即资金流出方向</td>
+        </tr>
+        <tr>
+          <td class="org">中信证券</td>
+          <td>中美双引擎 · 先立后破 · GVC 区域化</td>
+          <td>全球增量拆分 → 中美政策周期分化 → 后地产慢周期 → 出海三模式</td>
+          <td>新增社融 12 个月累计同比 · 美债 <span class="num">2Y-10Y</span> 倒挂 · 中美金价隐含汇率</td>
+          <td>全球核心资产 = 美国科技 + 中国制造；居民存款再配置是长逻辑</td>
+        </tr>
+        <tr>
+          <td class="org">广发证券<span class="tag">蔡俊韬</span></td>
+          <td>规划—经济—资本市场映射 · 工程师红利</td>
+          <td>十三五完成度 → 十四五目标 → 五大政策方向 → 产业清单</td>
+          <td>规划指标完成度矩阵 · 直接融资占比 · 房产占居民资产比重</td>
+          <td>权益战略超配；沿自主可控 / 数字经济 / 绿色经济配置；大投行+大资管</td>
+        </tr>
+        <tr>
+          <td class="org">方正证券</td>
+          <td>名义 vs 实际 · 口径意识</td>
+          <td>指标（GDP/CPI/PPI/PMI）→ 政策（财政/货币）→ 形势</td>
+          <td>三黑一色拟合 PPI · 生产资料价格周频 · PMI 出厂价格</td>
+          <td>股票看 PMI 与预期差 · 债券看名义增速 · 商品看 PPI · 汇率看中美利差</td>
+        </tr>
+        <tr>
+          <td class="org">南华期货 / 郑商所</td>
+          <td>商品三重属性 · 美林时钟四象限</td>
+          <td>宏观背景 → 股债失效 → 商品第三支柱 → 三条落地路径</td>
+          <td>南华综合 vs 中债相关 <span class="num">−10.77%</span> · 20 日波动率 · 升贴水结构</td>
+          <td>商品低相关分散风险；全天候在增长+通胀象限配商品</td>
+        </tr>
+        <tr>
+          <td class="org">社科院<span class="tag">肖立晟</span></td>
+          <td>三新总纲 · 数量转质量</td>
+          <td>目标 → 指标（专栏1，20 项）→ 任务 → 专栏产业地图</td>
+          <td>约束性指标分布（民生 7 / 绿色 5 / 安全 2）· 基础研究占比 <span class="num">8%</span></td>
+          <td>专栏 2 即配置清单；五年规划主题投资有三段时序</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note reveal">
+    <b>分歧点提示：</b>同样是 2023–2024 年的中国 macro，中金看到"金融周期下半场 + 外生货币"，
+    申万宏源看到"制造业高级化的第三轮转型"，中信看到"后地产慢周期 + 先立后破"，华泰看到"金融条件领先但宽信用堵塞"。
+    四者并不矛盾——差异来自观测层次：金融周期（15–20 年）／产业转型（10 年）／地产去杠杆（5 年）／货币传导（1–2 年）。
+    <b>做配置时先声明自己站在哪一层，否则不同层的结论互相打架。</b>
+  </div>
+</section>
+
+<!-- ==================== 课程全景 ==================== -->
+<section class="section" id="courses">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>COURSE ARCHIVE</span>
+    <h2>13 门课程<span class="accent">全景拆解</span></h2>
+    <p>每张卡片 = 一门课的压缩内核：定位、理论、框架链、研究方法、核心观点、投资理念、金句。点击展开，按机构或主题筛选。</p>
+  </div>
+
+  <div class="controls reveal">
+    <div class="search-box">
+      <span class="icon">⌕</span>
+      <input type="text" id="search" placeholder="搜索课程、指标、观点关键词…" autocomplete="off">
+      <span class="kbd">/</span>
+    </div>
+    <div class="chip on" data-filter="theme" data-value="all">全部主题</div>
+    <div class="chip" data-filter="theme" data-value="框架方法论">框架方法论</div>
+    <div class="chip" data-filter="theme" data-value="货币与财政">货币与财政</div>
+    <div class="chip" data-filter="theme" data-value="资产配置">资产配置</div>
+    <div class="chip" data-filter="theme" data-value="海外与全球">海外与全球</div>
+    <div class="chip" data-filter="theme" data-value="产业与规划">产业与规划</div>
+    <button class="btn-ghost" id="expandAll">展开全部</button>
+    <span class="count">显示 <b id="shown">13</b> / 13</span>
+  </div>
+
+  <div class="courses" id="courseList"></div>
+</section>
+
+<!-- ==================== 方法工具箱 ==================== -->
+<section class="section" id="toolbox">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>RESEARCH TOOLBOX</span>
+    <h2>研究方法<span class="accent">工具箱</span></h2>
+    <p>把各门课里散落的技术动作归并成可执行的清单：数据来源、指标构造、预测抢跑、口径校准。</p>
+  </div>
+
+  <div class="tools">
+    <div class="tool reveal">
+      <div class="tool-icon">🗂</div>
+      <h3>数据来源清单</h3>
+      <ul>
+        <li>国内：国家统计局、人民银行、财政部、外汇交易中心</li>
+        <li>商业库：Wind（宏观/价格/金融市场/社融/一致预期）、CEIC、Bloomberg、Haver、Macrobond</li>
+        <li>国际：BLS、Cleveland Fed、亚特兰大联储、CBO、CPB、WDI、ADB、IMF Macroprudential DB</li>
+        <li>产业侧：Mysteel 建材成交、300 城土地交易、乘联会、CCFI/BDI、Zillow / CoreLogic</li>
+        <li>文本源：五年规划纲要及专栏、两会预算报告、FOMC 声明与 SEP、中央经济工作会议通稿</li>
+      </ul>
+    </div>
+
+    <div class="tool reveal">
+      <div class="tool-icon">📅</div>
+      <h3>研究日历</h3>
+      <ul>
+        <li>季后约 <code>15</code> 日：GDP 与分行业生产法数据</li>
+        <li>每月 <code>9–10</code> 日：CPI / PPI</li>
+        <li>每月末：PMI（制造业 31 行业 3000 家 / 非制造业 37 行业 4000 家）</li>
+        <li>每月 <code>10–15</code> 日：社融与信贷结构；<code>27</code> 日左右工业企业利润</li>
+        <li>美国：非农（月度首个周五）、初请（每周四）、ADP（非农前 2 天）、FOMC 纪要（会后 3 周）</li>
+      </ul>
+    </div>
+
+    <div class="tool reveal">
+      <div class="tool-icon">🧮</div>
+      <h3>指标构造六动作</h3>
+      <ul>
+        <li>平减指数法：实际 5.3% / 名义 4.2% → 平减指数约 <code>−1.1%</code></li>
+        <li>扩散指数法：PMI 三档赋权 <code>1 / 0.5 / 0</code> 加权 ×100%</li>
+        <li>加权合成法：新订单 30% + 生产 25% + 从业人员 20% + 配送 15% + 原料库存 10%</li>
+        <li>二阶变化：信贷脉冲 = Δ(新增信贷/GDP)，领先商品 10 个月</li>
+        <li>剪刀差：M2−M1、M2−社融、5Y LPR−MLF</li>
+        <li>12 个月移动平均平滑：非农 3MMA、社融 12MMA 领先盈利</li>
+      </ul>
+    </div>
+
+    <div class="tool reveal">
+      <div class="tool-icon">⚡</div>
+      <h3>高频拟合低频（抢跑）</h3>
+      <ul>
+        <li>PPI：三黑一色（原油、煤炭、钢铁、有色）拟合，拐点误差 <code>&lt;1</code> 个月</li>
+        <li>CPI：猪价 + 油价定拐点（食品烟酒权重 31%、标准差 1.9）</li>
+        <li>工业：沿海八省耗煤、粗钢产量、螺纹与水泥、挖机开工小时</li>
+        <li>出口：集装箱运价、PMI 新出口订单、韩国全月出口（领先指标）</li>
+        <li>地产：30 城商品房成交、住宅竣工领先汽车/家电零售 <code>6</code> 个月</li>
+        <li>海外：Zillow 房租 → NTRR → OER，领先 <code>3</code> 个季度</li>
+      </ul>
+    </div>
+
+    <div class="tool reveal">
+      <div class="tool-icon">🎯</div>
+      <h3>口径校准（最易出错处）</h3>
+      <ul>
+        <li>名义 vs 实际：盈利与税收跟名义走，产量跟实际走</li>
+        <li>固定资产投资 vs 固定资本形成：土地购置费不计入 GDP</li>
+        <li>狭义赤字率 → 实际赤字率 → 广义财政（含地方平台，占社融约 <code>6</code> 成）</li>
+        <li>社融存量 vs 增量：同比增速对增量高度敏感</li>
+        <li>CPI 权重树：食品烟酒 31% / 非食品烟酒 69%；PPI 生产资料 75% / 生活资料 25%</li>
+        <li>美国：<code>CPI</code> 与 <code>PCE</code> 不同，联储看核心 PCE</li>
+      </ul>
+    </div>
+
+    <div class="tool reveal">
+      <div class="tool-icon">🔬</div>
+      <h3>四种验证方式</h3>
+      <ul>
+        <li>横截面互证：ADP vs 非农、JOLTS vs NFIB、资本品订单 vs 设备投资</li>
+        <li>一致预期差：实际值 − Wind 预期（2024Q1 超预期 <code>0.4</code> pct）</li>
+        <li>历史类比：1984–2023 七轮紧缩路径对齐；1995 预防性降息 18 个月 75bp</li>
+        <li>国际对照：利率市场化美 16 / 日 19 / 韩 16 年；财政乘数中美德加横向矩阵</li>
+        <li>反例检验：拉美激进式改革作为"照搬照抄"对照组</li>
+        <li>体感背离：宏观数据好看而微观体感差 → 检查名义增速与分配端</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 配置理念 ==================== -->
+<section class="section" id="allocation">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>ALLOCATION LOGIC</span>
+    <h2>投资理念与<span class="accent">配置罗盘</span></h2>
+    <p>把 13 门课的配置主张压成一张图：四条资产链各自锚定什么宏观变量，以及在什么象限下被激活。</p>
+  </div>
+
+  <div class="compass reveal">
+    <div class="compass-box">
+      <h3>资产—宏观锚映射</h3>
+      <div class="hint">每条资产链只认一个主变量，其余变量作为确认信号</div>
+      <svg viewBox="0 0 620 340" style="width:100%;height:auto;display:block" role="img" aria-label="资产与宏观变量映射图">
+        <defs>
+          <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1f7a6b"/><stop offset="100%" stop-color="#2fa39b"/>
+          </linearGradient>
+          <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3d6f8e"/><stop offset="100%" stop-color="#4a7fa5"/>
+          </linearGradient>
+          <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b0703a"/><stop offset="100%" stop-color="#c98f52"/>
+          </linearGradient>
+          <linearGradient id="gD" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#b4555c"/><stop offset="100%" stop-color="#c9737a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- 四条链 -->
+        <g font-family="ui-monospace,Menlo,monospace">
+          <!-- 股票 -->
+          <rect x="18" y="26" width="128" height="46" rx="10" fill="url(#gA)" opacity="0.92"/>
+          <text x="82" y="48" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">股 票</text>
+          <text x="82" y="63" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="9.5">EQUITY</text>
+          <line x1="146" y1="49" x2="196" y2="49" stroke="#1f7a6b" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="200" y="44" fill="#172723" font-size="11.5" font-weight="600">PMI · 名义盈利 · 预期差</text>
+          <text x="200" y="60" fill="#71837e" font-size="10">M1 活化｜风险溢价 76.3% 准确度</text>
+
+          <!-- 债券 -->
+          <rect x="18" y="98" width="128" height="46" rx="10" fill="url(#gB)" opacity="0.92"/>
+          <text x="82" y="120" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">债 券</text>
+          <text x="82" y="135" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="9.5">RATES</text>
+          <line x1="146" y1="121" x2="196" y2="121" stroke="#3d6f8e" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="200" y="116" fill="#172723" font-size="11.5" font-weight="600">名义增速 · 政策利率</text>
+          <text x="200" y="132" fill="#71837e" font-size="10">10Y 国债 vs PMI 12MMA 高度负相关</text>
+
+          <!-- 商品 -->
+          <rect x="18" y="170" width="128" height="46" rx="10" fill="url(#gC)" opacity="0.92"/>
+          <text x="82" y="192" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">商 品</text>
+          <text x="82" y="207" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="9.5">COMMODITY</text>
+          <line x1="146" y1="193" x2="196" y2="193" stroke="#b0703a" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="200" y="188" fill="#172723" font-size="11.5" font-weight="600">PPI 三黑一色 · 库存与升贴水</text>
+          <text x="200" y="204" fill="#71837e" font-size="10">与中债相关 −10.77%｜信贷脉冲领先 10M</text>
+
+          <!-- 汇率 -->
+          <rect x="18" y="242" width="128" height="46" rx="10" fill="url(#gD)" opacity="0.92"/>
+          <text x="82" y="264" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">汇 率</text>
+          <text x="82" y="279" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="9.5">FX</text>
+          <line x1="146" y1="265" x2="196" y2="265" stroke="#b4555c" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="200" y="260" fill="#172723" font-size="11.5" font-weight="600">中美利差 · 政策周期差</text>
+          <text x="200" y="276" fill="#71837e" font-size="10">中美金价隐含汇率｜制造业升级对冲</text>
+        </g>
+
+        <!-- 象限环 -->
+        <g>
+          <circle cx="470" cy="150" r="92" fill="none" stroke="rgba(23,72,64,.16)" stroke-width="1"/>
+          <circle cx="470" cy="150" r="58" fill="none" stroke="rgba(23,72,64,.10)" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="378" y1="150" x2="562" y2="150" stroke="rgba(23,72,64,.18)" stroke-width="1"/>
+          <line x1="470" y1="58" x2="470" y2="242" stroke="rgba(23,72,64,.18)" stroke-width="1"/>
+          <text x="556" y="145" text-anchor="end" fill="#1f7a6b" font-size="10.5" font-family="ui-monospace,Menlo,monospace" font-weight="700">增长 ↑</text>
+          <text x="384" y="145" fill="#71837e" font-size="10.5" font-family="ui-monospace,Menlo,monospace">增长 ↓</text>
+          <text x="470" y="52" text-anchor="middle" fill="#3d6f8e" font-size="10.5" font-family="ui-monospace,Menlo,monospace" font-weight="700">通胀 ↑</text>
+          <text x="470" y="254" text-anchor="middle" fill="#71837e" font-size="10.5" font-family="ui-monospace,Menlo,monospace">通胀 ↓</text>
+
+          <circle cx="524" cy="96" r="27" fill="rgba(176,112,58,.16)" stroke="#b0703a" stroke-width="1.2"/>
+          <text x="524" y="92" text-anchor="middle" fill="#8a5628" font-size="9.5" font-weight="700">过热</text>
+          <text x="524" y="105" text-anchor="middle" fill="#8a5628" font-size="8.5">商品占优</text>
+
+          <circle cx="416" cy="96" r="27" fill="rgba(180,85,92,.13)" stroke="#b4555c" stroke-width="1.2"/>
+          <text x="416" y="92" text-anchor="middle" fill="#98454c" font-size="9.5" font-weight="700">滞胀</text>
+          <text x="416" y="105" text-anchor="middle" fill="#98454c" font-size="8.5">黄金 / 现金</text>
+
+          <circle cx="524" cy="204" r="27" fill="rgba(31,122,107,.14)" stroke="#1f7a6b" stroke-width="1.2"/>
+          <text x="524" y="200" text-anchor="middle" fill="#1f7a6b" font-size="9.5" font-weight="700">复苏</text>
+          <text x="524" y="213" text-anchor="middle" fill="#1f7a6b" font-size="8.5">股票占优</text>
+
+          <circle cx="416" cy="204" r="27" fill="rgba(61,111,142,.13)" stroke="#3d6f8e" stroke-width="1.2"/>
+          <text x="416" y="200" text-anchor="middle" fill="#3d6f8e" font-size="9.5" font-weight="700">衰退</text>
+          <text x="416" y="213" text-anchor="middle" fill="#3d6f8e" font-size="8.5">债券占优</text>
+        </g>
+
+        <defs>
+          <marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 z" fill="#71837e"/>
+          </marker>
+        </defs>
+      </svg>
+      <div class="legend">
+        <span><i style="background:#1f7a6b"></i>股票链</span>
+        <span><i style="background:#3d6f8e"></i>债券链</span>
+        <span><i style="background:#b0703a"></i>商品链</span>
+        <span><i style="background:#b4555c"></i>汇率链</span>
+      </div>
+    </div>
+
+    <div class="compass-box">
+      <h3>五条配置铁律</h3>
+      <div class="hint">来自 13 门课交叉验证后的共识部分</div>
+      <ul style="list-style:none;margin-top:6px">
+        <li style="font-size:13.6px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line-soft);line-height:1.66">
+          <b style="color:var(--teal)">① 分层声明周期位置。</b>金融周期（15–20 年）／产业转型（10 年）／地产去杠杆（5 年）／货币传导（1–2 年），先说清自己在哪一层，再谈方向。
+        </li>
+        <li style="font-size:13.6px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line-soft);line-height:1.66">
+          <b style="color:var(--teal)">② 交易预期差，不交易绝对值。</b>用高频指标合成当前状态，用分资产回归反推"已计入多少"，两者之差才是超额收益来源。
+        </li>
+        <li style="font-size:13.6px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line-soft);line-height:1.66">
+          <b style="color:var(--teal)">③ 拐点看脉冲，不看水平。</b>信贷脉冲、财政脉冲、新增社融 12MMA——二阶变化比一阶水平更早给出信号。
+        </li>
+        <li style="font-size:13.6px;color:var(--ink-2);padding:9px 0;border-bottom:1px solid var(--line-soft);line-height:1.66">
+          <b style="color:var(--teal)">④ 赔率由估值定，节奏由通胀定。</b>风险溢价决定配多少，通胀与政策路径决定什么时候配。
+        </li>
+        <li style="font-size:13.6px;color:var(--ink-2);padding:9px 0;line-height:1.66">
+          <b style="color:var(--teal)">⑤ 政策要交易增量而非表态。</b>看赤字率是否被上调、是否新设工具、工具期限与对象指向谁；口径差里藏着真实力度。
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note reveal">
+    <b>风控提醒：</b>课程中反复出现的两类"拥挤"——利率市场化后半程的利差压缩末期、以及五年规划主题投资中指标接近达标后的退坡。
+    前者的风险来自定价机制重构，后者的风险来自政策边际递减。<b>识别方式都是同一条：当某个逻辑被市场充分计入且缺少新的可观测增量时，赔率已不再站在你这边。</b>
+  </div>
+</section>
+
+<!-- ==================== 金句墙 ==================== -->
+<section class="section" id="quotes">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="bar"></span>KEY QUOTES</span>
+    <h2>宏观<span class="accent">金句墙</span></h2>
+    <p>13 门课里最值得记住的判断句——每一句背后都是一整套框架。</p>
+  </div>
+  <div class="wall" id="quoteWall"></div>
+</section>
+
+
+</div><!-- /wrap -->
+
+<footer class="foot">
+  <div class="foot-brand">全球宏观研究中心 · Global Macro Research Center</div>
+  <p class="foot-text">SAC 宏观系列课程知识体系 · Built with vanilla HTML / CSS / JS</p>
+  <div class="foot-links">
+    <a href="index.html">返回主站</a>
+    <a href="#os">研究总纲</a>
+    <a href="#courses">课程全景</a>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到顶部">↑</button>
+
+<script>
+/* ============================================================
+   课程数据
+   ============================================================ */
+var COURSES = [
+{
+  n:1, theme:'海外与全球',
+  title:'2024 年宏观事件回顾',
+  org:'五矿证券研究所 / SAC 证券培训',
+  thesis:'以「美强欧弱、生产强需求弱、9·26 政策转向」三线复盘 2024。',
+  theories:['海外经济复盘以「通胀—就业—增长」三角判断发达国家分化','美联储降息条件用<b>泰勒规则</b>解释：通胀回落 + 失业率触底回升','日本反常加息由「周期滞后 + 通胀上行」双因素解释','中国经济全年呈 <b>U 型</b>走势：二三季度回落、四季度政策驱动跃升','国内结构以「生产强劲、需求滞后」刻画，分水岭是 9·26 政治局会议'],
+  chain:[['海外经济','hi'],['美国一枝独秀 · 欧元区偏弱 · 日本走出通缩'],['美国 CPI 中枢 3%｜欧元区 2.4%｜日本通胀不降反升'],['美联储 9 月降息 · 年内 100bp'],['日本 3 月加息 20bp 至 0.1%，终结 8 年负利率'],['国内：GDP +5% 完成目标'],['工业 +5.8%｜社零 +3.5%｜固投 +3.2%'],['CPI +0.2%｜PPI −2.2%，物价偏低'],['9·26 政治局会议三大方向'],['12 万亿化债＋稳住楼市股市＋激发主体积极性'],['12 月中央经济工作会议：适度宽松的货币政策']],
+  methods:['宏观指标跟踪：CPI/PPI、GDP、工业增加值、社零、固投、失业率、政策利率','历史对比法：2005—2024 历年中央经济工作会议表述与次年 M2 增速对照','政策事件时间线法：以 9·26、12 月会议为节点梳理政策顺序','理论工具：泰勒规则（通胀 + 失业率双变量）','可视化：Wind 折线/阶梯图呈现 CPI、PPI、GDP、利率、失业率序列'],
+  views:['2024 年海外呈<b>美强欧弱</b>：美国一枝独秀、欧元区偏弱、日本走出通缩','美国 CPI 同比中枢接近 <span class="k">3%</span>，欧元区约 <span class="k">2.4%</span>，通胀下行放缓、黏性仍强','2024 年 9 月美联储开启降息，年内累计 <span class="k">100bp</span>，全球流动性转向宽松','2024 年 3 月日本央行加息 <span class="k">20bp</span> 至 <span class="k">0.1%</span>，结束 8 年负利率','中国实际 GDP 同比 <span class="k">+5%</span> 完成两会目标，走势呈 U 型','全年生产强需求弱：工业 <span class="k">+5.8%</span>、社零 <span class="k">+3.5%</span>、固投 <span class="k">+3.2%</span>；9 月政策后投资生产回升但消费不增反降','CPI 仅 <span class="k">+0.2%</span>、PPI <span class="k">−2.2%</span>，推动物价温和回升成为政策方向','9·26 会议标志新一轮稳增长发力，出台 <span class="k">12 万亿</span>化债，思路由防风险转向防风险促发展并重','「适度宽松的货币政策」过去 20 年仅在 2008 年后两年出现过，力度持平最高级别'],
+  invest:['美联储降息周期利好新兴市场与风险资产估值修复，但需警惕通胀黏性导致节奏反复','日本加息后日元资产逻辑从通缩折价转向正常化溢价，利差仍大、节奏需观察','9·26 后政策驱动型机会集中在地产、金融、基建、消费等高相关板块','「稳住楼市股市」上升为战略目标，中长期资金入市改善股市流动性预期','居民资产负债表修复仍需时间，消费机会更偏政策催化而非内生反弹'],
+  quotes:['2024 年 9 月美联储正式开启本轮降息周期，并于年内累计降息 100bp，标志着全球流动性全面转向宽松。','总体经济走势为 U 型……四季度在新一轮一揽子经济政策的推动下出现显著跃升。','9 月政策推出之后，工业生产再次出现向上的脉冲，固定资产投资增速显著回升，但居民消费不增反降。'],
+  tags:['2024 复盘','美联储降息','日本加息','9·26 政策转向','12 万亿化债']
+},
+{
+  n:2, theme:'资产配置',
+  title:'中金公司大类资产配置研究框架',
+  org:'李昭 · 中金公司大类资产配置研究首席｜中金研究大讲堂 2023',
+  thesis:'以「预期差」为核心的从增长、通胀、流动性到估值的自上而下配置框架。',
+  theories:['经济增长是资产交易的<b>暮鼓晨钟</b>，周期运行决定大类资产中枢方向','<b>美林时钟的中国修正</b>：中国类滞胀期利率未必上行，因利率由货币信用环境而非通胀决定','<b>信贷脉冲</b>是核心领先指标，等于广义信贷的<b>二阶变化</b>（Δ信贷/GDP 的变化）','预期差决定资产价格方向：实际增长与已计入增长之差决定未来超额收益','风险溢价长期均值回归，沪深300 风险溢价长周期预测准确度最高 <b>76.3%</b>'],
+  chain:[['经济增长（暮鼓晨钟）','hi'],['30 个高频指标合成高频经济活动指数'],['分资产回归：反推资产已计入多少增长'],['股票：沪深300 收益＋风险溢价｜债券：10Y 国债｜商品：南华｜外汇：USDCNY'],['预期差 → 配置结论'],['股票机会大于风险（低于中枢约 1pct）｜债券中性｜商品低配'],['通胀与美林时钟：中国类滞胀利率下行'],['宏观流动性：信贷脉冲四阶段传导'],['T 政策驱动 → T+1 信心企稳 → T+2 投资生产增加 → T+3/4 经济全面改善'],['领先商品 10 个月｜盈利 12 个月｜PMI 与股市 3 个季度'],['2022 年偏离时引入财政脉冲补充'],['资产估值：风险溢价 13.3%→76.3%'],['海外：美债利率 = 利率预期 + 期限溢价｜均衡价格 3.2%']],
+  methods:['高频数据映射：工业、地产、消费、出行 30 维指标合成活动指数，与 PMI、GDP、10Y 国债、沪深300 交叉验证','增长预期计入测算：核心方程「未来 4 个季度 GDP 增速 = f(X)」，分资产回归反推隐含增长','信贷脉冲构造：广义信贷增量/GDP 的一阶差分，与社融存量同比对比做领先滞后分析','财政脉冲：信贷脉冲失效期（2022 地产受控 + 疫情扰动）的补充指标','风险溢价测度：滚动回归与散点图检验不同持有期预测准确度','美债利率三步测算：点阵图 → 利率预期；QE/Taper/缩表 + 国债净供给 → 期限溢价；与 PMI（领先 12 个月负相关）交叉验证','数据源：Haver、Wind、Bloomberg、CEIC、Zillow、CoreLogic、Macrobond'],
+  views:['2021 年中国经济<b>先进先出</b>，率先恢复至长期增长路径上方，全球周期错位决定资产分化','中国类滞胀期利率未必上行：货币信用宽松、信贷脉冲走强时利率反而下行，与美国经验相反','信贷脉冲领先 CRB 工业金属 <span class="k">10 个月</span>、工业企业利润 <span class="k">12 个月</span>、PMI 与股市 <span class="k">3 个季度</span>','2022 年地产受控与疫情扰动使货币宽松未转化为内生融资需求，PMI 与股市均弱于脉冲指示','2023 年预期差：股票计入增长低于中枢约 <span class="k">1 个百分点</span>（机会大于风险）、债券中性、商品低配','沪深300 风险溢价长周期预测准确度 <span class="k">76.3%</span>，短期（&lt;1 年）仅 13.3%–23.1%','美国房租通胀（占 CPI 约 <span class="k">32%–34.4%</span>）滞后市场租金 <span class="k">13 个月</span>、滞后 Zillow 房价 <span class="k">14 个月</span>','医疗保险通胀因统计局 2022 年 10 月改用 2021 年留存盈余数据，环比断崖式下降直至转负','十年期美债利率均衡价格 <span class="k">3.2%</span> 附近；政策利率自 2022–2023 年约 500bp 峰值阶梯下行至 2026 年约 290–300bp'],
+  invest:['自上而下四层分工：增长定方向、通胀定节奏、信贷/财政脉冲定拐点、风险溢价定赔率','用预期差而非预测绝对值做配置，偏离最大且方向有利的资产提供超额收益','领先指标分层：高频数据（日/周）→ 脉冲（月/季）→ 经济与盈利（季度后验）','股债轮动以风险溢价为锚：高溢价超配股票、低溢价回归债券','海外配置关键变量是通胀路径与美债利率，统计机制分项（房租、医疗保险）决定政策路径'],
+  quotes:['经济增长：资产交易的「暮鼓晨钟」。','存量的「二阶变化」直接影响经济增长率。','房租通胀的韧性很大程度上并非反映经济过热，而是反映 CPI 统计方法导致的数据滞后现象。'],
+  tags:['预期差','信贷脉冲','财政脉冲','风险溢价','美林时钟','期限溢价']
+},
+{
+  n:3, theme:'框架方法论',
+  title:'中金宏观分析框架',
+  org:'中金公司（CICC）研究部 / SAC 宏观系列',
+  thesis:'从系统论与「金融 VS 实体」之争出发，构建增长、通胀、流动性三块宏观体系。',
+  theories:['<b>系统论</b>：经济金融属复杂系统——大量个体、非线性相互作用、自适应，预测是概率性判断','<b>三视角看宏观</b>：供给 VS 需求、总量 VS 结构、金融 VS 实体','<b>货币中性/非中性之争是分水岭</b>：MV=PQ 强调交易功能；凯恩斯强调储值功能，短期货币亦非中性','<b>结构视角</b>：货币投放有先后与不均衡（坎蒂隆效应式），引出「货币投放的三个十年」','<b>经济周期 VS 金融周期</b>：经济周期 1–8 年，金融周期 <b>15–20 年</b>（房价与信用互相加强）','<b>内生货币 VS 外生货币</b>：私人信贷的内生货币推升资产价格，财政的外生货币带来通胀'],
+  chain:[['宏观三块'],['增长：支出（投资/出口/消费/政府支出）｜生产（工业/服务业）｜收入｜要素'],['通胀：CPI、PPI、资产价格'],['流动性：央行公开市场操作 + 跨境外汇占款'],['三视角交织'],['需求供给交织：消费改变生产方式、投资增加资本形成、出口短期支撑需求长期提升效率'],['总量结构交织：房价上涨期总量宽松 → 资金流向房地产 → 脱实向虚 → 挤压实体'],['货币政策四变量：增长、通胀、房价（土地成交价款）、信用风险 + 汇率短期约束'],['通胀三阶段：3–6 月看成本｜6–12 月看产出缺口｜12–24 月看宏观政策'],['财政四本账勾稽'],['一般公共预算 2022 年收入 20 万亿+ ／支出 24.6 万亿'],['政府性基金收入+结转 14.1 万亿｜国有资本经营 4778 亿｜社保补贴 2.1 万亿'],['股市双视角：DCF（分子盈利/分母贴现率）+ 凯恩斯（动物精神/杠杆/羊群）'],['金融周期下半场：紧信用、松货币、宽财政']],
+  methods:['中金月度宏观景气指数 <b>CMI</b>：约 25 个高频分项，覆盖工业生产（沿海八省耗煤、粗钢）、内需投资（建材成交、300 城土地）、消费（乘用车、票房、30 城商品房）、外需（韩国出口、BDI、主要经济体 PMI）、出口运价（CCFI）、价格（原油、动力煤、螺纹、铁矿石、铜、水泥、尿素等）','货币投放拆解：M2 同比拆为国外净资产、对政府净债权、信贷及其他三部分（2002–2022）','货币政策计量：测算地价对 Shibor 的领先期——2006–2012 年约 9 个月、2013–2016 年约 4 个月、2017–2020 年约 2 个月','准财政行为量化：按 IMF（Mackenzie &amp; Stella, 1996）框架，以「现金头寸影响时间 × 量化难易程度」二维分类','财政账户勾稽：四本账调入调出、结转结余、预算稳定调节基金全口径核对'],
+  views:['全球大变局 = 逆全球化 + 去金融化；逆全球化抬升广义安全重要性，去金融化体现为财政重要性上升、政府债务上升、实体资产重要性上升','货币投放三个十年：入世后贸易顺差推动 M2 → 城镇化与地产信贷推动 M2 → 财政对 M2 贡献加大','地价对 Shibor 的领先期从 <span class="k">9 个月</span>缩短至 <span class="k">2 个月</span>，房地产对利率传导越来越快','2017 年下半年金融供给侧改革后，信用风险对货币政策影响越发重要','房价上涨期总量宽松会加剧脱实向虚：挤压实体、降低生产效率、导致增长放缓','财政政策结构性更强，针对性支持高效（限制低效）行业可提升潜在增长','金融周期下半场政策组合为<b>紧信用、松货币、宽财政</b>，私人去杠杆使货币宽松效果打折','财政扩张的约束在通胀：外生货币流向商品与服务 → 通胀；内生货币流向资产 → 资产泡沫','金融周期上半场汇率有升值压力、下半场有贬值压力，利率与汇率随私人部门加/去杠杆同步波动'],
+  invest:['关注新宏观范式：逆全球化抬升安全资产与实体资产相对价值，去金融化使财政与政府债务影响利率与贴现率','金融周期（15–20 年）决定大类资产大方向：上半场受益于杠杆与资金流入，下半场承压于去杠杆','「内生货币→资产泡沫、外生货币→通胀」是判断通胀交易 VS 资产泡沫交易的底层依据','股市需 DCF 框架（偏实体）与凯恩斯框架（偏金融，动物精神/杠杆/羊群）互补并用','流动性跟踪两条线：国内看央行公开市场操作，跨境看外汇占款'],
+  quotes:['货币中性论强调货币的交易功能，交易方程式 MV = PQ；货币非中性论强调货币的储值功能——货币不只是支付手段，也是资产。','先拿到货币的，价格还没有上升，实际购买力上升；后拿到货币的，价格已经上升，实际购买力打折扣。','财政投放的货币是外生货币，容易带来通胀；私人信贷投放的货币是内生货币，容易推升资产价格。'],
+  tags:['金融周期','货币非中性','内生外生货币','CMI 高频指数','四本账','紧信用松货币宽财政']
+},
+{
+  n:4, theme:'框架方法论',
+  title:'全球竞争 大国转型——申万宏源宏观研究框架',
+  org:'秦泰 · 申万宏源证券研究所 / SAC',
+  thesis:'以「政策—传导—目标」框架解释中国向「双循环 + 制造业高级化」的第三轮转型。',
+  theories:['<b>制造业高级化是跨越中等收入陷阱的唯一路径</b>，可贸易品部门全球供给竞争是各国金融体系的实体锚','战后全球经济四阶段，2009 年后进入「技术进步长期停滞 + 逆全球化」的低增长存量博弈期','<b>赶超型大国不能复制开放小国</b>「外循环带动内循环」模式（韩国、新加坡可，中国不可）','货币政策两种形态：大国经典逆周期调节（泰勒规则）与量化宽松后正常化（IOER、ON RRP、缩表）','房地产额外偏好扩大可贸易部门产出与内需的鸿沟，需以美国式逆差国作为全球镜像吸收','GDP 核算需区分「固定资产投资」与「资本形成总额」口径，<b>土地购置费不计入 GDP</b>'],
+  chain:[['政策层'],['需求侧：货币政策、宏观审慎｜供给侧：财政政策、供给侧改革｜对外开放'],['经济运行传导'],['需求侧三驾马车：最终消费｜资本形成（固投+库存）｜货物和服务净出口'],['关键传导变量：消费看收入分配/住房替代｜投资看需求预期/地产基建/货币环境｜净出口看外需与进口结构'],['金融体系（融资结构与杠杆率）'],['供给侧：制造业高级化、服务业高增长、地产基建平稳'],['目标：跨越中等收入陷阱、杠杆率可持续、供需结构优化'],['外部环境：外国货币财政政策、全球贸易投资环境、全球货币金融体系'],['GDP 月度跟踪映射：社零←收入分配｜固投←地产偏好/财政/货币｜工业增加值←货币｜进出口←外需'],['PPI 双主线：石油化工链 + 煤炭冶金链'],['美联储传导：泰勒规则 → 公开市场操作 → 准备金/M2 → 增长就业通胀'],['中国货币传导：降准 → DR007/R007 → MLF → LPR → FTP → 存贷款利率'],['中国财政四本账 → 最终消费/净出口/固定投资']],
+  methods:['GDP 需求结构拆分：支出法（消费、资本形成、净出口）与生产法（工业、建筑业、三次产业）并用','PPI 双主线贡献拆分：煤炭、钢铁、原油、有色、滞后效应对 PPI 同比的逐项贡献','CPI 五分法：食品、交通工具用燃料、其他制成品消费品、租赁房房租、其他服务','制造业高级化指标：制造业增加值/GDP vs 人均 GDP 跨国面板，识别跨越中等收入陷阱关键区域','口径修正：剔除土地购置费，补入商品房销售增值、计算机软件收入与库存变动','高频映射：住宅竣工领先汽车家具家电零售约 <b>6 个月</b>；钢材水泥挖机开工映射投资；集装箱运价与 PMI 新出口订单映射出口','预测模型：固投全年 <b>4.8%</b>；出口 Q3/Q4/全年 <b>14.8%/5.9%/12.0%</b>；地产销售 −10%、新开工 −20%、投资 −5.0%'],
+  views:['中国经济第三轮根本性转型：1994–2008 出口拉动工业化 → 2009–2016 地产基建拉动 → 2017 以来双循环与制造业高级化','人民币主动升值部分的关键驱动力来自制造业高级化进程','2009 年后全球技术进步长期停滞叠加逆全球化，发达经济体与新兴经济体此消彼长','发达经济体疫后普遍滞胀：实际 GDP 三年平均增速 2021Q3–Q4 见顶，较疫情前低 <span class="k">0.6–1.6</span> 个百分点','出口全年同比预计 <span class="k">12.0%</span>，净出口对下半年 GDP 拉动 +0.6、+0.2 个百分点；越南出口工业体量不足中国 <span class="k">1/40</span>','固定资产投资全年约 <span class="k">4.8%</span>，新基建、数字基建、补链强链是政策重点','房地产投资全年预计 <span class="k">−5.0%</span>，政策分近忧（改善房企与预售项目融资）与远虑（因城施策刺激二三线需求）','居民消费恢复温和，7 月 CPI 同比 <span class="k">2.7%</span>，食品涨价掩盖商品服务消费恢复偏慢','货币政策上半年发力、下半年疏通信用：4000 亿 MLF 净投放、9000 亿利润上缴退税、3800 亿再贷款、降准 25bp 释放 5300 亿','22Q2 人民币急贬后，汇率取决于工业生产恢复与美元周期，资本项目有限开放缓冲中美利差倒挂冲击'],
+  invest:['长期主线聚焦制造业高级化与双循环：先进制造、半导体、新能源、工业设备、专精特新','海外滞胀 + 美联储激进紧缩压制海外权益估值，美债利率短期高位震荡','国内债市在「有温度的中性」下以震荡为主，宽信用效果决定风险偏好','地产链政策目标是保交楼、稳融资而非大规模刺激房价，投资端不下滑太多就是好消息','出口链优选能源保障充足、产业链完整、附加值提升的细分行业'],
+  quotes:['制造业高级化是实现赶超的唯一路径；过早去工业化则是中等收入国家陷入增长陷阱的普遍标志。','可贸易品部门的供给竞争是全球性的，因此成为生产技术水平、工资水平和各国金融体系的实体锚。','驱动制造业升级的，是持续的需求增长，而不是货币杠杆。'],
+  tags:['制造业高级化','双循环','PPI 双主线','政策传导目标','人民币汇率','中等收入陷阱']
+},
+{
+  n:5, theme:'货币与财政',
+  title:'利率市场化理论及国际经验',
+  org:'SAC 中国证券业协会宏观系列课程',
+  thesis:'以「灵丹妙药还是毒丸」为引，论证成败取决于监管再造、货币市场深度与改革次序。',
+  theories:['<b>金融抑制论/金融深化论</b>（麦金农、肖，1970s）：信贷配给 + 压低存款利率 → 产能过剩与配置无效，但金融抑制并非一无是处','<b>内生性约束理论</b>（斯蒂格利茨、韦斯）：信息不对称导致逆向选择与道德风险，利率失去筛选功能','<b>内生增长理论</b>（罗默、卢卡斯）：金融发展通过储蓄率与资本配置效率两条渠道影响增长','<b>利率市场化四维内涵</b>：利率决定、利率传导、利率结构、利率管理的全方位变革','两类路径：<b>需求跟随型</b>（发达国家，脱媒倒逼放开）VS <b>供给引导型</b>（发展中国家，易拔苗助长）','改革次序理论与<b>蒙代尔不可能三角</b>：中国共识是利率市场化优先于汇率改革，但汇率改革不能过度滞后'],
+  chain:[['理论体系'],['麦金农-肖：管制组合 → 抑制 → 扭曲'],['斯蒂格利茨-韦斯：信息不对称 → 逆向选择+道德风险 → 利率失去价格信号 → 自由化失败'],['罗默-卢卡斯：增长内生 → 储蓄率↑ + 配置效率↑ → 增长'],['核心问题：四维内容'],['利率决定（基准利率培育）｜利率传导（畅通融资渠道）｜利率结构（期限⇄风险）｜利率管理（监管与主体完善）'],['金融自由化四块拼图：利率市场化／汇率改革／市场准入／资本账户开放'],['三阶段：实体经济自由化 → 利率市场化 → 资本流动自由化'],['国际经验：五国模式（德／美／日／韩／拉美三国）'],['美 16 年（1970–1986）｜日 19 年（1975–1994）｜韩 16 年'],['日本次序：先国债后存贷｜先同业后客户｜先长期后短期｜先大额后小额'],['美日时序相反：美国利率先行，日本汇改先行'],['拉美反例：激进式 → 短暂繁荣后再衰退、银行大量倒闭、外债激增'],['失败原因树：表层推进过快；深层为金融条件定价紊乱 + 宏观不稳'],['对我国的启示三支柱：监管再造 + 中介目标转价格型 + 健全货币市场']],
+  methods:['三段式论证：理论体系 → 核心问题 → 国际经验 → 政策启示，属「理论—比较—政策」规范研究范式','国别案例比较法：单国纵向时间轴（美国 1970–1986、日本 1975–1994）× 多国横向矩阵（美/日/韩 × 9 个维度）','控制变量式对比：美日对比拆为动因、直接触发原因、改革进程、三项改革时序四个可比维度','反例检验：拉美三国激进式对照组与美日韩渐进式对照，用失败原因树做机制拆解','观测量：价格类（利率中枢、期限利差、信用利差、实际利率）、机构类（同业占比、息差、存款与房屋占居民资产比重）、结构类（直接/间接融资占比）、宏观类（通胀、赤字、外债）、制度类（存款保险、监管再造年份、央行独立性）','痛苦指数式打分：以利率市场化痛苦指数最低给德国模式排序'],
+  views:['利率市场化是双刃剑：利可使一国跨越中等收入陷阱，弊可使金融体系遭受巨大灾难','金融抑制有阶段性合理性：资本短缺时压低消费、提高储蓄、集中配置信贷反而获得更多投资；否定的是永远抑制，不是曾经抑制','抑制的退出被边际贡献递减逼出：人均资本存量上升后投资边际贡献递减、增长放缓 + 通胀上行','抑制会自我强化：增长愈发依赖负债投资，债务问题集中体现为产能过剩与不良贷款','美国模式 = 金融创新倒逼 + 立法保障，历时 <span class="k">16 年</span>：1970 放开大额 NCD → 1971 引入 MMMF → 1980 分 6 年取消 Q 条例 → 1986 完成','日本模式 = 行政干预下的次序安排，历时 <span class="k">19 年</span>：1975 国债大规模发行 → 1978 拆借利率弹性化 → 1993 定期存款利率市场化 → 1994 完成，核心目的是保护中小银行','美日时序完全相反：美国利率先行（1970 利率、1973 浮动汇率、1974 开放资本账户）；日本汇改先行（1964 开放资本账户、1977 启动利率、1985 浮动汇率）','三国均建存款保险却均发生银行危机，说明存款保险是必要不充分条件，真正的分水岭是<b>监管架构是否重构</b>','拉美是照搬照抄反例：阿根廷 1975–1977、智利 1974–1975、乌拉圭 1977–1978，共同特征是在宏观不稳定条件下激进改革','成功三支柱：① 监管再造（美 1960s–80s，日韩 1998 起）② 中介目标由数量型转价格型 ③ 健全货币市场（公开市场操作 vs 利率走廊）','2008 年后统一监管成全球趋势：美国强化美联储监管、英国监管权由 FSA 转央行、欧洲 ESRB + 银行业联盟'],
+  invest:['债市：终点不是利率上行而是<b>利率分层</b>，做曲线形态（期限利差）比做点位更有信息量','银行：息差是改革的计价器，负债端成本管控 + 资产端向零售/同业/投资迁移的能力决定胜负','汇率：利率市场化与汇率、资本账户是四块拼图，利差—汇率联动随资本账户开放度上升而强化','风险定价：信用利差短期是风险偏好上升 + 隐性担保仍在的产物，中期随打破刚兑重新定价；<b>利差压缩末期的拥挤交易是后半程最典型风险</b>'],
+  quotes:['利率市场化改革是一把双刃剑：利，可使一国跨越中等收入陷阱；弊，可使一国经济金融体系遭受巨大灾难或风险。','利率市场化不是简单的放开利率管制。','拉美利率市场化失败的根源在于，其利率市场化不是本土化的，而是照搬照抄。'],
+  tags:['利率市场化','金融抑制','不可能三角','监管再造','利率走廊','美日韩比较']
+},
+{
+  n:6, theme:'产业与规划',
+  title:'十四五规划与宏观经济、产业经济研究',
+  org:'蔡俊韬 · 广发证券发展研究中心 / SAC',
+  thesis:'以十三五完成度为参照，解析十四五目标、政策取向与产业投资主线。',
+  theories:['<b>规划—经济—资本市场映射理论</b>：十三五期间 A 股出现资源品、消费、科技三轮结构性牛市','<b>中等收入陷阱与工程师红利理论</b>：驱动力从人口数量红利转向质量红利','<b>经济结构转型—融资结构变迁理论</b>：向消费创新驱动转型时，直接融资占比必然上升，房产占居民总资产比重触顶回落','<b>东升西降与大国博弈理论</b>：绿色经济与数字经济是潜在合作领域','<b>老龄化与消费国转型理论</b>：需扩大内需、完善社保、延迟退休、发展普惠托育','<b>RCEP 重塑区域价值链理论</b>：降低成员国关税与非关税壁垒，推动一带一路与人民币国际化'],
+  chain:[['十三五完成度：四大类 25 项指标'],['13 项约束性基本完成｜12 项预期性多数完成或超额'],['资本市场映射：南华工业品上行｜消费板块长牛｜科创50 高波动上涨'],['十四五目标：2025 年人均 GDP 1.3 万美元｜2035 年 2 万美元'],['新发展理念：创新、协调、绿色、开放、共享'],['高质量发展为主体 + 供给侧结构性改革为主线'],['双循环新格局 + 城市圈建设'],['粤港澳｜长三角｜京津冀｜成渝｜海南自贸港'],['政策基调：稳中求进｜财政积极有为｜货币灵活适度｜逆周期转向跨周期'],['重点内容：八大前沿领域 + 九大战略新兴产业 + 三大新基建'],['外部环境：东升西降、中美博弈、RCEP 落地'],['金融市场国际比较：日韩转型完成后股市长期跑赢'],['证券行业：未来 10 年大投行 + 大资管时代']],
+  methods:['规划指标完成度评估法：指标拆为约束性/预期性，逐一对照目标值与最新值','跨国历史比较法：美、德、日、韩、中、法等全要素生产率（1960=1）、投资消费占比、老龄化率、股市相对表现','资本市场映射法：用南华工业品指数、申万行业指数、科创50 反推实体结构与政策成就','供需—政策产业链分析：上游资源—中游制造—下游应用拆解，结合自主可控、数字经济、绿色经济筛选赛道','预测模型：基于 IMF、世行、OECD 及主要投行预测构建中性估计（2021 年中国中性估计 <b>7.8%</b>）','验证：国家统计局、Wind、CEIC、Penn World Table、Maddison Project、联合国统计署交叉核对'],
+  views:['十三五目标基本完成：GDP 最新值 <span class="k">101.6 万亿</span>、年均增速 <span class="k">8.1%</span>；城镇化率 <span class="k">60.6%</span>；每万人口发明专利 15.8 件','十四五核心目标：2025 年人均 GDP 达 <span class="k">1.3 万美元</span>，2035 年达 <span class="k">2 万美元</span>','两大产业方向为绿色经济与数字经济；八大前沿领域含人工智能、量子信息、集成电路、生命健康、脑科学、生物育种、空天科技、深地深海','九大战略新兴产业：新一代信息技术、生物技术、新能源、新材料、高端装备、新能源汽车、绿色环保、航空航天、海洋装备','内需空间抓手为五大城市圈，以创新驱动、高质量供给引领和创造新需求','东升西降与中美博弈长期趋势不变，但绿色与数字经济可能成为合作领域','经济结构转型与利率市场化推动直接融资占比上升，证券行业迎来大投行 + 大资管时代','据日韩及中国香港经验，房产在中国居民总资产中占比或已触顶，股票基金配置空间打开','制定 <span class="k">2030 年前碳排放达峰</span>行动方案，渐进式延迟退休、发展普惠托育','重点产业清单：集成电路、5G/工业互联网/大数据中心、新能源汽车与动力电池、光伏风电储能、军工航空装备、创新药、AI 与量子信息、绿色环保'],
+  invest:['权益资产战略超配：跨越高收入门槛过程中外资与居民资金共同推动估值中枢上移','行业配置沿自主可控 + 数字经济 + 绿色经济 + 消费扩容 + 富国强军五大方向，优选研发投入高、进口替代空间大的细分龙头','规避高杠杆、高外贸依存、产能过剩的传统周期行业','注册制、退市常态化、直接融资提升利好头部券商（大投行）与公募资管（大资管）','固收启示：利率波动需在可控区间，防范信用债违约风险，财政更注重二次分配与内需提振'],
+  quotes:['十三五期间 A 股的三轮牛市（资源品、消费与科技）映射了此间取得的重大成就。','中国处于转型的十字路口：中高端制造国 VS 消费国？','未来 10 年中国证券行业将迎来大投行 + 大资管时代。'],
+  tags:['十四五规划','双循环','工程师红利','直接融资','城市圈','大投行大资管']
+},
+{
+  n:7, theme:'产业与规划',
+  title:'十四五规划与宏观经济发展方向（导向和目标）',
+  org:'肖立晟博士 · 中国社科院世经政所全球宏观经济研究室主任',
+  thesis:'以十四五规划纲要为底稿，把「三新」政治表述逐层翻译成可投资的行业清单。',
+  theories:['<b>三新总纲</b>是新发展阶段（起点）—新发展理念（方法）—新发展格局（结构）的递进关系，非三句并列口号','发展目标由<b>数量转质量</b>，质量再分叉为迈向和谐（分配民生）与改进效率（科技绿色）两条路径','供给侧创造需求、需求侧承接供给，形成创新驱动高质量供给引领新需求 + 扩大内需有效制度的闭环','十四五<b>罕见未设 GDP 总量目标</b>，表述改为保持在合理区间、各年度视情提出，目标函数转向质量、就业与安全','产业链现代化定义为<b>经济性和安全性相结合</b>：补链强链、区域布局、应急储备、领航企业四件套','创新链分投入—平台—主体三段，硬约束是基础研究经费占研发经费比重提高到 <b>8% 以上</b>'],
+  chain:[['数量（旧范式：GDP 增速、规模扩张）'],['质量（新范式）','hi'],['路径一 迈向和谐 → 人口 → 一老一小（托位 1.8→4.5 个/千人）、城市群（城镇化率 60.6%→65%）'],['路径二 改进效率 → 绿色 → 新能源（能耗降 13.5%、碳强度降 18%）'],['数字中国（数字经济核心产业占 GDP 7.8%→10%）'],['科技 → 科技创新（R&amp;D 年均增 >7%、基础研究占比 >8%）'],['三领域交叉支撑 → 出口一：扩大内需；出口二：产业升级'],['五条实施路径：供给侧改革 → 需求侧管理 → 破除制度障碍 → 要素流动型+制度型开放 → 双循环'],['三层文本结构：目标（十四五 + 2035 远景）→ 指标（专栏1，20 项）→ 任务（主要内容 11 条）'],['产业传导链：供给侧改革 → 科技创新推动产业升级 → 制造业强国（专栏2 八大产业）']],
+  methods:['规划文本层级解读法：建议（党中央）→ 纲要（人大批准）→ 专栏（部门落地）→ 专项规划（部委执行）','指标三分法：按属性分约束性/预期性（能耗 13.5%、碳 18%、粮食 >6.5 亿吨、能源 >46 亿吨标煤为约束性）','目标函数反推法：20 项指标中民生福祉 7 项、绿色生态 5 项、安全保障 2 项、创新驱动 3 项、经济发展 3 项','专栏追踪法：把专栏当产业地图——专栏2 制造业核心竞争力 8 项、专栏3 数字经济重点产业 7 项','点名产品反查产业链：CR450、C919、CJ1000、600 公里级高速磁浮、大型 LNG 船','框架图抽象法：压缩为数量—质量—两路径—三领域—两出口的树，检验政策落在和谐还是效率分支'],
+  views:['十四五不设 GDP 总量目标（2020 年基数仅 2.3%），年度增速目标意义下降，政策更看就业与风险','20 项指标构成民生 + 绿色占优的考核表：民生福祉 7 项、绿色生态 5 项、安全保障 2 项，约束性指标几乎全部集中在绿色与安全','城镇化率 <span class="k">60.6%→65%</span>；每千人口 3 岁以下婴幼儿托位数 <span class="k">1.8→4.5</span> 个（增长 1.5 倍）','创新投入考核点是结构而非总量：研发经费年均增 <span class="k">>7%</span>，硬约束是基础研究占比提高到 <span class="k">8%</span> 以上','创新平台空间布局已定：北京、上海、粤港澳三大国际科创中心；怀柔、张江、大湾区、合肥四大综合性国家科学中心','产业政策从选产业转向补链强链：分行业供应链战略设计、关键环节留在国内，配套应急产品储备与领航企业培育','制造业锁定 8 条赛道（专栏2）：高端新材料、重大技术装备、智能制造与机器人、航发与燃机、北斗、新能源与智能网联汽车、高端医疗装备与创新药、农机装备','数字经济单独成篇，核心产业增加值占 GDP <span class="k">7.8%→10%</span>，同步给出反垄断认定与平台监管规则'],
+  invest:['硬科技自立自强：基础研究占比提升利好科学仪器、试剂耗材、CRO/CDMO 与成果转化','专栏2 即配置清单：高温合金/碳纤维、轨交与 LNG 船、工业机器人减速器与控制器、CJ1000 产业链、北斗车联网、三电与智能驾驶、手术机器人与创新药','数字经济 2.2 个百分点 GDP 份额提升：云计算、大数据、物联网、工业互联网、区块链、AI、VR/AR','绿色与安全是约束性指标最密集处：能耗降 13.5%、碳强度降 18% 指向节能改造、绿电、储能、碳管理','<b>五年规划主题投资有时序</b>：纲要发布（普涨）→ 专项规划密集出台（分化）→ 年度考核与中期评估（证伪回归业绩）'],
+  quotes:['十四五时期推动高质量发展，必须立足新发展阶段、贯彻新发展理念、构建新发展格局。','坚持经济性和安全性相结合，补齐短板、锻造长板，分行业做好供应链战略设计和精准施策。','发展是解决我国一切问题的基础和关键。'],
+  tags:['十四五规划','三新总纲','专栏产业地图','数字经济','产业链安全']
+}
+,
+{
+  n:8, theme:'货币与财政',
+  title:'如何理解宏观政策',
+  org:'华泰证券研究所 / SAC 证券培训',
+  thesis:'以 M2、社融、基础货币为入口，跟踪货币财政政策取向、力度与传导。',
+  theories:['货币与信贷是一枚硬币两面：<b>M2 是金融机构最大负债项（存款），社融对应最大资产项（信贷）</b>','<b>M2 = 基础货币 × 货币乘数</b>，扩表有投放基础货币（美国式）与降准抬乘数（中国 2015 年以来主模式）两条路','金融条件（量的准 M2、价的真实利率与有效汇率）是最重要的经济周期领先指标，领先名义 GDP 与企业盈利','财政赤字分<b>周期性</b>（被动扩张，不能对冲总需求下行）与<b>结构性</b>（主动扩张，可对冲下行）','财政与货币此消彼长：财政投放使财政存款下降、基础货币增加；政府债又是社融重要组成','中国 M1 仅含企业与政府活期存款，不含居民活期，故周期性强、与沪深300 相关性高'],
+  chain:[['为何跟踪货币金融数据'],['货币与信贷两分法：M2 负债端 vs 社融资产端（2024/6 国内信贷 342 万亿）'],['M2 三种拆解：货币/信贷｜流动性层次 M0/M1/M2｜货币创造'],['基础货币 ≈ 央行总负债 − 政府存款'],['2024/6 总资产 43.7 万亿｜储备货币 37.1 万亿｜政府存款 4.1 万亿'],['央行投放工具余额 16.6 万亿：MLF 7.1 + PSL 2.8 + 逆回购 0.8 + 支小 1.7 + 碳减排 0.8 + 支农 0.7 + 再贴现 0.6'],['货币政策工具：量（准备金率、有效准备金率）｜价（7 天逆回购、1 年 MLF、LPR）'],['广义金融条件：货币量 + 货币价 + 股债融资成本 + 有效汇率'],['财政力度三步还原：狭义赤字率 → 实际赤字率 → 广义财政','hi'],['高频检测：财政存款余额同比增速（投放增加 → 增速回落）'],['政策搭配：财政投放 → 财政存款降 → 基础货币增 → 信贷周期'],['资产含义：金融条件领先名义 GDP 与企业盈利 → 股指与利率方向']],
+  methods:['指标构造：准 M2 = 社融 + 商业银行外汇占款 − 财政存款；加权平均金融条件指数；有效准备金率 = 法定准备金存款/银行总负债','拆解还原法：从两会预算的狭义赤字率还原实际赤字率，再还原广义财政融资（含发债平台与估算法的未发债平台新增负债）','预测方法：用金融条件/准 M2 的领先关系预测短期名义 GDP；从货币创造角度倒推基础货币需求（2024 年 M2 目标 9% → 基础货币需升至 39 万亿）','科目级拆解：央行资产负债表 2024/6——总资产 43.7 万亿、国外资产 23.5 万亿、对其他存款性公司债权 16.55 万亿（同比 +15.4%）','长周期图表比对验证：ROE vs 国债收益率、净息差 vs 贷款利率、沪深300 vs M1/M2'],
+  views:['2024 年 6 月社融增速 <span class="k">8.1%</span>、准 M2 增速 <span class="k">7.7%</span>、名义 GDP 增速 <span class="k">4.0%</span>，金融条件仍领先名义增长','金融条件指数 2023 年 <span class="k">99.1</span>，对应名义 GDP 增速 3.7%，走势领先名义 GDP 与企业盈利','货币乘数 2024 年升至 <span class="k">8.2</span>（法定准备金率降至 7.0%），基础货币增速仅 1.7%，有效准备金率降至 4.5','利率现状：一年期存款基准 1.50%、贷款基准 4.35%；商业银行净息差降至 <span class="k">1.54%</span>（2024Q1），加权平均贷款利率 3.99%','融资利率势必下行：地方融资平台 ROE（2023 年 <span class="k">2.0%</span>）持续低于 10 年期国债平均收益率 <span class="k">2.7%</span>，叠加净息差约束','货币创造测算：2023 年基础货币 35.8 万亿、乘数 8.2，2024 年 M2 增 9% 需基础货币上升 3.2 万亿至 39 万亿','汇率维度：2023 下半年以来名义有效汇率回升至 <span class="k">106.7</span>（2020=100），实际有效汇率 <span class="k">91.2</span> 仍低位震荡','社融与财政联动：2018 年以来广义财政新增融资占社融约 <span class="k">6 成</span>；2024 年社融若达 10% 增速，广义财政需同比多增 <span class="k">4–5 万亿</span>'],
+  invest:['金融条件是资产配置的锚：领先名义 GDP 与企业盈利，决定盈利周期方向','M1/M2 与沪深300 相关性高，M1 回升（企业活期存款活化）往往对应股市上行周期','利率下行是趋势判断：平台 ROE &lt; 国债收益率 + 净息差 1.54% 双重约束，利好债券、压制息差类资产','财政发力既推社融又抽基础货币（政府存款上升），需结合财政存款增速判断实际投放节奏','<b>狭义赤字率只是冰山一角</b>，广义财政（含平台融资）的扩张幅度才决定总需求修复成色'],
+  quotes:['M2 和社融一体两面，前者是金融机构最大的负债项——存款，后者是金融机构最大的资产项。','两会公布的预算赤字率只是财政工具箱的冰山一角，把握财政松紧首先要努力还原最广义的财政。','财政资金投放会导致财政存款下降和基础货币增加，两者呈现此消彼长的关系。'],
+  tags:['M2 与社融','货币乘数','金融条件指数','广义财政','利率下行']
+},
+{
+  n:9, theme:'货币与财政',
+  title:'宏观政策工具解析及其影响经济运行的传导机制解读',
+  org:'黄汝南 · 国泰君安证券 / SAC',
+  thesis:'用 IS-MP / AD-AS 把财政、货币、宏观审慎三大工具翻译成产出缺口、通胀与资产价格。',
+  theories:['<b>IS-MP / AD-AS 是主分析工具</b>（非 DSGE）：IS 由 Y=C(Y,T)+I(r)+G 解出，MP 为货币政策规则，交点给出 r 与 Y','AS 向上倾斜的微观理由是「产出缺口—就业—工资—通胀」链条，故通胀与产出正相关','<b>财政乘数 = 1/(1−mpc) &gt; 1</b>；减税与增加转移支付在模型上等价，均作用于净税收','货币政策作用于<b>实际利率</b>而非名义利率，泰勒原理要求名义利率上调幅度超过预期通胀升幅','<b>金融加速器</b>：冲击 → 需求降 → 资产价格降 → 抵押品缩水 → 需求再降，故微观稳定不等于宏观稳定','流动性管理框架决定调控方式：准备金稀缺（中国）靠数量供给控短端；准备金充裕（QE 后美联储）靠 IOER + ON RRP 构筑走廊'],
+  chain:[['第0层 最终目标（多目标制）','hi'],['币值稳定 + 增长 + 国际收支 + 改革开放｜对照新西兰 1989 单一目标 2%、美联储双重目标'],['第1层 政策工具'],['A 财政（支出/收入/赤字 + 四本账 + 税制演进）'],['B 货币（OMO/RRR/SLF + 结构性 + 非常规）'],['C 宏观审慎（时间维度 / 结构维度）'],['第2层 操作目标：短期利率贴近政策利率、中性利率 r*、准备金供给与投放节奏'],['第3层 中介目标：M2、社融、信贷总量与结构、贷款利率、利差'],['第4层 六条传导渠道','hi'],['① 利率/资金成本 ② 信贷/数量 ③ 资产负债表/财富（金融加速器）'],['④ 预期/信号 ⑤ 财政（G↑ 乘数放大）⑥ 结构性定向'],['第5层 实体与资产价格：产出缺口、通胀、失业率、时薪'],['债券利差与收益率曲线｜股票结构性估值｜地产（M1 与商品房销售同频）｜汇率与国际收支'],['价格型链条：7 天 OMO / 1 年 MLF → LPR（1Y/5Y）→ 贷款利率 → 房贷/基建贷/制造业中长贷']],
+  methods:['IS-MP / AD-AS 比较静态分析：财政用 IS 右移、货币用 MP 下移，在 r-Y 与 π-Y 图标注 Y→Y′、π→π′','乘数估计：用 2010 年以来财政数据回归得 <b>1/(0.64r + 0.71)</b>，可反算实现某增长目标所需增量财政支出','文献对标法：陈诗一（中国 1995–2013：0.85/0.37）、Candelon &amp; Lieb（美国 2.4/0.5）、Owyang（加拿大 1.6/0.44）、Auerbach（美国 2.48/0.57）、王文（中国长期 2.66）、IMF（中国 2001–2008 为 0.75、2010–2015 为 1.4）','指标构造：赤字率、广义赤字率（2020 年 8.6%）、5Y LPR−MLF 利差、M2−M1 与 M2−社融剪刀差','泰勒规则：i_t = π_t + r*_t + a_π(π_t − π*) + a_y(y_t − ȳ_t)','微观监管指标：MPA 7 大方面 14 项指标（资本杠杆、资产负债、流动性、定价行为、资产质量、跨境融资、信贷政策执行）A/B/C 三档'],
+  views:['中国财政呈先升后降倒 U：一般公共预算支出/GDP 从 1996 年 <span class="k">11.1%</span> 升至 2015 年 <span class="k">25.5%</span>，2022 年回落至约 21.8%','支出总量收缩但有保有压：民生支出占比从 2007 年约 <span class="k">21%</span> 升至 2023 年约 <span class="k">39%</span>','<b>财政乘数衰退期远高于繁荣期</b>：美国 2.4 vs 0.5、德国 2.6 vs 0.4；中国 2011–2020 年在 1.16–1.19 窄区间波动','货币政策是负债端流动性管理的四阶段演进：2007–2011 提准回笼 → 2012–2014 降准回笼 → 2015–2018Q1 稳准+OMO → 2018Q2 至今每日 OMO + 每月 MLF','结构性工具成第二支柱级体量：2023 年末余额 <span class="k">7.5 万亿</span>（占央行总资产约 15%）；2024 年 3 月占比 <span class="k">16.8%</span> 已超 MLF 的 15.5%','价格型调控优先于总量：2024 年 2 月 5Y LPR <span class="k">3.95%</span>、MLF 2.5%，5Y LPR−MLF 利差压缩至 <span class="k">0.45%</span> 历史最窄','宽货币到宽信用堵塞：社融增速从 2017 年峰值约 16.4% 降至 2024 年 1 月约 <span class="k">9.5%</span>；2024 年初 M2−M1 约 7 个百分点','地产链贷款同比从 2016 年约 30% 降至 2023 年近 0，工业中长期贷款回升至约 30%','疫情财政模式分化：中国靠收入下降（2020 年抗疫特别国债 1 万亿、专项债 3.75 万亿、减税降费超 2.6 万亿、广义赤字率 8.6%）；美日靠支出增加'],
+  invest:['<b>三看确认宽信用</b>：DR007 是否稳定围绕 7 天逆回购利率、社融中企业中长期与居民中长期贷款、M1 同比是否回升','M1 不起，宽货币就停在银行间','5Y LPR 单独调降是不降政策利率的宽信用，直接利好存量房贷、基建类中长期贷款、制造业中长期投资','<b>财政乘数周期不对称决定仓位弹性</b>：衰退期 2–2.6、繁荣期 0.3–0.5，政策转向积极时内需消费基建弹性远大于出口链','非常规宽松的后果是利差压缩：一旦转向缩表，久期与信用下沉风险同步上升','宏观审慎方向即配置方向：被压制的是同业空转、非标、房地产融资；被鼓励的是五篇大文章'],
+  quotes:['我国传统货币政策主要调控金融机构的负债端，本质上是一种流动性管理。','在财政乘数的作用下，政府 1 块钱的财政支出，实际上能够带动全社会超过 1 块钱的需求扩张。','微观稳定不等于宏观稳定。'],
+  tags:['IS-MP/AD-AS','财政乘数','结构性工具','宏观审慎 MPA','宽信用堵点']
+},
+{
+  n:10, theme:'资产配置',
+  title:'宏观背景下商品衍生品配置意义——以郑商所品种为例',
+  org:'朱斌 · 南华期货首席经济学家｜郑州商品交易所投教系列',
+  thesis:'论证低利率与股债失效环境下，商品作为第三类大类资产的配置价值与三条落地路径。',
+  theories:['全球化停滞与动荡时代：主要经济体出口占比回落至 <b>0.21–0.24</b> 区间','全球同步降息与低利率：中国 7 日年化收益率从 2013 年 7%–8% 降至 2025 年约 <b>1.5%</b>','<b>股债跷跷板失效</b>：30 日滚动相关差值显示双牛 / 双杀 / 跷跷板三态并存，对冲并不稳定','美林时钟四象限下，商品是唯一在过热象限占优且与股债周期属性不同的资产','David Jacks 实际原料价格指数（1900 年至今）显示约 <b>40–70 年一轮超级循环</b>','商品三重属性：低相关分散系统性风险、低波动作资产池稳定器、抗通胀并可交易宏观主线矛盾'],
+  chain:[['宏观背景：全球化停滞 → 2025 动荡时代 → 全球同步降息'],['低利率下现金收益降至约 1.5%'],['传统股债框架缺陷（跷跷板 / 双牛 / 双杀）'],['国内股债商轮动：下一站商品','hi'],['美林时钟四象限'],['生态对比：国外约 900 只商品基金、近 4000 亿美元'],['国内 CTA 以私募为主、公募以货币债券为主、配置型 FOF 偏少'],['三大配置理由'],['① 分散系统性风险（与股债相关性极低）② 交易宏观主线矛盾 ③ 交易通胀预期'],['主流策略嵌入：全天候（增长+通胀配商品）｜风险平价（股/债/商品风险贡献相等）'],['三条落地路径','hi'],['指数化投资（ETF、指数资管、指数场外）｜CTA 投资（私募 100 万起步）｜自主管理'],['自主管理五要素：品种 → 方向 → 工具 → 合约 → 资金管理'],['择时辅助：20 日波动率收缩识别启动窗口；升贴水结构（Back 利多头展期 / Contango 利空头）']],
+  methods:['相关性矩阵：南华综合/工业品指数 vs 沪深300、中证500、中证1000、中债综合、恒生、标普500、法兰克福 DAX','滚动相关构造：沪深300 与 10 年国债到期收益率的 30 日滚动收益差，正值 = 跷跷板、负值 = 双牛或双杀','波动率比较：全球主要资产 20 日年化波动率对比，验证商品指数大部分时间低于其他资产','长周期事件标注复盘：南华指数 2004 年 697.72 → 2025 年约 2789，标注 WTO+房地产启动、2008 危机、2009 QE、产能过剩、供给侧改革、疫情后再宽松','通胀关联验证：CRB vs 美国 CPI、南华猪肉指数 vs CPI 猪价分项、南华指数同比 vs 美国 CPI 季调同比','配置模型：Black-Litterman、风险预算、机器学习三类'],
+  views:['商品与股债相关性极低：南华综合与沪深300 仅 <span class="k">28.78%</span>、中证500 <span class="k">26.85%</span>、标普500 <span class="k">6.50%</span>，与中债综合为 <span class="k">−10.77%</span>（负相关）','全球主要资产 20 日年化波动率显示商品指数大部分时间低于股市与 BDI，可作资产池稳定器','南华指数 20 年复盘从 <span class="k">697.72</span>（2004）升至约 <span class="k">2789</span>（2025），每段对应一条清晰的宏观主线矛盾','抗通胀证据：1990 年代中期以前 CRB 跑不赢美国 CPI，之后抗通胀特性凸显；2013 年后南华猪肉指数全面跑赢 CPI 猪价分项','国内商品投资供给不足：CTA 以私募为主、公募以货币债券为主，而国外已有近 <span class="k">4000 亿美元</span>商品基金','ETF 路径示范：建信易盛郑商所能源化工 ETF 总回报 <span class="k">22.98%</span>（年化 3.53%）、近五年 32.48%，跑赢同期沪深300（18.34%）','场外指数资管：完全被动跟踪南华综合指数、纯做多无杠杆，但 100 万起步；累计跟踪误差 0.25%','<b>品种选择决定成败</b>（郑商所单品种指数）：菜油 <span class="k">+90.72%</span>、尿素 +87.62%、菜粕 +59.71%；红枣 <span class="k">−70.47%</span>、玻璃 −33.21%、棉纱 −19.04%'],
+  invest:['在现金收益趋势下移、股债对冲不稳定的世界里，商品是第三支柱：低相关分散风险、低波动稳定组合、抗通胀保值','三条路径按门槛分层：普通投资者用 ETF，高净值用指数资管/CTA（100 万起步），专业投资者自主管理期货期权','组合嵌入方式：全天候在增长+通胀象限配商品、衰退+通胀超配黄金与 TIPS；风险平价让股债商品风险贡献相等','自主管理五要素缺一不可：选流动性好的品种、找基本面矛盾与预期差定方向、选工具与合约、做头寸与风控','择时可量化：波动率收缩与升贴水（Back/Contango）形态是两大辅助决策信号'],
+  quotes:['迫切需要引入与传统资产关联度低、具备不同周期属性的投资工具：商品。','国内股债商三类资产的轮动，下一站：商品。','关注品种走势与基本面情况，寻找矛盾与预期差，确定交易方向。'],
+  tags:['商品配置','南华指数','CTA 与 ETF','美林时钟','升贴水结构']
+},
+{
+  n:11, theme:'海外与全球',
+  title:'美国宏观经济研究框架',
+  org:'SAC 证券培训 / 广发证券发展研究中心',
+  thesis:'按 GDP → 就业 → 通胀 → 消费 → 住宅地产 → 制造业 → 美联储七板块拆解美国核心数据。',
+  theories:['美国约占全球 GDP <b>四分之一</b>，是规模最大、最有影响力的单一经济体','<b>消费占 GDP 近 70%</b>，是经济最主要驱动力，直接反映居民收入、就业与信心','制造业占 GDP 不足 15%，但 PMI、工业产出是观察景气的重要先行指标','美联储通过利率、资产负债表操作与预期管理影响信贷成本、投资决策和资产价格','理解美国经济需「宏观—结构—微观—政策」四层框架：周期位置、驱动力、企业盈利与价格、政策方向','通胀（CPI、PCE）决定实际购买力与货币环境，<b>美联储更关注核心 PCE 而非核心 CPI</b>'],
+  chain:[['一、GDP：个人消费支出（约 70%）> 投资 > 政府支出 > 净出口'],['发布三阶段：Advance → Preliminary → 3rd Estimated'],['二、就业：就业情况报告（每月第一个周五）'],['双调查：住户调查（约 6 万户，出失业率）+ 机构调查（约 40 万家非农企业）'],['失业原因拆分：Reentrants / New Entrants / Job Leavers / Temporary Layoff / Permanent Job Losers'],['企业行为：加息下先减招聘后裁员（hires rate 降、layoffs rate 维持 1.0%–1.5%）'],['高频辅助：初请&续请（周度）｜ADP（早非农 2 天）｜JOLTS｜NFIB'],['三、通胀：CPI vs PCE（联储看核心 PCE）→ Supercore 拆分'],['住房分项：NTRR 新租约租金领先 OER <span class="k">3 个季度</span> ← Zillow 房租环比'],['四、消费：耐用品/非耐用品/服务三分 → 偿债比例与拖欠率交叉验证'],['五、住宅地产：建筑许可领先住宅建筑支出｜新屋开工与芝加哥联储 FCI 反向'],['六、制造业：工业产出（制造业 83%）｜资本品订单（非国防除飞机）领先设备投资'],['七、美联储：1 央行 → 3 实体（Board、12 家地区联储、FOMC）→ 5 职能'],['沟通工具：鲍威尔发布会 + 点阵图 + SEP｜FOMC 每年 8 次会议，纪要三周后公布'],['降息模式：预防性降息幅度小（1995 年 18 个月仅 75bp），衰退型降息持续加大']],
+  methods:['指标构造与处理：非农 3 个月移动平均平滑；失业率按失业原因贡献拆分；Supercore CPI 同比逐项贡献拆解；偿债比例（Debt Service Ratio）三口径验证','高频跟踪节奏表：非农（月度首个周五）、初请（每周四）、ADP（非农前 2 天）、建筑许可/新屋开工（月末后 2–3 周）、成屋销售（月末后 3–4 周）、FOMC 纪要（会后三周）','横截面验证：ADP vs 非农、JOLTS vs NFIB、五大联储 capex 调查 vs 非住宅固定投资、FCI vs 新屋开工','预测与情景方法：点阵图与 SEP 对比（2024 年 3 月 vs 2023 年 12 月）；历史周期类比（1995 预防性降息 vs 2000/2006 衰退型）','测验校验：失业率与非农最受关注、个人消费支出是 GDP 最大分项、GDP 三次发布、联储双重使命'],
+  views:['消费占美国 GDP 近 <span class="k">70%</span> 是第一抓手；制造业占比不足 15% 但 PMI、工业产出是重要先行指标','新增非农自 2021 年 10 月高点（月增 80–90 万）回落，2024 年年中 3MMA 降至约 <span class="k">20 万</span>，就业降温但未失速','本轮失业率上升主要由 <b>new entrants 与 re-entrants</b> 等劳动力供给回归驱动，而非 Permanent Job Losers，故不构成衰退信号','加息周期下企业先减招聘后裁员：雇佣率降至约 <span class="k">28%–29%</span>，裁员率维持约 <span class="k">1.0%–1.5%</span> 低位','初请失业金下降、续请小幅走高：就业有韧性但找工作难度在提高','移民就业较 2019 年增加 <span class="k">290 万人</span>（25.3→30.3 百万），集中于专业服务 15.1%、教育医疗 14.5%、住宿餐饮 12.4%','Supercore CPI（约 4.8%）中医疗保健服务贡献 <span class="k">3.762pp</span>、交通运输服务 <span class="k">2.449pp</span>；核心 PCE 环比仍有小幅回落空间','地产与制造业：FCI 越紧新屋开工越低，住房负担能力指数低迷；资本品订单与联储 capex 调查低位波动'],
+  invest:['建立「数据解读—历史对比—情景推演」三步法，而非单点数据博弈','自上而下：美联储每一次转向都是全球资本市场波动源，跟踪 FOMC 与官员鹰鸽结构是配置前置变量','就业逻辑链：失业率上升的性质（供给回归 vs 需求坍塌）决定软着陆还是衰退交易','通胀逻辑链：住房 OER 滞后回落 + 薪资压力缓解 → 核心 PCE 趋势下行 → 支持联储转向宽松','地产链跟随 FCI 与负担能力指数，制造业链跟踪资本品订单与联储调查作为投资周期领先信号'],
+  quotes:['盈利保持韧性会让企业倾向于减缓招聘速度，而非解雇员工；雇佣率下降，但裁员率保持低位。','失业率上升更多是由 new entrants &amp; re-entrants 驱动。','参照 1995 年格林斯潘预防性降息引导经济软着陆案例，18 个月内仅降 75bp。'],
+  tags:['非农与失业率','核心 PCE','FOMC 点阵图','预防性降息','资本品订单']
+},
+{
+  n:12, theme:'框架方法论',
+  title:'观海得深，瞻天见大：实战经济研究工具箱',
+  org:'方正证券研究所 / SAC 证券培训',
+  thesis:'以 GDP / CPI / PPI / PMI 为体温计，把月度数据流翻译成股债商汇四类资产方向。',
+  theories:['宏观研究三段式：指标（GDP、CPI/PPI、PMI）→ 政策（财政、货币）→ 形势','<b>实际量 vs 名义量是第一道分水岭</b>：不变价增速衡量量，名义增速决定政府税收、企业利润、居民收入','价格传导分层：PPI 属生产端、CPI 属消费端，PPI 只通过生活资料 <b>25%</b> 这条窄门向 CPI 传导','政策研究读账本和工具表而非表态：财政真实力度藏在四本账与赤字口径差里，货币真实取向藏在工具期限与对象里','预测本质是<b>高频拟合低频 + 结构分解 + 历史类比</b>，在低频数据公布前抢出预期差'],
+  chain:[['导入：一条 PMI 曲线，四种资产形态'],['股票 ↔ 股指｜债券 ↔ 10Y 国债收益率｜商品 ↔ 南华工业品｜外汇 ↔ 美元兑人民币中间价'],['GDP 三面等值：生产法 = 收入法 = 支出法'],['季度按 14 行业生产法、年度按 94 行业生产法 + 收入法'],['CPI 双层拆解'],['自上而下：产出缺口 / 收入增长 / 货币供给 / 外部冲击 → 中期趋势'],['自下而上：食品烟酒 31%（畜肉-猪肉、鲜菜 3 个月周期、粮食）+ 非食品烟酒 69%'],['PPI 双层：行业法（采矿 4.2–5%、制造 39–88.9%）｜二分法（生产资料 75% → 生活资料 25% → CPI 的唯一通道）'],['PMI 四段式：范围（制造业 31 行业 3000 家）→ 方法（PPS 抽样）→ 指数（1/0.5/0 三档）→ 计算'],['权重：新订单 30% + 生产 25% + 从业人员 20% + 配送 15% + 原料库存 10%'],['财政四本账：一般公共预算 / 政府性基金 / 国有资本经营 / 社会保险基金'],['赤字链：一般公共预算赤字 → 实际赤字 → 广义财政力度'],['货币工具箱：传统四类 + 新型七件（SLO/SLF/PSL/MLF/担保品扩容/TMLF/CBS）'],['中介变量：社融存量（人民币贷款 244.50 万亿占 63%、政府债券 71.15 万亿占 18%）'],['资产映射：股票看 PMI 与名义盈利｜债券看名义增速与政策利率｜商品看 PPI｜外汇看中美利差']],
+  methods:['数据来源清单：Wind（宏观/价格/金融市场/社融/一致预期）、国家统计局、人民银行、财政部、CBO、美联储 FOMC','研究日历：季后约 15 日 GDP、每月 9–10 日 CPI/PPI、月末 PMI、10–15 日社融、27 日左右工业企业利润、两会与 10 月人大常委会','指标构造六动作：平减指数法、扩散指数法、加权合成法、12 个月移动平均、增速口径切换、双轴权重—标准差气泡矩阵','预测四条抢跑路径：三黑一色拟合 PPI（拐点误差 1 个月内）、高频拟合低频、PMI 出厂价格领先、历史路径类比','一致预期比较法：实际值对 Wind 一致预期衡量预期差（2024Q1 GDP 5.3% vs 预期 4.9%，超预期 0.4pct）','研究五步法：先定口径 → 自上而下定方向、自下而上定幅度 → 拆到可周度跟踪的品种 → 三级验证链 → 用体感背离找题目'],
+  views:['2024Q1 的 5.3% 是典型名义—实际背离：高于一致预期 4.9%，但名义增速仅 <span class="k">4.2%</span>、平减指数约 <span class="k">−1.1%</span>','自 2023Q2 起名义增速已连续 <span class="k">4 个季度</span>低于实际增速，宏观数据好看、微观体感差不是错觉','CPI 波动高度集中在两个篮子：食品烟酒权重 31%、标准差约 1.9；交通通信（石油）标准差约 0.7–0.8','衣着（权重约 20%、标准差约 0.4）、居住（标准差约 0.35）是重而不动项——<b>判断 CPI 拐点本质是判断猪价与油价</b>','PPI 只看四个字三黑一色：原油、煤炭、钢铁、有色；可用生产资料价格指数（周）、南华工业品（日）、CRB（日）高频跟踪','PPI 向 CPI 传导很窄：生产资料占 75%、生活资料仅 25%，解释 2021–2022 年 PPI 两位数而 CPI 温和的剪刀差','社融结构显示间接融资主导：人民币贷款 244.50 万亿（63%）、政府债券 71.15 万亿（18%）、企业债券 8%、非金融企业境内股票 3%','美国 2024：CBO 6 月把 FY24 赤字率从 2 月预测的 <span class="k">5.6%</span> 上调至 <span class="k">7.0%</span>，9 月 FOMC 以 50bps 开启降息','中国 2024：2023 年 10 月增发万亿国债、赤字率 3%→3.6%；2024 年明确 1 万亿超长期特别国债；3000 亿保障房再贷款、5000 亿科技创新再贷款'],
+  invest:['宏观研究第一性原理是口径意识：同一组数据换口径结论可相反','用名义变量做盈利、实际变量做量：名义 GDP 是判断 A 股整体盈利的核心锚','四类资产各有宏观锚：股票看 PMI 与预期差，债券看名义增速与政策利率，商品看 PPI 与三黑一色，外汇看中美利差','政策交易要交易增量而非表态：看赤字率有没有被上调、有没有新设工具、工具期限与对象指向谁','研究节奏跟着数据日历走；风险预算应配给高波动分项而非高权重分项'],
+  quotes:['名义增速会制约微观主体的收入增速……这一分歧带来了微观感受和宏观增速的背离。','三黑一色决定 PPI 走势：原油、煤炭、钢铁、有色金属。','利率市场化，两轨并一轨被抛弃的锚？'],
+  tags:['名义 vs 实际','三黑一色','财政四本账','货币政策工具箱','高频拟合低频']
+},
+{
+  n:13, theme:'海外与全球',
+  title:'逆全球化下的政策与经济指标解读',
+  org:'中信证券研究部 / SAC 证券培训',
+  thesis:'以中美为主角，教如何用 GVC、利差、金价、库存周期等指标跟踪逆全球化新周期。',
+  theories:['逆全球化不改中美双引擎格局：1990 年以来中美以全球两成人口创造全球五成经济增长，逆全球化是<b>配角换血</b>','21 世纪核心叙事是<b>中国制造 + 美国科技</b>：中国制造业增加值占全球约 1/3，美国企业税后利润/GDP 从 5% 升至约 12%','全球化退潮的本质是供应链从全球化转向<b>区域化</b>，2018 年中美贸易摩擦后 GVC 参与度趋势逆转','逆全球化下政策周期分化，中美货币政策分化拉大利差；美国紧货币背后还有选举逻辑','中国进入<b>后地产时代的慢周期</b>：弱地产化通过居民、企业、政府三部门负反馈拖累总需求，但先立后破','地缘政治经济学：美国三大法案与中国保持供应优势 + 补技术短板 + 企业出海构成新的资源配置力量'],
+  chain:[['一、逆全球化下的新周期'],['全球 GDP 增量拆分：1980s 34% → 1990s 46% → 2000s 44% → 2010s 51% → 2020-2022 61%'],['CPB 全球贸易总量 vs 商品价格：贸易量对经济周期敏感，价格更敏感'],['中美货币周期分化（10 年期利差 + CNY/USD）与财政脉冲分化'],['二、美国再工业化与美元周期'],['通胀本质工资通胀（CPI 同比与薪酬同比同步下行；职位空缺从约 1200 万回落）'],['资本开支韧性：费城联储 capex 调研领先 1 季；计算机电子电气建筑开支从 0 激增至约 100 十亿美元'],['降息时点：末次加息到首次降息间隔 2 周（1980）／4 周（1987）／23 周（1995）／33 周（2000）／63 周（2007）／32 周（2019）'],['领先指标：美债 2Y-10Y 倒挂 → 失业率上行；咨商会领先指标（领先 9 个月）→ 库存周期与 CPI'],['黄金：与实际利率负相关被打破；用中美金价（SHFE/COMEX）隐含汇率衡量人民币内涵贬值预期'],['三、后地产时代的慢周期'],['潜在增速：十四五仍 >5%，2021-2025 约 5.3，逐年降至 2046-2050 约 2.7'],['地产负反馈：居民（压缩开支+提前还贷）+ 企业（景气下行+应收坏账）+ 政府（土地收入减少）'],['指标：70 城房价同比涨幅超按揭利率的城市数趋近 0；新增社融 12 个月累计同比 → 中证800 盈利'],['居民行为：存贷轧差比、居民存款约 110 万亿相对趋势线的超额储蓄'],['四、制造与地产潮起潮落'],['GVC 双向参与度散点（2000→2018 上行，2018→2020 逆转）'],['双边贸易格局：中美第 1→第 6，中国-东盟第 6→第 1'],['产业生命周期地图：导入期（可控核聚变、量子计算、固态电池、钙钛矿、XR、人形机器人、卫星互联网）'],['成长期（渗透率 1%–30%：高端数控机床、工商业储能、创新药、先进封装、光伏、动力电池）｜成熟期（新能源电力系统、智能终端）'],['新动能测算：数字经济/城市功能/能源结构/装备制造升级 vs 广义房地产对 GDP 拉动']],
+  methods:['增量拆解法：全球 GDP 增量按十年分段、按中国/美国/其它三方拆分（2010 年不变价美元，WDI/DataStream）','GVC 双向参与度：backward participation/Export（对他国中间品依赖）与 forward participation/Export，数据来自亚开行 ADB','领先指标体系：美债 2Y-10Y 期限利差（领先失业率）、咨商会领先指标（领先 9 个月）、费城联储 capex 调研（领先 1 季）、新增社融 12MMA（领先 A 股盈利）','利差/汇率高频跟踪：美国-中国 10 年期利差与 CNY/USD；中美财政脉冲（滚动 12 个月同比）；中美金价隐含汇率','行为金融构造指标：居民存贷轧差比、居民存款趋势偏差、ERP 对比风险偏好','实际利率 = 贷款加权平均利率×75% + 民间借贷利率×25% − CPI（参考易纲 2023）'],
+  views:['中美以全球两成人口创造五成增长：2020–2022 达 <span class="k">61%</span>，逆全球化下地位反而上升','全球贸易价格已低位反弹但总量仍疲弱（2023 年以来），主因中美脱钩破坏原有供需结构','中美货币政策分化是近期人民币汇率主驱动力：以往升值压力来自出口顺差，最近更多受中美利差走阔影响','美国再工业化三大法案：《基础设施投资与就业法案》《芯片和科学法案》《通胀削减法案》','美国本轮通胀本质是工资通胀：薪酬同比与 CPI 同比同步下行但相关性极高，职位空缺从峰值约 <span class="k">1200 万</span>回落','美债期限利差倒挂后会衰退并推升失业，但<b>倒挂并非复苏和就业改善的领先指标</b>；咨商会领先指标已给出补库征兆','中国潜在增速仍在 <span class="k">5%</span> 以上；中美贸易摩擦后中国顺差反而更大，2022 年中美双边贸易由全球第 1 降至第 6、中国-东盟升至第 1','先立后破的量化账：广义房地产对 GDP 增速拖累从 2022E 的 <span class="k">−3.3</span> 收窄到 2025E 的 <span class="k">−1.3</span>，四大新动能合计拉动 1.5~1.7 个百分点'],
+  invest:['全球核心资产 = 美国科技 + 中国制造：7 大科技巨头与标普 500 其余 493 家拉开差距','黄金定价锚变化：与实际利率的传统负相关在 2022–2024 被打破，避险属性 + 去美元化下配置价值上升','传统自上而下框架（社融→市场→盈利）在总杠杆受限下效果弱化：2024E 全部 A 股盈利增速仅 +1%，需叠加结构视角','中国居民资产再配置是长逻辑：约 <span class="k">110 万亿</span>存款向资管迁移、后地产时代初期的资产荒、高股息与固收+、股权风险溢价处于高位','出海是先立后破下防止产能过剩的选择：产能出海（新能源、光伏、汽零、电子）、品牌出海（家电、工程机械、电力设备、创新药）、商业模式出海（电商、游戏、社交）'],
+  quotes:['1990 年来，中美以全球两成人口创造了五成的经济增长。','在补库存的过程中，价格通常是易涨难跌。','产能出海寻找增量，品牌出海全球布局，商业模式出海带动供应链发展；核心是中国竞争力出海。'],
+  tags:['逆全球化','GVC 参与度','先立后破','出海三模式','新质生产力']
+}
+];
+
+/* ============================================================
+   渲染课程卡片
+   ============================================================ */
+(function(){
+  var list = document.getElementById('courseList');
+  var wall = document.getElementById('quoteWall');
+  var shown = document.getElementById('shown');
+  var searchInput = document.getElementById('search');
+  var state = {theme:'all', q:''};
+
+  function esc(s){
+    return String(s).replace(/&(?!#?\w+;)/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function tagHTML(t,i){
+    return '<span class="ctag t'+(i%3)+'">'+t+'</span>';
+  }
+
+  function block(title, items){
+    if(!items || !items.length) return '';
+    return '<div class="block"><h4>'+title+'</h4><ul>'+
+      items.map(function(x){return '<li>'+x+'</li>';}).join('')+
+      '</ul></div>';
+  }
+
+  function chainHTML(chain){
+    if(!chain || !chain.length) return '';
+    return '<div class="block"><h4>分析框架</h4><div class="chain">'+
+      chain.map(function(node){
+        var text = node[0], hi = node[1] === 'hi';
+        return '<span class="chain-node'+(hi?' hi':'')+'">'+text+'</span>';
+      }).join('<span class="chain-arrow">▸</span>')+
+      '</div></div>';
+  }
+
+  function courseHTML(c){
+    var body =
+      '<div class="blocks">'+
+        block('核心理论', c.theories)+
+        chainHTML(c.chain)+
+        block('研究方法', c.methods)+
+        block('核心观点', c.views)+
+        block('投资理念', c.invest)+
+      '</div>'+
+      '<div class="quotes">'+
+        c.quotes.map(function(q){return '<div class="quote">'+q+'</div>';}).join('')+
+      '</div>';
+
+    var searchBlob = (c.title + c.org + c.thesis + c.tags.join('') +
+      c.theories.join('') + c.methods.join('') + c.views.join('') + c.invest.join('') +
+      c.chain.map(function(x){return x[0];}).join('')).toLowerCase();
+
+    return '<article class="course reveal" data-theme="'+c.theme+'" data-blob="'+esc(searchBlob)+'">'+
+      '<div class="course-head">'+
+        '<div class="course-idx">'+String(c.n).padStart(2,'0')+'</div>'+
+        '<div class="course-title-wrap">'+
+          '<div class="course-title">'+c.title+'</div>'+
+          '<div class="course-meta">'+c.org+'</div>'+
+          '<div class="course-thesis">'+c.thesis+'</div>'+
+          '<div class="course-tags">'+c.tags.map(tagHTML).join('')+'</div>'+
+        '</div>'+
+        '<div class="course-toggle">+</div>'+
+      '</div>'+
+      '<div class="course-body">'+body+'</div>'+
+    '</article>';
+  }
+
+  list.innerHTML = COURSES.map(courseHTML).join('');
+
+  /* 金句墙：每课取首条 + 一条最具判断力的 */
+  var qItems = [];
+  COURSES.forEach(function(c){
+    qItems.push({t:c.quotes[0], s:c.title});
+    if(c.quotes[1]) qItems.push({t:c.quotes[1], s:c.title});
+  });
+  wall.innerHTML = qItems.map(function(q){
+    return '<div class="wall-item reveal"><div class="wall-text">'+q.t+'</div><div class="wall-src">— '+q.s+'</div></div>';
+  }).join('');
+
+  /* ---------- 展开 / 折叠 ---------- */
+  list.addEventListener('click', function(e){
+    var head = e.target.closest('.course-head');
+    if(!head) return;
+    head.parentElement.classList.toggle('open');
+    observeReveal();
+  });
+
+  var allOpen = false;
+  document.getElementById('expandAll').addEventListener('click', function(){
+    allOpen = !allOpen;
+    list.querySelectorAll('.course').forEach(function(el){
+      if(allOpen){ el.classList.add('open'); } else { el.classList.remove('open'); }
+    });
+    this.textContent = allOpen ? '收起全部' : '展开全部';
+    observeReveal();
+  });
+
+  /* ---------- 筛选 ---------- */
+  function applyFilter(){
+    var q = state.q.trim().toLowerCase();
+    var n = 0;
+    list.querySelectorAll('.course').forEach(function(el){
+      var okTheme = (state.theme === 'all') || (el.dataset.theme === state.theme);
+      var okQ = !q || el.dataset.blob.indexOf(q) > -1;
+      var show = okTheme && okQ;
+      el.style.display = show ? '' : 'none';
+      if(show) n++;
+    });
+    shown.textContent = n;
+  }
+
+  document.querySelectorAll('.chip[data-filter]').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip[data-filter]').forEach(function(c){c.classList.remove('on');});
+      chip.classList.add('on');
+      state.theme = chip.dataset.value;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', function(){
+    state.q = this.value;
+    applyFilter();
+  });
+
+  /* 快捷键 / 聚焦搜索 */
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== searchInput){
+      e.preventDefault(); searchInput.focus();
+    }
+    if(e.key === 'Escape' && document.activeElement === searchInput){
+      searchInput.value=''; state.q=''; applyFilter(); searchInput.blur();
+    }
+  });
+
+  /* ---------- 滚动揭示 ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+
+  function observeReveal(){
+    document.querySelectorAll('.reveal:not(.in)').forEach(function(el){ io.observe(el); });
+  }
+  observeReveal();
+  window.__observeReveal = observeReveal;
+
+  /* ---------- 数字滚动 ---------- */
+  var numIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target, target = parseInt(el.dataset.count,10), suffix = el.dataset.suffix || '';
+      var t0 = null, dur = 1100;
+      function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1,(ts-t0)/dur);
+        var eased = 1 - Math.pow(1-p, 3);
+        el.textContent = Math.round(target*eased) + (p===1 ? suffix : '');
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+      numIO.unobserve(el);
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.metric-num').forEach(function(el){ numIO.observe(el); });
+})();
+
+/* 被嵌入主页 iframe 时隐藏自身导航，避免双重 nav */
+if(window.self !== window.top){ document.body.classList.add('embedded'); }
+
+
+/* ============================================================
+   导航 · 进度 · 回到顶部
+   ============================================================ */
+(function(){
+  var nav = document.getElementById('nav');
+  var prog = document.getElementById('progress');
+  var topBtn = document.getElementById('topBtn');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+
+  function onScroll(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    prog.style.width = Math.min(100, (y/max)*100) + '%';
+    if(y > 20){ nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+    topBtn.classList.toggle('show', y > 600);
+
+    var cur = '';
+    sections.forEach(function(s){
+      if(s.getBoundingClientRect().top <= 120) cur = s.id;
+    });
+    links.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+
+/* ============================================================
+   背景：抽象数据网络（节点 + 流动连线）
+   ============================================================ */
+(function(){
+  var cv = document.getElementById('macro-net');
+  if(!cv) return;
+  var ctx = cv.getContext('2d');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,DPR=Math.min(2, window.devicePixelRatio||1), nodes=[], raf=null;
+
+  function seed(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+  function build(){
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W*DPR; cv.height = H*DPR;
+    cv.style.width = W+'px'; cv.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var rnd = seed(20261017);
+    var count = Math.max(28, Math.min(64, Math.floor(W/22)));
+    nodes = [];
+    for(var i=0;i<count;i++){
+      nodes.push({
+        x: rnd()*W, y: rnd()*H,
+        vx: (rnd()-0.5)*0.16, vy: (rnd()-0.5)*0.16,
+        r: 1.2 + rnd()*2.0
+      });
+    }
+  }
+
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,a,b,dx,dy,d;
+    for(i=0;i<nodes.length;i++){
+      a = nodes[i];
+      a.x += a.vx; a.y += a.vy;
+      if(a.x < -20) a.x = W+20; if(a.x > W+20) a.x = -20;
+      if(a.y < -20) a.y = H+20; if(a.y > H+20) a.y = -20;
+    }
+    for(i=0;i<nodes.length;i++){
+      a = nodes[i];
+      for(j=i+1;j<nodes.length;j++){
+        b = nodes[j];
+        dx = a.x-b.x; dy = a.y-b.y; d = Math.sqrt(dx*dx+dy*dy);
+        if(d < 148){
+          ctx.strokeStyle = 'rgba(31,122,107,' + (0.11*(1-d/148)).toFixed(3) + ')';
+          ctx.lineWidth = 0.7;
+          ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(61,111,142,0.24)';
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start(){ if(!raf && !reduce) frame(); }
+  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+
+  build();
+  start();
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt); rt = setTimeout(function(){ build(); }, 180);
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ stop(); } else { start(); }
+  });
+})();
+</script>
+</body>
+</html>

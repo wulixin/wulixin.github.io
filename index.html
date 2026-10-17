@@ -536,6 +536,113 @@ body{
   .nav-toggle{display:flex}
   .finance-intro{margin:-10px 0 32px;font-size:14px}
 }
+
+/* ============================================================
+   RESEARCH CENTER — 全球宏观 / 中观产业 / 区域微观
+   ============================================================ */
+.r-tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;
+  padding:6px;border-radius:14px;background:var(--glass);
+  border:1px solid var(--glass-border);width:fit-content;max-width:100%;
+}
+.r-tab{
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+  padding:9px 18px;border-radius:10px;border:1px solid transparent;
+  background:transparent;color:var(--t-secondary);transition:var(--tr-fast);
+  display:flex;align-items:center;gap:7px;
+}
+.r-tab:hover{color:var(--t-primary);background:rgba(31,122,107,.07)}
+.r-tab.active{
+  color:#fff;background:linear-gradient(135deg,var(--c-blue),var(--c-violet));
+  box-shadow:0 3px 12px rgba(31,122,107,.24);
+}
+.r-tab .r-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--c-cyan);opacity:.7;
+}
+.r-tab.active .r-dot{background:#fff;opacity:.9}
+
+.r-panel{display:none}
+.r-panel.active{display:block;animation:rFade .45s var(--ease-out)}
+@keyframes rFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.r-frame-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:14px 18px;border-radius:14px 14px 0 0;
+  background:var(--glass);border:1px solid var(--glass-border);border-bottom:none;
+  backdrop-filter:blur(18px);
+}
+.r-frame-title{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:700}
+.r-frame-title .r-mark{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+  color:#fff;font-size:12px;font-weight:800;font-family:var(--mono,ui-monospace,Menlo,monospace);
+}
+.r-frame-actions{display:flex;gap:8px}
+.r-btn{
+  font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;
+  padding:6px 14px;border-radius:9px;color:var(--c-blue);
+  border:1px solid var(--glass-border-hover);background:rgba(255,255,255,.6);
+  transition:var(--tr-fast);display:inline-flex;align-items:center;gap:6px;
+}
+.r-btn:hover{background:var(--glass-hover);transform:translateY(-1px);box-shadow:0 4px 14px rgba(23,72,64,.10)}
+.r-btn.solid{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(135deg,var(--c-blue),var(--c-violet));
+  box-shadow:0 3px 12px rgba(31,122,107,.22);
+}
+.r-frame-wrap{
+  border:1px solid var(--glass-border);border-radius:0 0 14px 14px;
+  overflow:hidden;background:var(--bg-surface);
+  box-shadow:0 10px 34px rgba(23,72,64,.10);
+}
+.r-frame-wrap iframe{
+  display:block;width:100%;height:860px;border:0;
+  background:var(--bg-surface);
+}
+.r-summary{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:18px;
+}
+.r-stat{
+  padding:14px 16px;border-radius:12px;background:var(--glass);
+  border:1px solid var(--glass-border);transition:var(--tr);
+}
+.r-stat:hover{border-color:var(--glass-border-hover);transform:translateY(-2px)}
+.r-stat b{
+  display:block;font-family:var(--mono,ui-monospace,Menlo,monospace);
+  font-size:20px;color:var(--c-blue);letter-spacing:-.5px;
+}
+.r-stat span{font-size:12.5px;color:var(--t-muted)}
+
+/* 占位骨架 */
+.r-skeleton{
+  padding:26px;border-radius:16px;background:var(--glass);
+  border:1px solid var(--glass-border);backdrop-filter:blur(18px);
+}
+.r-skeleton-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.r-skeleton-head h3{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.r-status{
+  font-size:11.5px;font-weight:700;letter-spacing:1.2px;padding:3px 10px;border-radius:999px;
+  background:rgba(176,112,58,.12);color:var(--c-gold);
+  font-family:var(--mono,ui-monospace,Menlo,monospace);text-transform:uppercase;
+}
+.r-skeleton p{font-size:14px;color:var(--t-secondary);line-height:1.8;margin-bottom:18px;max-width:760px}
+.r-mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.r-mod{
+  padding:16px 18px;border-radius:12px;border:1px dashed var(--glass-border-hover);
+  background:rgba(255,255,255,.45);transition:var(--tr);
+}
+.r-mod:hover{background:rgba(255,255,255,.75);border-style:solid;transform:translateY(-2px)}
+.r-mod .r-mod-title{font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.r-mod .r-mod-desc{font-size:12.8px;color:var(--t-secondary);line-height:1.65}
+.r-mod .r-mod-meta{
+  font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:10.5px;
+  color:var(--t-dim);margin-top:8px;letter-spacing:.4px;
+}
+@media(max-width:768px){
+  .r-frame-wrap iframe{height:620px}
+  .r-tabs{width:100%}
+  .r-tab{flex:1;justify-content:center;padding:9px 10px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -561,6 +668,7 @@ body{
       <li><a href="#python-skills">Python 生态</a></li>
       <li><a href="#edu-skills">教育软件</a></li>
       <li><a href="#quandl-agent">投研 Agent</a></li>
+      <li><a href="#research">研究中心</a></li>
       <li><a href="#about">关于我</a></li>
       <li><a href="https://github.com/wulixin" target="_blank" class="nav-cta">GitHub</a></li>
     </ul>
@@ -853,6 +961,137 @@ body{
   </section>
 
   <!-- About -->
+  <!-- ==================== RESEARCH CENTER ==================== -->
+  <section class="section" id="research">
+    <div class="section-header reveal">
+      <span class="eyebrow eyebrow-finance"><span class="bar"></span>RESEARCH CENTER</span>
+      <h2>研究<span class="accent">中心</span></h2>
+      <p>全球宏观 · 中观产业研究 · 区域微观研究——自上而下三层研究体系，宏观定方向、中观定赛道、微观定标的</p>
+    </div>
+
+    <div class="r-tabs reveal reveal-delay-1">
+      <button class="r-tab active" data-panel="macro"><span class="r-dot"></span>全球宏观</button>
+      <button class="r-tab" data-panel="industry"><span class="r-dot"></span>中观产业研究</button>
+      <button class="r-tab" data-panel="region"><span class="r-dot"></span>区域微观研究</button>
+    </div>
+
+    <!-- 全球宏观：嵌入全球宏观研究中心 -->
+    <div class="r-panel active" id="panel-macro">
+      <div class="r-frame-head reveal reveal-delay-2">
+        <div class="r-frame-title">
+          <span class="r-mark">M</span>
+          全球宏观研究中心 · 13 门券商宏观框架课程知识体系
+        </div>
+        <div class="r-frame-actions">
+          <button class="r-btn" id="frameReload">↻ 重新加载</button>
+          <a class="r-btn solid" href="global-macro-center.html" target="_blank">⤢ 全屏打开</a>
+        </div>
+      </div>
+      <div class="r-frame-wrap reveal reveal-delay-2">
+        <iframe id="macroFrame" src="global-macro-center.html" title="全球宏观研究中心" loading="lazy"></iframe>
+      </div>
+      <div class="r-summary reveal reveal-delay-3">
+        <div class="r-stat"><b>13</b><span>门券商宏观课程</span></div>
+        <div class="r-stat"><b>74</b><span>条核心理论</span></div>
+        <div class="r-stat"><b>181</b><span>个框架节点</span></div>
+        <div class="r-stat"><b>116</b><span>条可验证观点</span></div>
+        <div class="r-stat"><b>65</b><span>条投资理念</span></div>
+      </div>
+    </div>
+
+    <!-- 中观产业研究：骨架预留 -->
+    <div class="r-panel" id="panel-industry">
+      <div class="r-skeleton reveal">
+        <div class="r-skeleton-head">
+          <h3>中观产业研究</h3>
+          <span class="r-status">Content In Progress</span>
+        </div>
+        <p>
+          承接全球宏观的判断，落到产业层面：以产业链图谱为骨架，用景气度、产能周期与政策约束三类指标交叉验证赛道选择。
+          以下模块为预留结构，后续逐项填充内容与数据。
+        </p>
+        <div class="r-mod-grid">
+          <div class="r-mod">
+            <div class="r-mod-title">🔗 产业链图谱</div>
+            <div class="r-mod-desc">上游资源—中游制造—下游应用的环节拆分，标注价值量分布与议价能力</div>
+            <div class="r-mod-meta">MODULE 01 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">📈 行业景气跟踪</div>
+            <div class="r-mod-desc">量价利三维度高频跟踪：产量、价格、毛利率与库存周期的象限定位</div>
+            <div class="r-mod-meta">MODULE 02 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🏭 产能与资本开支周期</div>
+            <div class="r-mod-desc">在建工程/固定资产、资本开支现金流、投产节奏与产能利用率</div>
+            <div class="r-mod-meta">MODULE 03 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🧭 政策与产业规划映射</div>
+            <div class="r-mod-desc">五年规划专栏、专项规划与约束性指标 → 细分赛道的传导路径</div>
+            <div class="r-mod-meta">MODULE 04 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🌐 全球竞争力与出海</div>
+            <div class="r-mod-desc">产能出海 / 品牌出海 / 商业模式出海三类路径与可比公司对照</div>
+            <div class="r-mod-meta">MODULE 05 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">⚖️ 行业比较与配置权重</div>
+            <div class="r-mod-desc">景气—估值—拥挤度三维打分，输出超配/标配/低配结论</div>
+            <div class="r-mod-meta">MODULE 06 · 待填充</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 区域微观研究：骨架预留 -->
+    <div class="r-panel" id="panel-region">
+      <div class="r-skeleton reveal">
+        <div class="r-skeleton-head">
+          <h3>区域微观研究</h3>
+          <span class="r-status">Content In Progress</span>
+        </div>
+        <p>
+          落到区域与企业主体：以地方资源禀赋、产业结构与政策落地能力为坐标，建立可比对、可跟踪的微观数据库。
+          以下模块为预留结构，后续逐项填充内容与数据。
+        </p>
+        <div class="r-mod-grid">
+          <div class="r-mod">
+            <div class="r-mod-title">🗺 区域资源禀赋</div>
+            <div class="r-mod-desc">能源、矿产、农业与人力资源的存量分布与开发强度</div>
+            <div class="r-mod-meta">MODULE 01 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🏗 地方产业结构</div>
+            <div class="r-mod-desc">主导产业、产业链配套度与集群效应的量化刻画</div>
+            <div class="r-mod-meta">MODULE 02 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">💰 地方财政与债务</div>
+            <div class="r-mod-desc">四本账口径还原、广义财政力度与融资平台债务可持续性</div>
+            <div class="r-mod-meta">MODULE 03 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🏢 企业微观数据库</div>
+            <div class="r-mod-desc">区域内上市与非上市主体的财务、股权与资本运作事件库</div>
+            <div class="r-mod-meta">MODULE 04 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">🔄 控制权变更与并购</div>
+            <div class="r-mod-desc">地方国资、央企、民企三类收购主体偏好与整合风险跟踪</div>
+            <div class="r-mod-meta">MODULE 05 · 待填充</div>
+          </div>
+          <div class="r-mod">
+            <div class="r-mod-title">📊 区域比较与案例库</div>
+            <div class="r-mod-desc">跨区域横向对标与典型样本的长周期复盘</div>
+            <div class="r-mod-meta">MODULE 06 · 待填充</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="about">
     <div class="section-header reveal">
       <span class="eyebrow eyebrow-about"><span class="bar"></span>PROFILE</span>
@@ -1816,6 +2055,44 @@ body{
   document.querySelectorAll('.stat-num').forEach(function(el){
     statObserver.observe(el);
   });
+})();
+
+/* ============================================================
+   研究中心 · 三板块切换 + iframe 控制
+   ============================================================ */
+(function(){
+  var tabs = document.querySelectorAll('.r-tab');
+  var panels = {
+    macro: document.getElementById('panel-macro'),
+    industry: document.getElementById('panel-industry'),
+    region: document.getElementById('panel-region')
+  };
+  if(!tabs.length || !panels.macro) return;
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      Object.keys(panels).forEach(function(k){
+        if(panels[k]) panels[k].classList.toggle('active', k === tab.dataset.panel);
+      });
+      /* 隐藏面板内的元素不会被 IntersectionObserver 触发，切换后手动点亮 */
+      var target = panels[tab.dataset.panel];
+      if(target){
+        target.querySelectorAll('.reveal').forEach(function(el, i){
+          setTimeout(function(){ el.classList.add('visible'); }, i * 60);
+        });
+      }
+    });
+  });
+
+  var reloadBtn = document.getElementById('frameReload');
+  var frame = document.getElementById('macroFrame');
+  if(reloadBtn && frame){
+    reloadBtn.addEventListener('click', function(){
+      frame.src = frame.src;
+    });
+  }
 })();
 </script>
 
