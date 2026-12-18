@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国元证券研究框架体系的定义和差异化——以消费品为例</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b0703a">NO.05</div><h1>国元证券研究框架体系的定义和差异化——以消费品为例</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b0703a">消费</span></div><div class="sc-thesis">国元证券&quot;SAC证券培训&quot;课件：以消费品为样本，先定义卖方研究框架体系（行业研究—公司研究—资产定价的三问法与&quot;市场容量×市占率×净利率×PE&quot;定价链），再给出实现研究差异化的路径（比别人更多的信息 + 比别人更好的逻辑）与可落地的供需/估值模型案例。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>一篇研究报告通常需要回答三个问题：1.这是一个什么样的行业？2.这是一家什么样的公司？3.资产如何定价？</li><li>行业研究 = 需求端（市场空间，分析整体规模）+ 供给端（行业格局，分析从业企业）——行业远期成长。</li><li>公司研究 = 公司质地（商业模式、经营业绩）+ 核心竞争优势——公司是否具备投资价值？</li><li>波特五力模型是用于行业分析和商业战略研究的理论模型，提出决定行业竞争强度和市场吸引力的五种力量。</li><li>消费品公司定价逻辑（四要点链式拆解）：公司市场价值 = 市场容量 × 市占率 × 净利率 × PE。</li><li>研究成果差异化只有两条路径：你有比别人更多的信息；你有比别人更好的逻辑。</li><li>估值方法须按行业性质、经营特征、所处生命周期阶段选择，不同公司按竞争地位、核心竞争优势及壁垒、盈利表现给予不同估值。</li><li>供需模型推演价格的方法论：把总需求拆为&quot;产量 × 单耗&quot;，把需求增长拆为&quot;量增 + 结构转化 + 单耗变动&quot;三项之和。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 44 节点</span></h2><ol class="lst chain"><li class="hi">总纲：研究报告三问</li><li class="hi">　1.这是一个什么样的行业？→ 行业研究：需求端（市场空间/整体规模）+ 供给端（行业格局/从业企业）→ 行业远期成长</li><li class="hi">　2.这是一家什么样的公司？→ 公司研究：公司质地（商业模式、经营业绩）+ 核心竞争优势 → 公司是否具备投资价值</li><li>　3.资产如何定价？→ 定价要素与估值方法（相对估值 PE/PB/PS/PEG、绝对估值 DCF）</li><li class="hi">核心框架：研究中的四项核心要点（消费品公司定价逻辑，课件框架图）</li><li>　消费品公司定价逻辑</li><li class="hi">　　所在行业市场空间有多大 → 市场容量 ×【对标行业研究逻辑：行业需求分析】</li><li class="hi">　　公司核心竞争力 → 市占率 ×【行业供给格局】</li><li class="hi">　　公司盈利能力 → 净利率 ×【长期稳态净利率】</li><li class="hi">　　公司投资价值 → PE ×【因行业特征而异】</li><li class="hi">　　关键节点：市场容量 × 市占率 × 净利率 × PE → 公司市场价值</li><li class="hi">行业分析链：这是一个什么样的行业</li><li>　市场容量有多大 → 四种常见测算方法（见 Research methods）</li><li>　增长驱动力是什么 → 结合供需两侧的长短期催化因素</li><li>　　需求端：渗透率提升、量增（下游新增需求、消费频次增加）、价增（提价）</li><li>　　供给端：市场集中度提升、产业链优化</li><li>　　其他：经济社会环境变化、政策指引等催化因素</li><li>　竞争格局如何 → 行业供给端以分析业内竞争格局/市场集中度为主</li><li class="hi">　　获取行业公司市场排名和市占率 → 用 CR 分析</li><li>　　分散型（如百花齐放的快速消费品）／集中型（如向头部品牌集中的家电业）</li><li>　　映射到市场结构：完全竞争、垄断竞争、寡头垄断、完全垄断</li><li class="hi">公司分析链：这是一家什么样的公司</li><li>　公司介绍 → 公司基本情况概览：发展历程、股权结构、管理层团队</li><li>　商业模式 → 一句话概括：公司通过什么渠道为谁提供什么产品或服务，收入与成本是多少（即盈利模式）</li><li>　　盈利模式分析：公司营收（分产品、分渠道、分地区）、毛利净利水平、费用率</li><li>　核心竞争力 → 消费品公司竞争优势常见分析要素</li><li class="hi">　　品牌力（先发优势、品牌定位、消费者粘性、品牌定价权…）</li><li class="hi">　　产品力（产品矩阵、产品差异化、产品结构、产量扩张…）</li><li class="hi">　　渠道力（线上线下渠道建设、直营/加盟/经销模式优劣势、区域优势、品牌出海…）</li><li>　　营销推广、技术研发、供应链管理…</li><li>　定价要素 → PE 估值参考：公司所在行业估值水平、业内可比公司平均估值、公司过往和预期业绩表现</li><li class="hi">估值方法树</li><li>　相对估值法 → PE / PB / PS / PEG → 可比公司 P/E 均值 → 目标公司估值范围 → 市值与对应股价</li><li>　绝对估值法——DCF 模型 → P = ΣCF_i/(1+r)^i → WACC 假设 → 永续增长率 g → 企业价值 NPV → 股权价值</li><li class="hi">研究差异化实现链（课件框架图）</li><li>　研究成果差异化</li><li class="hi">　　你有比别人更多的信息</li><li class="hi">　　你有比别人更好的逻辑</li><li class="hi">供需模型案例链（纸浆）</li><li>　木浆总需求 = 纸种产量 × 平均吨纸耗</li><li>　木浆需求增长 = 纸种产量增长带来的增量 ＋ 非木浆转化木浆带来的增长 ＋ 纸浆耗量变动带来的增长</li><li>　　① Σ木浆系纸种产量增长 × 上年吨纸浆耗量</li><li>　　② 非木浆消耗量减少</li><li class="hi">　　③ 耗量变动带来的增长（图中蓝框标注&quot;①-②-③&quot;，截图模糊）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 26 条</span></h2><ol class="lst"><li>数据源</li><li>　行业研究报告与公司深度报告（课件示例：《户外动力设备行业深度》《华旺科技公司深度》）。</li><li>　海外上市公司定期报告、投资者交流 PPT；海外投行相关行业/公司研究报告。</li><li>　行业经典理论书籍：案例用《Maritime Economics, 3rd Edition》（PDF）。</li><li>　维基百科相关词条的参考文献。</li><li>　彭博（Bloomberg）数据：案例称&quot;油运行业平均周期 27 年，彭博数据最高权限 30 年&quot;。</li><li>　Wind 数据（图 14 行业估值变化：资料来源 Wind，国元证券研究所）。</li><li>指标构建 / 测算口径</li><li>　市场容量测算四法（课件原文口径）：</li><li>　　现有市场规模 × 复合平均增速；</li><li>　　量价拆分：消费人群数量 × 市场渗透率 × 人均消费金额；平均销量 × 平均售价；</li><li>　　龙头企业市场规模/市占率；行业整体市场规模 × 细分行业占比；</li><li>　　参考发达国家行业市场规模，根据两国表现（发展成熟度）进行调整。</li><li>　生活用纸测算口径（表）：总人口（万人）× 人均用量（kg）→ 消费量（万吨）× 单位价格（元/吨）→ 市场规模（亿元）。</li><li>　竞争格局：CR（行业集中度）＋ 市占率排名；市场结构四分法。</li><li>　竞争优势：品牌力、产品力、渠道力、营销推广/技术研发/供应链管理。</li><li>模型</li><li>　波特五力模型：潜在进入者（进入威胁）、供方（供方议价能力）、买方（买方议价能力）、替代品（替代威胁）→ 产业内竞争者（现有企业间的竞争）。</li><li>　相对估值模型：可比公司市值 A、归母净利润 B1/B2/B3（2021E/2022E/2023E），P/E = A/B1、A/B2、A/B3，取均值 C1/C2/C3，估算目标公司市值与股价。</li><li>　绝对估值 DCF：P = Σ(i=1~n) CF_i/(1+r)^i；WACC 假设含无风险利率 Rf、市场收益率 Rm、Beta、股权成本 Re = Rf + Beta×(Rm−Rf)、债务成本 Rd、股权比 E/V、债务比 D/V、所得税 t，WACC = E/V×Re + D/V×Rd×(1−t)（截图模糊，课件小字近似&quot;E/V×Rd+D/V×Rd×(1−t)&quot;）；股权计算含永续增长率 g、企业价值 NPV、净债务、少数股东权益、股本价值。</li><li>　供需模型：木浆需求增长动能推演（量、结构、单耗三因子）；配套图表含废纸浆及非木浆需求分析、废纸浆进口量、本土木浆占木浆需求比重、木浆与溶解浆价差（元/吨）、吨纸浆与吨纸价差相关性。</li><li>验证方法</li><li>　对标发达国家行业市场规模，按两国表现/发展成熟度调整（跨境校验）。</li><li>　参考可比公司 P/E 均值，判断目标公司估值范围，并结合归母净利润预测估算市值及对应股价（横向校验）。</li><li>　对一致预期做逻辑漏洞检验：纸浆案例直接设问&quot;多方逻辑是否存在漏洞&quot;&quot;怎样搭建合理的模型&quot;。</li><li>　长周期复盘：用经典理论书籍弥补数据库历史区间不足（油运 27 年周期 vs 彭博 30 年权限）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>先定行业方向：需求端（市场空间/整体规模）+ 供给端（行业格局/从业企业）→ 判断&quot;行业远期成长&quot;，这是所有消费品研究的起点。</li><li>再定公司方向：公司质地（商业模式、经营业绩）+ 核心竞争优势 → 判断&quot;公司是否具备投资价值&quot;。</li><li>用四因子框架定位价值来源：市场容量 × 市占率 × 净利率 × PE = 公司市场价值；明确超额收益押注的是赛道 β（容量）、公司 α（市占率）、经营质量（净利率）还是估值/风险偏好（PE）。</li><li>坚持研究差异化战略：成果差异化只能来自&quot;比别人更多的信息&quot;或&quot;比别人更好的逻辑&quot;，二者至少占其一，否则研究无超额价值。</li><li>增长方向从供需两侧长短期催化因素切入：需求端看渗透率提升、量增（下游新增需求、消费频次增加）、价增（提价）；供给端看市场集中度提升、产业链优化；再叠加经济社会环境变化、政策指引。</li><li>竞争格局方向决定长期盈利：先认清市场结构（完全竞争/垄断竞争/寡头垄断/完全垄断）——&quot;市场结构决定企业定价策略，影响长期净利水平&quot;。</li><li>估值锚定战略：按行业性质、经营特征、生命周期阶段选估值方法；按公司竞争地位、核心竞争优势及壁垒、盈利表现给差异化估值。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>市场容量赛道测算：四法择一并交叉验证——现有市场规模×复合平均增速；量价拆分（消费人群数量×市场渗透率×人均消费金额；平均销量×平均售价）；龙头企业市场规模/市占率或行业整体市场规模×细分行业占比；参考发达国家市场规模按两国表现调整。</li><li>赛道类型识别：用 CR 把行业分为分散型（如百花齐放的快速消费品）与集中型（如向头部品牌集中的家电业），分散赛道重品牌/渠道，集中赛道重集中度提升节奏。</li><li>公司壁垒拆解：按品牌力（先发优势、品牌定位、消费者粘性、品牌定价权）—产品力（产品矩阵、差异化、产品结构、产量扩张）—渠道力（线上线下、直营/加盟/经销、区域优势、品牌出海）—营销推广/技术研发/供应链管理逐项定位核心优势。</li><li>估值方法赛道匹配：PE→盈利相对稳定、周期性较弱的行业；PB→周期性较强、拥有大量固定资产且账面价值较稳定；PS→销售收入稳定、波动性小且不像利润易被操纵（可用于亏损公司）；PEG→高成长性行业；DCF→处于较为稳定发展阶段的公司。</li><li>节奏把握：用&quot;长周期复盘+短周期拐点&quot;组合——油运行业平均周期 27 年、彭博数据权限 30 年，须用经典理论书籍补足更长历史；木浆价格用季度级暴涨（2017 年 8 月起一个季度内暴涨 40%）识别供需拐点。</li><li>信息节奏：建立&quot;行业经典理论书籍 → 海外上市公司定期报告与投资者交流 PPT → 海外投行研报 → 维基百科词条参考文献&quot;的常态化信息先发流程。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>建量价拆分表并做敏感性测算：逐项填&quot;消费人群数量×市场渗透率×人均消费金额&quot;或&quot;平均销量×平均售价&quot;，参照生活用纸表把总人口（万人）、人均用量（kg）、消费量（万吨）、单位价格（元/吨）、市场规模（亿元）逐年排至 2030 年。</li><li>搭供需模型推演价格：木浆总需求 = 纸种产量 × 平均吨纸耗；木浆需求增长 = 纸种产量增长带来的增量（①Σ木浆系纸种产量增长×上年吨纸浆耗量）+ 非木浆转化木浆带来的增长（②非木浆消耗量减少）+ 纸浆耗量变动带来的增长（③，截图模糊），逐项量化验证&quot;新增供给&lt;新增需求&quot;是否成立。</li><li>可比公司估值落地动作：列可比公司市值（亿元）、归母净利润（亿元）2021E/2022E/2023E，算 P/E 取均值 C1/C2/C3，判断目标公司估值范围，结合归母净利润预测估算市值及对应股价。</li><li>案例实操锚点：周大福(1929.HK)/老凤祥(600612.SH)/周大生(002867.SZ) PE(2021E)=24.79x/13.57x/15.45x，加权平均 17.94x；参考蒂芙尼 2019 年 PE 29.7x（2020 年被 LVHM 收购，故用 2019 年数据），给予 PE(2021E) 25x–30x，对应市值 285.45 亿元–342.54 亿元。</li><li>DCF 参数化动作：列 Rf、Rm、Beta、Re=Rf+Beta×(Rm−Rf)、Rd、E/V、D/V、t → 算 WACC → 设永续增长率 g → 算企业价值 NPV → 减净债务、少数股东权益 → 得股本价值（P=ΣCF_i/(1+r)^i）。</li><li>一致预期质疑动作：面对&quot;多方继续看涨&quot;先问两句——&quot;多方逻辑是否存在漏洞？&quot;&quot;怎样搭建合理的模型？&quot;；用供需平衡表而非叙事下结论。</li><li>市占率反推动作：龙头企业市场规模 ÷ 市占率反推行业整体规模；行业整体市场规模 × 细分行业占比定位细分赛道容量。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>研究报告的三个终极问题：这是一个什么样的行业？这是一家什么样的公司？资产如何定价？</li><li>消费品公司定价逻辑四项核心要点：市场容量 × 市占率 × 净利率 × PE = 公司市场价值，分别对标行业需求分析、行业供给格局、长期稳态净利率、因行业特征而异。</li><li>市场容量有四类常见测算方法：现有市场规模×复合平均增速；量价拆分；龙头企业市场规模/市占率或行业整体×细分占比；参考发达国家市场规模按表现调整。</li><li>生活用纸案例：2030 年我国生活用纸行业规模有望接近三千亿——表中 2025 年 2027 亿元、2030 年 2712 亿元；人均用量由 2013 年 4.4kg 升至 2030 年 10.9kg，单位价格由 12,871 元/吨升至 16,816 元/吨。</li><li>成人失禁用品市场预计从 2021 年 75.1 亿元增长至 2030 年 408.3 亿元，CAGR 20.7%，假设 60 岁以上老年群体渗透率每年提升约 0.2pct（部分文字截图模糊）。</li><li>竞争格局用 CR 分析：快速消费品多为分散型（百花齐放），家电业为集中型（向头部品牌集中）；&quot;市场结构决定企业定价策略，影响长期净利水平&quot;。</li><li>公司 PE 估值通常参考：公司所在行业估值水平、业内可比公司平均估值、公司过往和预期业绩表现；不同行业与公司给予不同估值。</li><li>纸浆案例：2017 年 8 月起全球木浆现货市场价格一个季度内暴涨 40%，突破历史高点；&quot;多方&quot;以限废令拉动废纸转木浆需求、新增文化纸和生活用纸产能（新增供给&lt;新增需求）为由继续看涨，课件要求检验其逻辑漏洞并搭建合理模型。</li><li>2011 年以来全球大宗商品波动率对比：WTI原油 32%、铜 28%、镍 28%、铁矿石 26%、铝 20%、大豆 22%、LME金属 17%、牛 19%、外汇 14%、纸浆约 5%（最后一项截图模糊）。</li><li>航运案例：油运行业平均周期 27 年，彭博数据最高权限 30 年，须用经典理论书籍（《Maritime Economics, 3rd Edition》）建立长周期复盘并推演供需关系。</li><li>可比公司估值案例：周大福/老凤祥/周大生 PE(2021E) 24.79x/13.57x/15.45x，加权平均 17.94x；给予目标公司 PE(2021E) 25x–30x，对应市值 285.45 亿元–342.54 亿元。</li><li>信息先发优势四来源：行业经典理论书籍、海外上市公司定期报告和投资者交流 PPT、海外投行相关行业/公司研究报告、维基百科相关词条的参考文献。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>卖方研究的价值在于回答&quot;行业—公司—资产定价&quot;三问，并把基本面研究最终转化为可定价的&quot;公司市场价值&quot;，研究要能落到数字与信号。</li><li>四因子定价框架提示配置思路：超额收益可拆解为市场容量扩张（赛道 β）、市占率提升（公司 α）、净利率提升（经营质量）、PE 抬升（估值/风险偏好）四个来源，建仓前应明确押注哪一因子、并跟踪该因子的验证指标。</li><li>估值方法必须与行业属性匹配，避免&quot;一把尺子量到底&quot;：周期看 PB、稳定盈利看 PE、亏损成长看 PS/PEG、稳定发展阶段看 DCF。</li><li>研究差异化是超额收益的上游：通过经典理论、海外财报/交流材料、投行研报与百科文献构建信息先发优势，再用更好的逻辑（供需模型、量价拆分）而非叙事去验证一致预期。</li><li>风险提示意识：课件案例强调对&quot;多方一致逻辑&quot;做漏洞检验（纸浆&quot;新增供给&lt;新增需求&quot;是否成立），警惕线性外推；长周期行业（如油运 27 年周期）须警惕数据库历史区间不足导致的误判。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;研究是为了解决什么问题？一篇研究报告通常需要回答以下问题：1.这是一个什么样的行业？2.这是一家什么样的公司？3.资产如何定价？&quot;</div><div class="q">&quot;行业研究：需求端（市场空间，分析整体规模）+供给端（行业格局，分析从业企业）——行业远期成长。&quot;</div><div class="q">&quot;一句话概括商业模式：公司通过什么渠道为谁提供什么产品或服务，收入与成本是多少（即盈利模式）。&quot;</div><div class="q">&quot;研究成果差异化：你有比别人更多的信息；你有比别人更好的逻辑。&quot;</div><div class="q">&quot;现金流量贴现法就是把企业未来特定期间内的预期现金流量还原为当前现值。&quot;</div><div class="q">&quot;背景：2017年8月起，全球木浆现货市场价格一个季度内暴涨40%，突破历史高点……问题：1.多方逻辑是否存在漏洞。2.怎样搭建合理的模型？&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

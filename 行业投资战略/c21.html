@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券石油化工行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#a8632f">NO.21</div><h1>长江证券石油化工行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#a8632f">周期</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">长江证券（CHANGJIANG SECURITIES）·长江证券研究所</span></div><div class="sc-thesis">以&quot;石化产业链重心东移、大石化时代登场&quot;为产业主线，用&quot;供需—成本—博弈—估值&quot;四维框架研究原油、天然气、化纤（PTA/涤纶长丝/PX）三大链条，寻找民营炼化成长蓝海与各环节景气切换中的投资机会。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>产业链随资源布局并向消费地东移：早期石油化工产业链随油田布局（&quot;油田在哪，石油化工产业链布局在哪&quot;），产业链东移是解决区域性不平衡的核心，大石化时代重磅登场。</li><li>产能周期决定景气：产能扩张周期收缩，行业将迎来新的景气周期；化工品价格底部已现，价格中枢开始企稳回升。</li><li>原油定价的中枢与边界：原油是最重要的大宗商品之一，其价格与全球政治走向及经济发展息息相关；二战后在全球经济中的重要性不断凸显，价格波动幅度更加剧烈；中长期价格中枢将维持在中位区间。</li><li>页岩油决定油价上下限定价权：油价下限由页岩油区块平均收支平衡点支撑，区间震荡将成为常态。</li><li>OPEC+ 内部利益不统一：OPEC+ 内部财政水平方差大、内部利益不统一，产油国抗风险能力差异导致对油价走势判断与应对措施分歧；博弈之势已成，需求疲弱期减产协议大概率落地。</li><li>龙头范式映射民营炼化：从石化龙头台塑的崛起，看民营炼化成长的蓝海；产能扩张后估值中枢上移可被验证。</li><li>天然气供需缺口逻辑：国内市场供需缺口凸显——需求增速高、季节性缺口明显、下游 LNG 工厂及接收站逐步放开。</li><li>化纤链条的景气分层：化纤产业链中 PTA 为最景气一环，涤纶长丝供需两端双重利好、盈利性向好，PX 下游化纤产量占世界首位、需求潜力巨大。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 26 节点</span></h2><ol class="lst chain"><li class="hi">石油化工行业研究框架（总纲）</li><li class="hi">　主线一：产业链重心东移 / 大石化时代</li><li>　　【关键节点】早期产业链随油田布局：油田在哪，产业链布局在哪</li><li class="hi">　　产业链演进阶段图：第一/二/三/四阶段（阶段节点小字截图模糊）</li><li>　　随油田形成的区域集群：新疆（独山子、克拉玛依）、东北（大庆、辽河）、京津冀+山东（胜利、大港、华北）、陕甘宁（玉门、长庆）、华中（中原）</li><li>　　【关键节点】产业链东移是解决区域性不平衡的核心 → 七大炼化基地：河北曹妃甸、大连长兴岛、江苏连云港、浙江宁波、上海漕泾、福建古雷、广东惠州</li><li>　　【关键节点】产能扩张周期收缩 → 化工品价格底部已现、价格中枢企稳回升 → 新景气周期</li><li class="hi">　主线二：估值对标 / 民营炼化蓝海</li><li>　　台塑案例链：乙烯产能扩张 → 市值中枢上移 → PE/PB 中枢上移、股息率对标</li><li>　　【关键节点】台塑 50 指数为对标基准；上海石化、荣盛石化做股息率横向对照</li><li class="hi">　品种一：原油——中长期价格中枢维持中位区间</li><li>　　价格历史：全球油价波动简史（1860—2010）</li><li>　　量化指标四大类：宏观指标 / 市场情绪 / 原油基本面（供给端、需求端） / 其它指标</li><li>　　【关键节点】页岩油 BEP 定价下限（Brent 底部支撑约 50 美元/桶、BEP 约 45 美元/桶）</li><li>　　【关键节点】OPEC+ 博弈：美国/俄罗斯/沙特 × 增产/减产 = 8 种情景组合</li><li class="hi">　品种二：天然气——国内市场供需缺口凸显</li><li>　　供给端：全球天然气贸易路线图（LNG / 管道气），进口对外依赖度逐年增加</li><li>　　需求端：2017 年增速达 14.7%、季节性缺口（11、12 月）、天然气发电装机稳步上涨</li><li>　　【关键节点】竞争格局：下游 LNG 工厂及接收站逐步放开（三桶油占比 96% → 民营资本进入）</li><li class="hi">　品种三：化纤产业链——PTA 为最景气一环</li><li>　　下游需求验证：纺织服装出口/零售累计同比、家纺景气度</li><li>　　长丝：脉冲式产销 → 库存大幅下滑；负荷率约 75%</li><li>　　涤纶长丝：价格自 2016 年以来稳定上涨、DTY 价差约 2,000 元/吨</li><li>　　【关键节点】PTA：聚酯产量占全球 75%以上 + 废碎料禁令替代需求</li><li>　　PX：化纤产量占全球 75%以上、聚酯消费量同比 +12%</li><li class="hi">　风险提示：疫情再次大幅蔓延 / 国际油价大幅下跌 / 经济出现其他系统性风险</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 15 条</span></h2><ol class="lst"><li>数据源：Wind、Bloomberg、卓创资讯、中纤网、BP Statistical Review / BP 能源、IMF、CNKI、中国产业信息网、BTU Analytics；文献《新中国石油勘探开发 50 年》《中国共产党领导中国石油工业发展历程研究》（均为课件列示的资料来源）。</li><li>核心量化指标（原油价格判断相关指标概览，原样保留指标名）：</li><li>　宏观指标：美元指数（Bloomberg）、美国/欧元区/中国及印度 GDP 增速</li><li>　市场情绪：Brent&amp;WTI 期货价格、原油运输指数 BDTI、原油多空持仓数</li><li>　原油基本面—供给端：OPEC 原油总产量及各成员国产量、美国/俄罗斯原油产量、美国页岩油产量及主要页岩油产区产量、全球原油供给量、全球及 OPEC 原油可采储量、世界及中东原油钻机数、美国及主要页岩油产区原油钻机数、主要页岩油产区新井生产力/当月完井数/当月钻井数/库存井 DUC 总数、OPEC 及俄罗斯减产协议执行率</li><li>　原油基本面—需求端：全球原油需求量、美国炼油产能及利用率、美国商业原油库存、OECD 商业原油库存、原油海上浮仓库存、中国原油库存环比</li><li>　其它指标：Henry Hub 天然气期货价格、世界及美国天然气钻机数、美国主要页岩气产区天然气钻机数、美国汽油库存、Mont Belvieu 乙烷/丙烷及正丁烷期货价格、中国焦炭市场价格、中国 LNG 市场价格、各主要产油国财政平衡油价、主要美国页岩油公司财政平衡油价、主要页岩油产区财政平衡油价、主要产油国及主要石油种类开采成本</li><li>模型/方法：</li><li>　估值中枢法：PE/PB 中枢平移 + 历史分位对比（剔除利润异常年份 2008、2012、2014）</li><li>　对标法：台塑 50 指数对标；股息率横向对比（台塑 vs 上海石化、荣盛石化）</li><li>　博弈论情景分析：美国/俄罗斯/沙特增减产 8 种情景；结合开采成本（美国&gt;俄罗斯&gt;沙特）与财政平衡油价（沙特&gt;俄罗斯&gt;美国）</li><li>　产业链供需平衡跟踪：库存天数、负荷率、价差、表观消费量、进口依赖度</li><li>　收支平衡支撑法：用页岩油 BEP 与主要产油国财政盈亏平衡油价界定油价下限</li><li>　抗风险能力评估：主要产油国外汇储备可支撑财政赤字年限（单位：年）</li><li>验证/口径：注意单位口径（万吨/年、万吨、十亿立方米、亿立方米、元/吨、美元/桶、倍数 X、百分比）；注意时间区间（2005—2018、2016-01—2020-07、2014-01—2018-10、2011—2021E）；注意增速/同比/环比与表观消费量的口径差异。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>把握&quot;产业链重心东移、大石化时代&quot;的产业趋势主线：早期随油田布局 → 向七大炼化基地集中。</li><li>以产能周期为锚判断行业位置：扩张周期收缩 → 价格底部已现、中枢企稳回升 → 布局新景气周期。</li><li>关注民营炼化成长蓝海，以台塑集团为范式——产能扩张后估值中枢可系统性上移。</li><li>原油以&quot;中长期中枢维持中位区间、区间震荡成为常态&quot;为基准假设，不做单边趋势外推。</li><li>天然气把握&quot;供需缺口凸显&quot;下的两条主线：需求高增（2017 年 +14.7%）与下游 LNG 接收站/工厂放开。</li><li>化纤链条以 PTA 为最景气一环优先配置，沿需求（聚酯 75%以上）与供给（废碎料禁令 200 万吨替代）双向验证。</li><li>守风险底线：疫情再次大幅蔓延、国际油价大幅下跌、经济出现其他系统性风险。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>赛道排序：PTA（最景气一环）→ 涤纶长丝（供需两端双重利好）→ PX（下游需求潜力巨大）。</li><li>节奏—季节性：天然气冬季（11、12 月）消费量明显高于其他月份、季节性缺口显著；长丝脉冲式产销导致库存大幅下滑。</li><li>节奏—周期：产能扩张收缩期布局，价格底部已现、中枢企稳回升期持有。</li><li>节奏—博弈：短期 OPEC+ 增产抢市场策略有效，中期新减产协议是三方共赢选择，长期关注消除内部隔阂形成新 OPEC+ 联盟（课件原注：目前看难度极大）。</li><li>节奏—估值：用 PE/PB 中枢与历史分位（剔除异常年份）定位，用股息率做横向比较。</li><li>节奏—政策催化：煤改气、环保政策推动天然气需求重回两位数增长；废碎料禁止进口政策带来 PTA 替代需求；&quot;抓住中间，放开两端&quot;推动 LNG 环节放开。</li><li>区域选择：关注七大炼化基地产业集群，以及 LNG 工厂向华北、西北（靠近陆上气源和消费市场）的集中。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>油价下限信号：Brent 期货价格底部支撑约 50 美元/桶；全美页岩油区块平均 BEP 约 45 美元/桶，WTI 低于该值会造成页岩油产量下滑——跌破视为供给收缩信号（Brent-WTI 价差极端收缩到 3—5 美金/桶需另行调整）。</li><li>库存信号：涤纶长丝 POY 库存处于近 3 年中低水平 + 负荷率保持在 75% 左右 → 景气度提升。</li><li>价差信号：DTY 价差约 2,000 元/吨、价差稳中有升 → 盈利水平最好；长丝价格自 2016 年以来稳定上涨。</li><li>需求信号：PTA 表观消费量 2017 年同比大幅提升 9.9%；聚酯消费量同比增幅达 12%；2019 年以来纺织品出口额保持增长。</li><li>高频验证信号：跟踪 BDTI、浮仓库存、DUC 总数、钻机数、减产协议执行率等验证供需变化。</li><li>博弈情景信号：按美/俄/沙 × 增/减产划分 8 种情景，结合开采成本与财政平衡油价排序判断油价方向。</li><li>估值重塑信号：台塑 PE 中枢由 10.13X（2005—2007）→16.42X（2009—2018）、相对台塑 50 指数提升 5.80%、PB 中枢高于同期台湾 50 指数 → 民营炼化估值参照。</li><li>风险动作：课件&quot;风险提示&quot;三条出现时， trigger 减仓/规避（疫情再次大幅蔓延、国际油价大幅下跌、经济出现其他系统性风险）。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>台塑集团 2007 年乙烯产能由 130 万吨/年提升至 293 万吨/年，2007 年后市值中枢进一步上移。</li><li>台塑 PE 估值中枢（剔除 2008 年、2012 年及 2014 年）由 2005—2007 年的 10.13X 上移到 2009—2018 年的 16.42X。</li><li>台塑 50 指数同期估值中枢分别为 15.46X 和 15.52X；台塑集团石化产业链估值比台塑 50 指数 PE 存 5.80% 的中枢提升；PB 估值中枢也高于同期台湾 50 指数。</li><li>台塑集团股息率均高于上海石化及荣盛石化（课件图表结论）。</li><li>2017 年天然气需求量增幅上涨至 14.7%（标题表述为&quot;2017 年需求增速达 15%&quot;），远高于国内产量增幅；2015 年天然气消费增速低至 2.8%，煤改气、环保政策推行后需求重回两位数增长。</li><li>2015 年我国社会用电量增幅触底回升，2016 年同比大增 5.2%，2017 年全社会用电量达 6.3 万亿千瓦时；天然气发电装机容量 2011—2021E 稳步上涨。</li><li>我国 LNG 接收站接受能力达 5400 万吨/年，以三桶油建设为主、产能占比达 96%；申能、九丰及广汇总计 210 万吨产能运行；LNG 工厂多分布在西北及华北（华北 74 座 4171 万千瓦级规模、西北 35 座等，部分数值截图模糊）。</li><li>我国为全球化纤大国，聚酯产量占全球比重高达 75%以上；2017 年 PTA 表观消费量同比大幅提升 9.9%；废碎料禁止进口政策每年带来超过 200 万吨替代需求。</li><li>我国化纤产量占全球总产量 75%以上（饼图标注中国 75.60%），聚酯消费量同比增幅达 12%，PX 需求潜力巨大。</li><li>Brent 原油期货价格底部支撑约 50 美元/桶；近年美国页岩油产区平均区块收支平衡油价（BEP）稳定于 45 美元/桶；Brent-WTI 价差收缩到 3—5 美金/桶为极端情形。</li><li>大部分主要产油国财政盈亏平衡油价高于 2019 年布伦特原油均价；俄罗斯应对油价下跌的抗风险能力最强，OPEC+ 不少国家抗风险能力较弱（外汇储备可支撑财政赤字年限表逐年数值截图模糊）。</li><li>七大炼化基地：河北曹妃甸、大连长兴岛、江苏连云港、浙江宁波、上海漕泾、福建古雷、广东惠州；涤纶长丝负荷率保持在 75%左右，DTY 价差约 2,000 元/吨。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>研究哲学：从产业链地理布局演变（随油田 → 七大炼化基地）理解产能周期；以&quot;供需 + 成本 + 博弈 + 估值&quot;四维框架给环节定价；用库存、价差、负荷率、持仓等高频指标验证趋势；用海内外龙头（台塑）与跨公司（上海石化、荣盛石化）对标检验估值。</li><li>配置启示：</li><li>　周期底部（产能扩张收缩、价格中枢企稳回升）优先布局景气环节；</li><li>　化纤链条超配 PTA（最景气一环），关注涤纶长丝盈利改善与 PX 需求潜力；</li><li>　天然气关注需求高增与下游 LNG 放开带来的民营资本机会（申能、九丰、广汇）；</li><li>　民营炼化关注台塑式估值重塑（PE 中枢上移、股息率优势），对标上海石化、荣盛石化；</li><li>　原油以区间震荡为基准，用页岩油 BEP（45 美元/桶）与 Brent 底部支撑（50 美元/桶）作为边界信号；</li><li>　严格执行课件三条风险提示（疫情蔓延、油价大跌、系统性风险）作为风控触发条件。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;油田在哪，石油化工产业链布局在哪。&quot;</div><div class="q">&quot;产业链东移是解决区域性不平衡的核心。&quot;</div><div class="q">&quot;产能扩张周期收缩，行业将迎来新的景气周期。&quot;</div><div class="q">&quot;页岩油决定油价的上下限定价权，区间震荡将成为常态。&quot;</div><div class="q">&quot;博弈之势已成，需求疲弱期减产协议大概率落地。&quot;</div><div class="q">&quot;从石化龙头台塑的崛起，看民营炼化成长的蓝海。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 21 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截图时间戳</td><td>课件模块/编号</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.30.02</td><td>封面</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.43.10</td><td>模块1</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.56.00</td><td>模块7</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.01.17</td><td>模块8</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.10.13</td><td>模块6</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.13.06</td><td>模块2</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.17.35</td><td>模块6</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.22.02</td><td>模块10</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.23.12</td><td>OPEC+ 模块</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.23.37</td><td>博弈模块</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.28.28</td><td>模块4</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.30.46</td><td>模块9</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.31.22</td><td>模块11</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.31.38</td><td>模块14</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.33.49</td><td>模块3</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.35.49</td><td>模块6</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.36.30</td><td>模块9</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.37.34</td><td>模块13</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.38.25</td><td>模块17</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.38.46</td><td>风险提示</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券证券行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#4a7fa5">NO.24</div><h1>长江证券证券行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#4a7fa5">金融</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">长江证券证券行业研究框架（SAC 各行业分析框架系列课程之一）。</span></div><div class="sc-thesis">以&quot;证券运营模式—盈利能力驱动—投资分析工具—财务报表钩稽&quot;四段式框架，把券商股还原为监管周期与市场周期共振驱动的周期成长股，并用 ROE=ROA×经营杠杆的杜邦拆解把业务与报表串成一条可验证的链。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>业务三分法：券商业务按属性拆为价差（自营、直投、做市等）、通道（经纪、投行、资管等）、利差（两融、质押等）三类，分别对应规模、杠杆、费率三个维度；&quot;投资类业务赚周期的钱、通道类业务赚牌照的钱、信贷类业务赚资本的钱&quot;。</li><li>杜邦锚定 ROE：ROE=ROA×经营杠杆=收入净利率×总资产周转率×经营杠杆；&quot;对券商来说，不存在资产周转的问题，因此我们着重分析 ROA 和杠杆&quot;。</li><li>ROA 双因素论：ROA 取决于收费类业务能力与资产收益率水平——收费类不依赖资产负债表撬动，融资类/投资类资产收益率改善亦能提升 ROA。</li><li>贝塔钝化论：券商股对股票市场的贝塔效应持续钝化，收入结构从经纪独大走向多元。</li><li>两周期决定论：监管周期和市场周期是决定券商股股价的核心因素；市场周期源于券商商业模式与资本市场的高相关性，监管周期源于监管政策对投融资环境的影响。</li><li>政策决定投行景气论：投行业务是高度政策导向型业务，政策因素是决定投行景气周期的决定性因素，难以前瞻性预判盈利波动。</li><li>资产负债因果关系：资产负债表是原因，利润表是结果，利润表与资产负债表一一对应；收入端多可一一对应，成本端常无法一一对应。</li><li>监管创新驱动论：券商行业发展离不开监管推动下的创新，创新业务会改变行业盈利结构并孕育新利润来源。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 64 节点</span></h2><ol class="lst chain"><li class="hi">框架 A｜证券运营模式总图（从属性理解券商业务）</li><li>　模式（价差 / 通道 / 利差）</li><li>　　价差：自营、直投、做市等（产品+客户）→ 关联杠杆、费率【关键】</li><li>　　通道：经纪、投行、资管等（产品+客户）→ 关联规模【关键】</li><li>　　利差：两融、质押等 → 关联杠杆、费率【关键】</li><li>　三个属性维度：规模 / 杠杆 / 费率</li><li>　对应赚钱逻辑：【关键】</li><li>　　投资类业务赚周期的钱</li><li>　　通道类业务赚牌照的钱</li><li>　　信贷类业务赚资本的钱</li><li class="hi">框架 B｜盈利能力驱动（杜邦拆解）</li><li>　ROE【关键】</li><li>　　经营杠杆【关键】← 融资类杠杆、投资类杠杆（业务逻辑侧）</li><li>　　ROA【关键】</li><li>　　　总资产周转率</li><li>　　　收入净利率</li><li>　　　右侧业务映射：收费业务能力、资产收益水平 → 经纪业务能力 / 投行业务能力 / 资管业务能力</li><li>　逻辑分区：业务逻辑 | 财务逻辑 | 业务逻辑</li><li class="hi">框架 C｜股票质押业务属性（杠杆拆分）</li><li>　股票质押【关键】</li><li>　　场外业务 → 银行、信托（经营主体）</li><li>　　场内业务 → 券商【关键】</li><li>　　　表内资金（资金来源）</li><li>　　　表外：资管、通道业务、主动业务</li><li>　分析维度：区划划分 / 经营主体 / 资金来源</li><li>　属性判断：质押存在一定逆周期性，市场低位、安全边际高时券商更愿参与【关键】</li><li class="hi">框架 D｜金融资产会计分类（新会计准则）</li><li>　AC：以摊余成本计量（货币资金、结算备付金、融出资金、买入返售金融资产、应收款项、存出保证金）</li><li>　FVTPL：以公允价值计量且变动计入当期损益</li><li>　FVOCI：以公允价值计量且变动计入其他综合收益</li><li>　入表路径：交易性/债权投资/其他债权投资/其他权益工具 → 公允价值变动损益 / 利息收入 / 其他综合收益 → 处置时投资净收益/其他综合收益【关键】</li><li class="hi">框架 E｜资管产品类型（ROA 拆分）</li><li>　券商资管【关键】</li><li>　　集合资管：多对一 → 主动管理类为主，产品形态基本和公募基金一致</li><li>　　定向资管：一对一 → 银证通道业务为主，规模大但费率低</li><li>　　专项资管：一对一 → 多为 ABS 类产品，费率相对较低</li><li>　　公募资管：多对一 → 13 家获公募牌照，除东方证券和中银国际外，其余业务体量不大</li><li class="hi">框架 F｜监管周期与券商业务逻辑的传导关系【核心框架图】</li><li>　资本市场</li><li>　　融资功能</li><li>　　　标准化：股票承销、债券承销 → 投行业务</li><li>　　　非标准化：过桥贷款、并购基金 → 直投业务；股票质押 → 信用业务</li><li>　　投资功能</li><li>　　　代客交易：经纪交易 → 经纪业务；衍生品交易</li><li>　　　自营交易：股债投资 → 投资业务</li><li>　　　财富管理：资产配置 → 资管业务</li><li>　券商业务属性：投行业务 / 直投业务 / 信用业务 / 经纪业务 / 投资业务 / 资管业务</li><li>　ROE 提升的路径【关键】</li><li>　　牌照业务规模扩张 → ROA</li><li>　　表内资产价格上行（2018Q4 融资环境改善下股票质押资产修复）→ ROA</li><li>　　金融资产 + 信用资产 → 经营杠杆</li><li>　　ROA + 经营杠杆 → 净资产收益率</li><li class="hi">框架 G｜券商营业收入明细（钩稽关系表）</li><li>　手续费及佣金净收入（理解逻辑：规模×费率）【关键】</li><li>　　代理买卖证券净收入 → 表外，代理买卖证券款/货币资金-客户资金、结算备付金-客户备付金</li><li>　　证券承销业务净收入 → 表外，代理承销证券款</li><li>　　受托资产管理净收入 → 表外，无资产相关科目</li><li>　利息净收入 → 收入端：货币资金、融出资金、买入返售金融资产、债券投资、其他债权投资；成本端：各类负债（收入支出无法一一对应）</li><li>　投资净收益 → 交易性金融资产、债券投资、衍生性金融资产</li><li>　　联营合营企业投资收益 → 长期股权投资-权益法（无真金流入）</li><li>　公允价值变动净收益 → 交易性金融资产、债券投资、衍生性金融资产</li><li>　汇兑净收益 → 体量小，暂不考虑</li><li>　其他业务收入 → 大宗商品业务为主，收入高毛利低</li><li>　现金类资产：货币资金（自有资金、客户存款）+ 结算备付金（自有备付金、客户备付金）【关键】</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 8 条</span></h2><ol class="lst"><li>数据源：公司公告、Wind、交易所年报、证券业协会（各图表统一标注）。</li><li>核心指标：ROE、ROA、经营杠杆、收入净利率、总资产周转率；分项收入占比（经纪/投行/资管/利息/自营/其他）；市占率；PB 估值；资管规模（亿元/万亿）；结算备付金比例。</li><li>模型/公式：</li><li>　杜邦：ROE=ROA×经营杠杆=收入净利率×总资产周转率×经营杠杆。</li><li>　商业模式：规模×费率。</li><li>　最低结算备付金限额=上月证券买入金额/上月交易天数×最低结算备付金比例；最低结算备付金比例暂定为 20%，包括股基金额，监管可调整最低比例。</li><li>验证方法：历史复盘（2008A-2019A 收入结构、09-19 年 ROA、2008-2020 监管周期事件轴）、横截面对比（上市券商质押竞争格局、2012 年板块表现）、财报钩稽（收入↔资产负债科目一一对应检验）。</li><li>口径/样本：截止至 2019Q3 资管规模；2017 年以 29 家上市券商为观察样本；2012 年板块表现按年初 PB 估值/当年涨幅/利润增速；资管收入含控股公募基金并表收入。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>两周期锚定方向：复盘券商股历史走势，监管周期和市场周期是决定券商股股价的核心因素——先判周期方向再谈个股。【框架 F】</li><li>以监管周期为抓手：监管周期决定市场投融资功能，其变动为券商孕育新业务发展契机；行业发展离不开监管推动下的创新。【框架 F / 创新业务页】</li><li>弱化纯贝塔、盯收入结构：券商股贝塔效应持续钝化，战略重心从经纪单一弹性转向多元业务结构。【行业分项收入结构页】</li><li>以 ROE 为锚：历史回顾以 ROE 为锚，ROE 提升路径清晰拆为&quot;牌照规模+资产价格→ROA&quot;与&quot;金融资产+信用资产→经营杠杆&quot;。【框架 B/F】</li><li>理解业务属性是先验：先分清投资类（赚周期的钱）、通道类（赚牌照的钱）、信贷类（赚资本的钱），再决定配置逻辑。【框架 A】</li><li>ROA 双轮驱动：ROA 改善靠收费类业务能力（不依赖资产负债表）与资产收益率水平（融资类/投资类）两条线。【ROA 拆分页】</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>投行赛道看政策节奏：投行高度政策导向、波动显著，用&quot;历年来 IPO 暂停和启动时间进程表&quot;作为节奏标尺。【IPO 时间轴页】</li><li>信用/质押赛道逆周期布局：质押存在逆周期性，市场低位、安全边际高时券商更愿参与；关注 2018Q4 融资环境改善下股票质押资产修复这一节点。【框架 C / 框架 F】</li><li>资管赛道区分主动与通道：定向（银证通道）规模大费率低，集合/公募主动管理收入占比超过 50% 占据半壁江山——赛道选择看主动管理能力。【资管产品页 / 资管创收页】</li><li>创新业务兑现节奏：2012-2014 行业创新推动，资管收入占比从不足 2% 提升至 4.8%、融资融券利息收入占比从不足 5% 提升至 17.1%，&quot;前期创新种下的种子在 2014 年市场周期叠加下开花结果&quot;。【创新业务页】</li><li>标的标签分类：复盘 2012 年，领涨股必备标签为&quot;国改主题（国海证券）、定增主题（国金证券）、头部券商（中信、广发、光大、海通）&quot;。【2012 复盘页】</li><li>头部与中型节奏差：质押市占率与净资本规模挂钩，头部券商质押市占率整体高于二线；扩张节奏上&quot;头部券商先知先觉，中型券商后来跟上&quot;。【质押竞争格局页】</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (6)</h3><ol><li>财报钩稽验证动作：用资产负债科目验证收入真伪——代理买卖证券款↔经纪佣金、融出资金↔两融利息、交易性金融资产↔投资收益/公允价值变动。【框架 G】</li><li>识别利润含金量：联营合营企业投资收益按权益法入表、&quot;没有真金流入&quot;；受托资管为表外业务、报表不体现——做利润质量调整。【框架 G】</li><li>会计口径识别收益属性：按 AC/FVTPL/FVOCI 判断收益进&quot;利息收入/公允价值变动损益/其他综合收益&quot;，区分稳定性与波动性。【框架 D】</li><li>跟踪监管松紧信号：最低结算备付金比例（暂定 20%，监管可调整）以及 IPO 暂停/重启、再融资/定增新规等政策节点。【现金类资产页 / IPO 时间轴页】</li><li>跟踪创新业务占比拐点：盯资管收入占比、融资融券利息收入占比的跃升作为新利润源确认信号。【创新业务页】</li><li>结构对比动作：横向比较上市券商质押市占率、年初 PB 估值与当年涨幅，筛出领涨标签标的。【质押竞争格局页 / 2012 复盘页】</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>经纪业务收入占比从约 70% 下行至不足 30%，传统弹性来源弱化。【2015 前后结构页】</li><li>投资业务收入占比从不足 10% 跃升至 30%，超过经纪业务成为第一大收入来源。【同上】</li><li>以两融、质押为主的资本中介业务在 12 年后快速扩张，成为驱动行业经营杠杆提升的主要因素。【同上】</li><li>2012 年创新大会后券商资管进入蓬勃期，收入占比从不足 1% 提升至 10%。【同上】</li><li>投行业务合计收入占比在 10%-15%，承销保荐是最主要盈利来源，财务顾问占比相对较小；2008-2019 年收入存在显著波动。【投行收入页】</li><li>股票质押是创新大会背景下的产物，继融资融券之后支撑资本中介业务持续增长；质押存在一定逆周期性。【质押属性页】</li><li>上市券商质押市占率与净资本规模挂钩，头部券商整体高于二线；不同公司扩张时点不同，头部先知先觉、中型后来跟上。【质押竞争格局页】</li><li>ROA 中枢进入下行通道；2008-2019 收费类业务占比持续下滑，而融资类和投资类资产收益率改善可实现。【ROA 拆分页】</li><li>截止至 2019Q3，券商资管规模达 11.02 万亿，其中定向业务规模 9.12 万亿、占比超过 80%；定向资管收入贡献接近 40%，集合和公募主动管理收入占比超过 50%。【资管创收页】</li><li>截止至 2017 年，以 29 家上市券商为样本，集合资管中股票、基金、债券、其他占比分别为 8%、6%、65%、21%；个人、机构、自有资金占比分别为 54%、44%、2%。【集合资管配置页】</li><li>2012-2014 行业创新推动，资管收入占比从不足 2% 提升至 4.8%，融资融券利息收入占比从不足 5% 提升至 17.1%；目前（课件时点）融资融券利息收入和资产管理收入贡献已达 18.1% 和 7.6%。【创新业务页】</li><li>复盘 2012 年：行业净利润下行但股价上行（券商指数当年涨幅 35.6%，利润增速 -16.4%）；国海证券当年涨幅 170%、年初 PB 3.02，国金证券涨幅 81%。【2012 复盘页】</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>券商股是典型的&quot;周期+政策&quot;双轮品种：判断股价的核心不在单一财报，而在监管周期与市场周期的位置（框架 F）。</li><li>配置上应把业务拆成&quot;赚周期的钱（投资类）/赚牌照的钱（通道类）/赚资本的钱（信贷类）&quot;，不同属性给予不同估值与节奏（框架 A）。</li><li>当贝塔钝化、经纪占比下行时，以提升 ROA 的&quot;收费能力+资产收益率&quot;和以经营杠杆的&quot;金融资产+信用资产&quot;作为选股质量维度（框架 B）。</li><li>事件驱动上，政策/IPO 节奏与再融资、定增、国改等主题标签，是板块超额收益的重要来源（2012 复盘）。</li><li>财报层面坚持钩稽验证与含金量调整，避免把表外收入、权益法投资收益误当作真实现金利润（框架 G）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;投资类业务赚周期的钱，通道类业务赚牌照的钱，信贷类业务赚资本的钱。&quot;</div><div class="q">&quot;根据杜邦模型，ROE=ROA*经营杠杆=收入净利率*总资产周转率*经营杠杆。然而对券商来说，不存在资产周转的问题，因此我们着重分析ROA和杠杆。&quot;</div><div class="q">&quot;复盘券商股历史走势，我们认为监管周期和市场周期是决定券商股股价的核心因素。&quot;</div><div class="q">&quot;所谓监管周期，在于券商作为市场中介机构，其业务的开展离不开资本市场融资和投资两大基础功能。&quot;</div><div class="q">&quot;资产负债表是原因，利润表是结果，利润表与资产负债表是一一对应。&quot;</div><div class="q">&quot;券商行业发展离不开监管推动下的创新。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 21 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">抽检/原序</td><td>截图时间</td></tr><tr><td style="font-family:var(--mono);font-size:11px">1 / 1</td><td>21.55.20</td></tr><tr><td style="font-family:var(--mono);font-size:11px">2 / 3</td><td>21.57.59</td></tr><tr><td style="font-family:var(--mono);font-size:11px">3 / 4</td><td>21.59.04</td></tr><tr><td style="font-family:var(--mono);font-size:11px">4 / 6</td><td>22.01.49</td></tr><tr><td style="font-family:var(--mono);font-size:11px">5 / 7</td><td>22.06.14</td></tr><tr><td style="font-family:var(--mono);font-size:11px">6 / 9</td><td>22.07.30</td></tr><tr><td style="font-family:var(--mono);font-size:11px">7 / 10</td><td>22.07.54</td></tr><tr><td style="font-family:var(--mono);font-size:11px">8 / 12</td><td>22.11.40</td></tr><tr><td style="font-family:var(--mono);font-size:11px">9 / 14</td><td>22.15.41</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10 / 15</td><td>22.16.07</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11 / 17</td><td>22.18.25</td></tr><tr><td style="font-family:var(--mono);font-size:11px">12 / 18</td><td>22.19.03</td></tr><tr><td style="font-family:var(--mono);font-size:11px">13 / 20</td><td>22.19.38</td></tr><tr><td style="font-family:var(--mono);font-size:11px">14 / 22</td><td>22.25.55</td></tr><tr><td style="font-family:var(--mono);font-size:11px">15 / 23</td><td>22.26.43</td></tr><tr><td style="font-family:var(--mono);font-size:11px">16 / 25</td><td>22.30.50</td></tr><tr><td style="font-family:var(--mono);font-size:11px">17 / 26</td><td>22.31.42</td></tr><tr><td style="font-family:var(--mono);font-size:11px">18 / 28</td><td>22.33.34</td></tr><tr><td style="font-family:var(--mono);font-size:11px">19 / 29</td><td>22.34.33</td></tr><tr><td style="font-family:var(--mono);font-size:11px">20 / 31</td><td>22.39.07</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

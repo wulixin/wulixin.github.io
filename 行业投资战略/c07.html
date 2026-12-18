@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国金证券行业研究：以纺织服装行业为例</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b0703a">NO.07</div><h1>国金证券行业研究：以纺织服装行业为例</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b0703a">消费</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">国金证券（SINOLINK SECURITIES）</span></div><div class="sc-thesis">以纺织服装行业为案例，讲授一套可迁移的&quot;行业研究基本框架与方法论&quot;——核心是通过龙头白马公司研究，判断行业所处发展阶段、看清趋势并预判大中小拐点。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>行业研究不仅仅是数据：不少行业数据不够准确，需批判性看待各类数据来源。</li><li>行业研究基本框架——核心是龙头白马公司。</li><li>熟悉产业链及其各个环节，生产经营常识是重点。</li><li>认真回顾行业历史，深刻了解过去推动行业发展的关键因素。</li><li>通过龙头白马公司研究，判断行业发展所处阶段和发展趋势。</li><li>影响行业发展的关键因素：政策、技术、供需和时间。</li><li>行业研究的目标是看清楚行业发展趋势，相对准确判断行业发展的大、中、小拐点。</li><li>技术越来越成为推动经济和行业发展的关键动力，但须警惕夸大技术作用与混淆技术革新和改良。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 24 节点</span></h2><ol class="lst chain"><li class="hi">行业研究（目标：看清趋势、判断拐点、指出受益顺序）</li><li class="hi">　01 行业研究不仅仅是数据</li><li>　　不少行业数据不够准确（如化纤产量、市占率等）</li><li>　　弗若斯特沙利文之类咨询公司的数据怎么看？</li><li>　　中怡康之类具有一定权威的数据怎么看？</li><li>　　互联网数据公司的数据怎么看？</li><li>　　【关键原则】行业数据尽量用同比，注意可比性</li><li class="hi">　02 行业研究基本框架——核心是龙头白马公司</li><li class="hi">　　熟悉产业链及其各个环节（关键点：生产经营常识是重点）</li><li>　　　熟悉行业关键数据、各环节龙头公司的财务指标</li><li>　　　纺服产业链流程图（关键节点）：原料（涤纶/棉/粘胶/羊毛/尼龙/氨纶/丝/麻）→ 纺纱 → 织布 → 印染 → 服装成衣/床上用品/纺织品</li><li>　　　　旁路：纱线可直接染色后织布，制成色织布</li><li class="hi">　　认真回顾行业历史</li><li>　　　深刻了解过去推动行业发展的关键因素</li><li>　　　对比国外相同或相似行业的发展历史，了解行业所处发展阶段</li><li class="hi">　　【核心节点】通过龙头白马公司研究，判断行业所处阶段和趋势</li><li>　　　深入分析当前行业竞争格局、龙头白马企业发展策略，预判行业未来发展趋势</li><li>　　　以龙头白马财务指标为行业标杆，识别异于龙头的可疑企业</li><li class="hi">　03 影响行业发展的关键因素：政策、技术、供需和时间</li><li>　　技术（见 Core views / playbook）</li><li>　　供需（供应&quot;超预期&quot;扩张；需求分最终用户需求与产业链下一环节需求）</li><li class="hi">　结论</li><li>　　行业研究的基础是多看公司，最佳顺序是：先龙头白马，后重点</li><li>　　目标：看准大中小拐点→指出受益企业顺序→深刻认识拐点后趋势</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 6 条</span></h2><ol class="lst"><li>数据源：wind（328级棉花月均价格、历年纺织品服装出口增速）、海关统计数据、弗若斯特沙利文等咨询公司、中怡康等权威数据、互联网数据公司数据。</li><li>指标构建（龙头白马财务对标体系）：毛利率、销售费用占比、管理费用占比、研发费用占比、存货周转、应收账款周转、应付账款周转。</li><li>产业链跟踪：328级棉花月均价格（元/吨）；原料价格强弱周期判断；各环节龙头公司财务指标与生产经营常识。</li><li>验证方法：回顾行业历史（过去推动行业发展的关键因素）；对比国外相同或相似行业发展历史定位阶段；以龙头白马财务指标做行业标杆交叉验证。</li><li>统计口径：行业数据尽量用同比、注意可比性；区分最终用户需求与产业链下一环节需求（后者易被囤积居奇扭曲）；供需研究须纳入政策放大作用与参与者心理波动（追涨杀跌）。</li><li>拐点识别框架：大拐点 / 中拐点 / 小拐点分级研判。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>研究顺序定为&quot;先龙头白马、后重点&quot;——把龙头白马作为行业研究的起点和标杆。</li><li>以龙头白马财务指标为行业标杆，凡财务指标明显异于龙头的企业列入警惕名单。</li><li>研究目标锁定：看清趋势、相对准确判断大/中拐点、对小拐点成因胸有成竹，并在预判拐点后指出受益企业顺序。</li><li>技术定位务实化：技术是关键动力但勿夸大，纺服制造&quot;改良远大于革新&quot;，仍属劳动密集型产业。</li><li>供需分析必须叠加政策放大作用与参与者心理波动（追涨杀跌），不能只看静态数据。</li><li>把握产业迁移方向：纺服为劳动密集型，成本不断攀升，生产最先开始迁移；劳动力成本至关重要。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>沿产业链选择环节：上游原料为强周期品种、波动剧烈；纺纱织布技术含量低、中间环节利润微薄；印染技术/资金门槛高但品种多、规模负效应；成衣与纺织品劳动密集、成本攀升。</li><li>跟踪棉花价格周期（328级棉花月均价格），并关注国家收储/拍卖、进口关税和滑准税等政策对棉价的平抑。</li><li>把握出口节奏：海关口径黄金期为02-07年和10-11年，民营企业口径多为99-06年；20%出口增速持续多年属非常高水平，黄金期一去不复返。</li><li>关注需求反馈时滞：最终用户需求在产业中反馈往往超过半年，一般可能是一年左右。</li><li>筛选研发驱动型企业：研发费用占比高、且持续稳中有升。</li><li>用&quot;国外相同或相似行业发展历史&quot;作为阶段定位的参照系。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (9)</h3><ol><li>毛利率高 → 产品受欢迎、竞争力强于对手（正向信号）。</li><li>销售费用占比低 → &quot;酒香不怕巷子深&quot;（品牌力信号）。</li><li>管理费用占比低 → 技术资金密集型、用人少、产品标准化等。</li><li>研发费用占比高且持续稳中有升 → 研发型企业特征信号。</li><li>存货周转快、应收账款和应付账款周转快 → 产品旺销、经营效率高。</li><li>财务指标明显异于龙头白马 → 警惕/排雷信号。</li><li>数据处理动作：尽量用同比、校验可比性；对化纤产量、市占率等不准数据交叉验证。</li><li>需求甄别动作：区分最终用户需求与产业链下一环节需求，识别被资金、下游客户、贸易商囤积居奇扭曲的&quot;伪需求&quot;（典型案例：09-11年国内棉花过山车行情）。</li><li>技术含金量动作：对&quot;依靠收购获得技术&quot;打折看待，最终看企业自身消化吸收再创造。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>棉花是最主要纺织原料，中国历史最高峰年用量近1000万吨，居纺织原料第二位。</li><li>国家把棉花列为战略物质，通过进口关税和滑准税、棉花收储和拍卖政策调控棉价，避免棉价大起大落。</li><li>历史上棉价多次剧烈波动，棉价波动基本是&quot;供需搭台，资金唱戏（包括产业资金），政策平抑或呵护&quot;。</li><li>产业链终端产品是纺织品和服装，一般认为纺服行业出口占比50%左右。</li><li>海关统计数据显示纺服出口黄金时期是02-07年和10-11年；但民营企业大多认为99-06年是黄金时期，此后产能扩张的收益下降。</li><li>一个行业出口以20%速度持续多年增长是非常高的速度，黄金期一去不复返，原因是成本上升；纺服是劳动密集型产业，劳动力成本至关重要。</li><li>328级棉花月均价格历史峰值出现在2010年前后，接近30000元/吨（资料来源：wind）。</li><li>高技术产品做出来，到&quot;以合适的成本保质保量地生产并销售&quot;是两码事，再到客户认可又是一次质的变化；如杜邦和泰和新材的芳纶，两者都用了十年左右的时间、投入巨资研发。</li><li>实业改良一般远超革新；纺服制造是一直改良、革命性变化不多的产业，改良易被模仿或通过购买进口设备&quot;弯道超车&quot;（如涤纶连续纺，单位产量固定资产投资每年都在下降）。</li><li>技术研发方面国内企业始终重视研发，实业前瞻性不次于金融资本：用于尿不湿卫生巾表面材料的复合短纤技术，实业早在01年就开始投入研发和生产；新零售实质是线上线下在数据支撑下融合，实业在11年前后已开始试水。</li><li>依靠收购获得技术的含金量要打折，最终还是需要企业自身的消化吸收再创造；技术上同样有同质化，数据易得但合理高效使用很难。</li><li>供应方面各行业产能扩张速度可以说一直在&quot;超预期&quot;；资本市场还容易臆想需求、用资金创造需求（如前几年互联网+热点，互联网从业人员甚至想在纺服产业链搞供应链金融和供应链管理）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>以公司为锚：行业研究的基础是多看公司，先看龙头白马、后看重点公司；龙头财务指标即行业标杆，偏离者需警惕。</li><li>拐点驱动的配置节奏：研究目标是相对准确判断大、中拐点，预判拐点后能够准确指出受益企业顺序，并对拐点形成后的行业趋势保持相对准确而深刻的认识。</li><li>产业链位置决定盈利质量：上游原料强周期博弈价格、中游纺纱织布利润微薄、下游品牌与零售看运营效率与数据能力。</li><li>技术投资务实观：改良优于革新、自研优于并购，警惕&quot;收购技术&quot;的含金量打折；数据是必要条件而非充分条件。</li><li>成本与迁移约束：劳动密集型环节成本攀升、生产外迁，劳动力成本是长期变量；政策（收储/拍卖/关税/滑准税）会平抑原料价格超调。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;行业研究不仅仅是数据。&quot;</div><div class="q">&quot;行业研究基本框架——核心是龙头白马公司。&quot;</div><div class="q">&quot;行业研究的基础是多看公司，最佳顺序是：先龙头白马，后重点。&quot;</div><div class="q">&quot;行业研究的目标是看清楚行业发展趋势，相对准确判断行业发展的大、中拐点，对小拐点的形成原因和可能变化趋势能做到胸有成竹；预判拐点后，能够准确指出受益企业顺序。&quot;</div><div class="q">&quot;棉价波动基本是供需搭台，资金唱戏（包括产业资金），政策平抑或呵护。&quot;</div><div class="q">&quot;一个行业出口以20%速度持续多年增长，这是一个非常高的速度，黄金期一去不复返，原因是成本上升。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

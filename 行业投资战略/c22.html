@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券空天互联·算力升维——卫星通信与太空算力的产业逻辑与战略图景</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#1f7a6b">NO.22</div><h1>长江证券空天互联·算力升维——卫星通信与太空算力的产业逻辑与战略图景</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#1f7a6b">科技</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">SAC 证券培训（培训·学习·交流）；课件资料来源多为长江证券研究所。</span></div><div class="sc-thesis">以&quot;卫星通信技术体系&quot;与&quot;太空算力架构落地&quot;为双主线，用&quot;产业链拆解 + 四大驱动因素 + 商业化场景 + 风险矩阵&quot;的框架，判断空天互联产业正从战略概念走向产业落地、从专业市场走向全民可用，并明确&quot;战略方向确立、产业拐点清晰，但拐点不等于终点&quot;。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>定义边界论：卫星通信＝以人造卫星为中继站、转发无线电信号实现跨地域通信；太空算力＝将计算服务器部署在近地轨道卫星上、在轨直接处理太空数据，无需回传地面计算。两者是&quot;传输通道&quot;与&quot;实时处理&quot;的分工。</li><li>优劣势对称论：卫星通信优势&quot;覆盖广、抗灾能力强&quot;，劣势&quot;传输时延较高，信号易受环境干扰&quot;；太空算力优势&quot;数据处理传输时延与带宽消耗低，抗攻击性及保密性更强&quot;，劣势&quot;受环境影响大，研发及发射成本高，设备维护难度大&quot;。</li><li>产业链三段论：卫星段（空间核心载体，决定系统容量、传输速率与在轨服务能力）—地面段（连天接地的枢纽，负责轨道管控、波束调度、信号解调转发与网络互联）—用户段（商业化落地与价值变现环节）。</li><li>载荷/平台价值分工论：卫星载荷是&quot;实现核心业务功能的专用系统，直接决定应用类型与性能指标&quot;（价值创造核心）；卫星平台是&quot;公用基础支撑系统&quot;，负责结构机构、热控、电源、姿轨控、测控、推进等（截图字幕比喻：&quot;底盘 发动机 车架这些是平台&quot;）。</li><li>四大驱动因素论：政策扶助给方向、技术迭代给可能、资本生态给燃料、市场需求给动力——四个引擎共同驱动产业。</li><li>商业化路径分层论：卫星通信&quot;三大成熟路径，现金流稳定&quot;（标准化订阅、运营商分成、项目制采购）；太空算力&quot;三类新兴模式，战略价值优先&quot;（CaaS、数据订阅、行业解决方案）。</li><li>拐点非终点论：战略价值已确立，产业拐点取决于技术突破与市场验证的协同推进；&quot;但&#x27;拐点&#x27;不等于&#x27;终点&#x27;&quot;。</li><li>双支柱融合论：卫星通信与太空算力从并行走向深度融合，共同构成未来空天信息基础设施的双支柱，协同催生抗辐射算力芯片、星间激光通信、分布式算网调度、星地协同四大核心技术方向。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 46 节点</span></h2><ol class="lst chain"><li class="hi">框架一：卫星互联网传输链路（导入页卫星互联网传输链路图）</li><li class="hi">　NTN卫星 ↔ NTN卫星：星间链路 Inter-Satellite Link（绿色）</li><li class="hi">　NTN卫星 ↔ 信关站：馈电链路 Feeder Link（橙色）</li><li class="hi">　NTN卫星 ↔ 用户：服务链路 Service Link（蓝色）</li><li>　关键节点：用户、信关站；字幕口径&quot;地球上任何角落都能打电话上网&quot;</li><li class="hi">框架二：天地一体化融合通信系统总体应用框架</li><li>　天基：高中低轨卫星、星间链路、馈电链路</li><li>　地基：信关站/测控站 → 互联网/物联网/应急通信/专网 → 偏远山区、农村地区、海洋船舶、民航飞机、铁路沿线等场景</li><li>　关键节点：星间互联 + 地面网络融合 = 全域覆盖</li><li class="hi">框架三：卫星产业链三段框架（卫星产业链概览）</li><li class="hi">　01 卫星段（空间核心载体）</li><li>　　构成：在轨卫星平台、通信/遥感/导航等有效载荷、星间链路及星上处理单元</li><li class="hi">　　效用：承担信号收发、数据处理、空间组网与轨道运行；决定系统容量、传输速率与在轨服务能力</li><li class="hi">　02 地面段（关键枢纽）</li><li>　　构成：卫星测控站、信关站、运控中心、数据中心及配套地面基础设施</li><li>　　效用：卫星轨道管控、波束调度、信号解调转发、网络互联、通信星座运维管理</li><li class="hi">　03 用户段（商业化落地环节）</li><li>　　构成：卫星直连终端、行业专用设备、面向政企与消费端的应用服务</li><li class="hi">　　效用：便携终端、车载/船载/机载站、卫星手机、物联网模组 → 通信/应急/航空航海/高精度定位/遥感数据服务 → 产业价值变现与规模化应用</li><li class="hi">框架四：卫星段拆解（卫星产业链分析·卫星段）</li><li class="hi">　卫星载荷（价值创造核心，直接决定应用类型与性能指标）</li><li>　　通信载荷：信号转发、波束覆盖与星间互联</li><li>　　遥感载荷：对地成像与数据采集</li><li>　　导航载荷：提供定位与授时服务</li><li class="hi">　卫星平台（公用基础支撑系统，为载荷提供可靠在轨工作环境）</li><li>　　组成系统：结构机构、热控、电源、姿轨控、测控、推进等</li><li>　　功能应用：确保卫星寿命周期内安全运行、维持姿态与轨道、提供能源、保障环境稳定、接收地面指令并回传星上状态</li><li class="hi">框架五：产业发展四大驱动因素（四象限/四轮图）</li><li class="hi">　政策扶助给方向：财政扶持——定向投入超200亿元；专业机构——建立商业航天司，统一归口，审批提效</li><li class="hi">　技术迭代给可能：低轨星座加速组网；星间激光通信速率达到 120Gbps；国产抗辐射 AI 芯片量产</li><li class="hi">　资本生态给燃料：信号明确——SpaceX市值超万亿美元；Amazon向柯伊伯星座投资百亿</li><li class="hi">　市场需求给动力：国家队进场，市场化驱动——星网集团主导万颗级国网星座；垣信千帆厂线数字工厂批量生产卫星</li><li>　关键节点：四轮共同指向中心&quot;驱动因素&quot;（字幕：&quot;供给侧的引擎已经开足马力了&quot;）</li><li class="hi">框架六：商业化逻辑（卫星通信&amp;太空算力商业化逻辑）</li><li>　卫星通信：三大成熟路径，现金流稳定 → 标准化订阅（全球主流）/运营商分成（中国特色）/项目制采购（政府应急、海洋航运、航空通信大客户）</li><li>　太空算力：三类新兴模式，战略价值优先 → 算力即服务 CaaS（核心方向）/数据订阅/行业解决方案（农林、国土、环保定制化在轨处理）</li><li>　共同趋势：从专业市场走向全民可用 → 与地面网络深度融合，成为数字基础设施</li><li class="hi">框架七：风险框架（卫星通信未来挑战 + 太空算力未来挑战及风险）</li><li>　卫星通信：&quot;一重&quot;投入大回报慢（百亿级投入、用户规模不达标）＋&quot;三轻&quot;轨道频谱稀缺、供应链短板（部分高端器件依赖进口）、替代技术冲击（5G-Advanced 挤压）</li><li>　潜在风险雷达图五维：盈利压力、轨位频谱、供应链、竞争替代、空间碎片</li><li class="hi">　太空算力风险链条：技术不成熟 → 商业化场景稀缺 → 投资回报不确定（技术不成熟同时指向后两者）</li><li>　不确定性矩阵（横轴发生概率、纵轴影响程度）：太阳风暴（高影响/低概率）、地磁爆（中/中）、数据主权（低影响/高概率）</li><li class="hi">框架八：课程核心总结金字塔（战略方向，拐点清晰）</li><li class="hi">　顶层：战略价值：国家安全＋数字经济＋科技竞争</li><li class="hi">　中层：产业生态：政策＋资本＋技术</li><li class="hi">　底层：基础设施：卫星通信＋太空算力</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 12 条</span></h2><ol class="lst"><li>数据源（课件标注的资料来源）：长江证券研究所（最主要）、新华社、中国工信新闻网、环球时报、中国科学院、《面向动态可持续的天地一体…》（标题截图不完整）。</li><li>时间口径：卫星通信与太空算力国内外发展比对页明确&quot;数据截至2026年6月&quot;；驱动因素页同样标注&quot;数据截至2026年6月&quot;。</li><li>定性口径声明：多处页脚标注&quot;注：图中指标仅做定性参考&quot;（不同场景算力芯片差异图、太空算力风险图），即柱状图/矩阵不做定量结论。</li><li>关键指标（原样保留）：ARPU 值、标准化订阅、运营商分成、项目制采购、CaaS、星间激光通信速率 120Gbps、定向投入超200亿元、SpaceX市值超万亿美元、Amazon投资百亿、SpaceX全球用户破1000万、英伟达H100、&quot;小时级→秒级&quot;、24-48小时、&quot;十五五&quot;期间拐点、2-3年以上、百亿级投入、万颗级国网星座。</li><li>模型/图示工具：时间轴（为什么现在火了：4个时间点）、产业链三段图、四象限驱动图、雷达图（潜在风险五维）、柱状对比图（地面 vs 星载：性能/成本/功耗）、风险链条流程图、不确定性矩阵、金字塔（战略价值—产业生态—基础设施）。</li><li>对比/验证方法：国内 vs 国外双栏对比（卫星通信、太空算力分别比对）；重大风险 vs 次要风险分级；现状—挑战—趋势递进。</li><li>知识验证工具：课后测试5题（3道多选＋2道判断，每题20分），可作研究 checklist：</li><li>　Q1 卫星通信核心价值与快速发展原因 → 正确答案 ABDE（C&quot;完全替代地面5G网络&quot;错误）</li><li>　Q2 四大驱动因素 → 正确答案 ABCD（E&quot;人口老龄化&quot;错误）</li><li>　Q3 卫星产业链环节 → 正确答案 ABC（截图勾选为 A/B/D，得0分；D&quot;能源段&quot;非课件环节）</li><li>　Q4 &quot;太空算力已进入成熟大规模商业化、芯片性能与地面GPU基本无差距&quot; → 正确答案：错误</li><li>　Q5 &quot;卫星平台承担供电/散热/姿控/推进等基础功能，卫星载荷是价值创造核心部件&quot; → 正确答案：正确</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (8)</h3><ol><li>战略主线定为&quot;双支柱&quot;：卫星通信（全域传输通道）＋ 太空算力（天基实时处理）共同作为未来空天信息基础设施核心支柱，也是国家科技竞争关键制高点。</li><li>确认&quot;方向对、拐点清&quot;：卫星通信与太空算力正从战略概念走向产业落地，商业化路径逐步清晰；但须克服成本、技术、资源、监管等多重不确定因子，&quot;拐点不等于终点&quot;。</li><li>押注自主可控 + 天地协同：国内以自主可控为核心导向，通过多个算力星座有序建设、核心技术联合攻关，向&quot;天数天算&quot;核心目标突破；技术趋势关键词&quot;天地协同，自主可控&quot;。</li><li>认定四大驱动长逻辑：政策（超200亿元定向投入、商业航天司）、技术（120Gbps 星间激光、国产抗辐射 AI 芯片量产）、资本（SpaceX 万亿市值、Amazon 百亿投资）、需求（星网万颗级国网星座、垣信千帆数字工厂）构成不可逆转的产业趋势。</li><li>战略价值排序高于短期盈利：太空算力&quot;三类新兴模式，战略价值优先&quot;，虽受发射与芯片成本制约尚未迎来盈利拐点，但作为天地一体化算力网络的核心，战略价值已获广泛认可。</li><li>AI 内生化方向：国内以&quot;天数天算&quot;为核心发展目标，推动天基系统从单一数据采集节点向智能处理节点升级，解决传统&quot;天感地算&quot;的带宽瓶颈。</li><li>差异化竞争定位：全球格局&quot;美国主导、欧洲跟进、中国追赶&quot;；国内依托&quot;最大单一市场、最强政策执行力、最成熟的通信工程化能力&quot;（字幕）打造差异化天地一体通信体系。</li><li>终局判断：两者加速向普通消费者渗透，未来与地面网络深度融合，成为人人可及的数字基础设施；字幕判断&quot;我们可能正站在一个新基础设施时代的起点&quot;。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>卫星通信赛道排序：先&quot;偏补盲&quot;（当前最成熟、体量最大的商业化场景的&quot;现金牛&quot;，标准化订阅、现金流稳定），再&quot;手机直连&quot;（下一代普及型场景的商业价值&quot;增长点&quot;，6G 天地一体化核心应用）。</li><li>太空算力赛道排序：CaaS（核心方向，按算力使用时长和规模计费）＞ 数据订阅（遥感、气象等天基数据按需分发）＞ 行业解决方案（农林、国土、环保定制化在轨处理）；实时遥感为商业价值&quot;放大镜&quot;，边缘计算为未来新场景&quot;护航舰&quot;。</li><li>产业链环节取舍：优先价值创造核心&quot;卫星载荷&quot;（通信/遥感/导航载荷），区分作为支撑的&quot;卫星平台&quot;；地面段关注测控站、信关站、运控中心、数据中心，用户段关注直连终端与行业专用设备。</li><li>节奏判断：太空算力&quot;处于技术验证向小规模示范过渡的早期阶段，尚未规模化商用，但发展速度加快&quot;；字幕口径&quot;方向对 进展快 但距离大规模商用还需要2-3年以上&quot;；成本拐点预计在&quot;十五五&quot;期间到来。</li><li>区域比较节奏：卫星通信看 SpaceX&quot;全球用户破1000万、实现正向现金流&quot;的标杆验证；国内看星网 GW 星座、G60 星座推进及&quot;手机直连卫星完成技术验证并逐步商用&quot;。</li><li>商业化验证节奏：卫星通信以&quot;三大成熟路径&quot;验证现金流；太空算力以&quot;星上 AI 实时处理已落地、时延从小时级压缩至秒级、抗辐射算力芯片与星间激光终端取得突破、分布式天基算网进入试验阶段&quot;为验证节点。</li><li>风险分层节奏：重大风险看&quot;一重&quot;（重资产盈利压力，百亿级初始投入、ARPU 偏低、&quot;烧钱建网&quot;）；次要风险看&quot;三轻&quot;（轨位频谱、核心技术短板、竞争与替代冲击）。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>跟踪&quot;成本拐点&quot;信号：以&quot;相控阵天线成本下探、终端价格平民化、家用终端成本与月费大幅下降&quot;（卫星通信）和&quot;AI 增材制造、火箭复用技术成熟、太空算力成本&#x27;十五五&#x27;期间迎来拐点&quot;（太空算力）作为规模化放量的前置信号。</li><li>跟踪&quot;需求渗透&quot;信号：以手机直连&quot;依托现有手机存量市场、不需用户额外购置硬件、渗透率提升速度远快于传统卫星终端&quot;与&quot;标准化订阅 ARPU 稳定&quot;作为用户放量与现金流验证信号；字幕口径&quot;多一个用户几乎不增加成本&quot;。</li><li>跟踪&quot;技术里程碑&quot;信号：星间激光通信速率 120Gbps、国产抗辐射 AI 芯片量产、英伟达 H100 上星（StarCloud）、遥感在轨处理&quot;小时级→秒级&quot;、传统链路 24-48 小时压缩——按里程碑确认技术成熟度，而非按概念定价。</li><li>跟踪&quot;资金/主体&quot;信号：财政定向投入超200亿元、SpaceX 市值超万亿美元、Amazon 百亿投资、商业航天司成立、太空算力专业委员会成立、工信部明确支持前瞻性研究——以主体与资金落地为产业节奏确认。</li><li>用风险链条做风控动作：一旦出现&quot;技术不成熟 → 商业化场景稀缺 → 投资回报不确定&quot;链条传导，下调相关标的盈利假设；用潜在风险雷达（盈利压力、轨位频谱、供应链、竞争替代、空间碎片）逐项排查。</li><li>用不确定性矩阵分配关注度：太阳风暴（高影响低概率）、地磁爆（中影响中概率）、数据主权（低影响高概率）——高影响项做压力测试，高概率项做常态化合规跟踪。</li><li>用课后测试做研究自检清单：核对&quot;卫星通信是否弥补覆盖盲区（非完全替代5G）&quot;&quot;四大驱动是否齐全&quot;&quot;产业链是否仅三段（无能源段）&quot;&quot;太空算力是否仍未大规模商用、芯片与地面 GPU 仍有差距&quot;&quot;载荷/platform 价值分工是否成立&quot;——避免把伪逻辑写进研究框架。</li><li>口径纪律动作：引用图表时严格标注&quot;数据截至2026年6月&quot;&quot;图中指标仅做定性参考&quot;，不将示意性柱状图与矩阵 converted 为定量结论；截图模糊处不臆测数字。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>2019年5月，SpaceX 首批 60 颗星链卫星发射，全球卫星互联网覆盖计划启动；2025年11月国家航天局设立商业航天司推动&quot;国家队＋商业化&quot;双轮驱动；2026年4月工信部明确支持开展太空算力技术前瞻性研究，同月太空算力产业大会召开、太空算力专业委员会成立。</li><li>产业四大驱动：财政扶持定向投入超200亿元、星间激光通信速率达到 120Gbps、SpaceX 市值超万亿美元、Amazon 向柯伊伯星座投资百亿、星网集团主导万颗级国网星座——&quot;供给侧的引擎已经开足马力了&quot;。</li><li>卫星通信价值：填补地面网络盲区，是天地一体化信息网络核心组成；&quot;为什么火&quot;三条：低轨卫星与相控阵技术突破带动终端成本下降、手机直连/家庭宽带等大众场景落地、全球数字化转型与空天战略竞争加剧。</li><li>国内外比对（数据截至2026年6月）：卫星通信国内&quot;政策驱动、加速追赶&quot;，在轨卫星相比数量少、成本高、国际市占率低；国外 SpaceX 全球用户破1000万、实现正向现金流。太空算力国内&quot;位居前列但仍有短板&quot;，全球首个整轨互联分布式太空计算星座已建成、芯片仍有差距；国外 StarCloud 发射搭载英伟达 H100 的算力卫星，单星算力极强但有上限。</li><li>卫星通信应用：&quot;偏补盲&quot;是最成熟、体量最大的商业化场景的&quot;现金牛&quot;，标准化订阅、ARPU 稳定、边际成本极低，打开全球几十亿未联网人口市场；&quot;手机直连&quot;是&quot;增长点&quot;，是 6G 天地一体化核心应用。</li><li>太空算力应用：实时遥感把处理时延从&quot;小时级&quot;提升到&quot;秒级&quot;，优化传统&quot;卫星拍照—下传数据—地面处理&quot;需 24-48小时的模式；边缘计算面向无人机、低空飞行器、船舶、车辆等移动目标，模式以算力租赁、API 调用、行业解决方案为主，是核心变现点。</li><li>太空算力发展阶段（图表标注&quot;仅做定性参考&quot;）：地面 vs 星载芯片差异体现在性能（星载远低于地面 GPU）、成本（星载单位算力成本高出数个量级）、功耗三方面；分布式天基算网进入试验阶段。</li><li>成本拐点：随着 AI 增材制造、火箭复用技术成熟，太空算力成本预计在&quot;十五五&quot;期间迎来拐点，进入规模化发展阶段；字幕判断&quot;距离大规模商用还需要 2-3年以上&quot;。</li><li>风险口径：卫星通信&quot;一重&quot;（百亿级投入、用户规模不达标）＋&quot;三轻&quot;（轨道频谱稀缺、部分高端器件依赖进口的供应链短板、5G-Advanced 替代冲击）；太空算力风险链条为技术不成熟→商业化场景稀缺→投资回报不确定，叠加太阳风暴、地磁暴、数据跨境合规、军民融合技术管控升级等系统性不确定因素。</li><li>课程结论：卫星通信与太空算力&quot;战略方向，拐点清晰&quot;，战略价值已确立，产业拐点取决于技术突破与市场验证协同推进；两者是未来空天信息基础设施核心支柱与国家科技竞争关键制高点；但&quot;拐点不等于终点&quot;。</li><li>竞争格局：全球呈&quot;美国主导、欧洲跟进、中国追赶&quot;的差异化竞争；国外凭研发、火箭发射与商业化运营先发优势构建产业生态，国内依托政策支持与核心主体协同推动自主可控组网。</li><li>终局判断：空天一体化深度融合催生抗辐射算力芯片、星间激光通信、分布式算网调度、星地协同四大核心技术方向；国内以&quot;天数天算&quot;取代传统&quot;天感地算&quot;，卫星成为&quot;有大脑的智能体&quot;。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>价值锚定在&quot;基础设施&quot;层：金字塔把&quot;基础设施：卫星通信＋太空算力&quot;作为底座，投资研究应自下而上验证底座成熟度（载荷能力、星座规模、信关站/地面段配套），再向上看产业生态与战略价值。</li><li>现金流与战略价值分账：卫星通信&quot;三大成熟路径、现金流稳定&quot;可作为当期现金流锚；太空算力&quot;战略价值优先、尚未迎来盈利拐点&quot;应按期权/战略配置看待，绝不套用当期盈利估值。</li><li>商业化次序即配置次序：先配&quot;现金牛&quot;（偏补盲、标准化订阅、运营商分成、项目制采购），再跟踪&quot;增长点&quot;（手机直连、CaaS、实时遥感、边缘计算）的渗透率与成本拐点。</li><li>节奏由&quot;技术突破＋市场验证&quot;共振决定：拐点不是单一事件，需技术（120Gbps、抗辐射 AI 芯片、星地协同）与市场（用户规模、ARPU、正向现金流）同时验证；&quot;拐点不等于终点&quot;提示避免一次性定价。</li><li>风险预算显式化：对&quot;一重三轻&quot;及风险链条设置负向清单——重资产投入回报、轨位频谱先占、高端器件进口依赖、地面 5G-Advanced 替代、星载芯片性能与功耗限制、数据主权合规。</li><li>自主可控是长期 Alpha 来源：国内&quot;最大单一市场、最强政策执行力、最成熟的通信工程化能力&quot;（字幕）＋&quot;天数天算&quot;目标，指向国产化链条（抗辐射算力芯片、星间激光终端、相控阵天线）的研究优先级。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;地球上任何角落都能打电话上网&quot;（字幕）</div><div class="q">&quot;原来卫星互联网不是PPT&quot;（字幕）</div><div class="q">&quot;供给侧的引擎已经开足马力了&quot;（字幕）</div><div class="q">&quot;多一个用户几乎不增加成本&quot;（字幕）</div><div class="q">&quot;但&#x27;拐点&#x27;不等于&#x27;终点&#x27;&quot;（字幕）</div><div class="q">&quot;我们可能正站在一个新基础设施时代的起点&quot;（字幕）</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 27 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截图文件（2026-12-07）</td><td>页面主题</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.05.00.png</td><td>课程概览</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.08.56.png</td><td>导入·卫星通信</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.13.28.png</td><td>为什么现在火了</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.15.19.png</td><td>什么是卫星通信和太空算力</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.16.56.png</td><td>卫星产业链概览</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.18.31.png</td><td>卫星产业链分析·卫星段</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.23.09.png</td><td>产业发展四大驱动因素</td></tr><tr><td style="font-family:var(--mono);font-size:11px">09.25.52.png</td><td>国内外发展比对</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.45.07.png</td><td>卫星通信应用场景细分</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.47.21.png / 10.48.14.png</td><td>太空算力商业应用场景</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10.59.41.png</td><td>太空算力应用场景细分</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.02.46.png</td><td>商业化逻辑</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.04.09.png</td><td>卫星通信发展现状</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.05.40.png</td><td>卫星通信未来挑战</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.06.07.png</td><td>卫星通信未来挑战</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.09.19.png</td><td>太空算力发展现状</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.09.29.png / 11.09.36.png</td><td>太空算力未来挑战及风险</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.11.23.png</td><td>课程核心总结</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.12.50.png</td><td>发展趋势</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.14.24.png</td><td>技术趋势</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.15.15.png</td><td>空天互联·算力升维</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.17.38.png</td><td>课后测试 (1/5)</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.17.44.png</td><td>课后测试 (2/5)</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.17.49.png</td><td>课后测试 (3/5)</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.17.56.png</td><td>课后测试 (4/5)</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11.18.00.png</td><td>课后测试 (5/5)</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

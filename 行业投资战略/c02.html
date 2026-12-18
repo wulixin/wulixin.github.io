@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中航证券军工行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d6f8e">NO.02</div><h1>中航证券军工行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d6f8e">军工</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">Wind，中航证券研究所整理/中航证券研究所&quot;）。</span></div><div class="sc-thesis">以&quot;安全为基、强化韧性；以量换价、以效创利&quot;为总纲，用&quot;效费比&quot;与&quot;体系化/智能化/信息化&quot;解析军工行业需求，并从供应链安全、央企改革与民参军、资本市场扩容、&quot;大军工&quot;十六大赛道四个维度构建军工行业投资研究框架。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>&quot;以新安全格局保障新发展格局&quot;——二十大报告&quot;安全&quot;词频 91 次、&quot;安全&quot;与&quot;发展&quot;词频比率升至 38.08%，国防建设可能减速的怀疑不攻自破。</li><li>实现富国和强军相统一仍将是我国国防建设的主旋律——2023 年中央国防预算增长目标 7.2%，增幅较 2022 年上调 0.1 个百分点。</li><li>现代战争高&quot;效费比&quot;追求推动装备体系化、信息化、智能化发展（三圆交叠、相互促进）。</li><li>武器装备体系化、常态化运用的训练与备战任务催生&quot;量&quot;的需求提速，集中体现为&quot;换、储、耗、损、护&quot;五大方向。</li><li>军工行业发展主旋律：安全为基，强化韧性；以量换价，以效创利。</li><li>&quot;十四五&quot;央企发展目标是建成世界一流企业，发展重点是打造各自细分领域的产业链链长及原创技术策源地。</li><li>军工行业资本市场&quot;迎风而起、持续壮大&quot;——上市公司加速涌现、资本市场助力能力建设、公募持仓创新高。</li><li>&quot;量&quot;升&quot;质&quot;也升，马太效应将会进一步体现——头部集中度（CR10）持续上升，市值重心不断上移。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 45 节点</span></h2><ol class="lst chain"><li class="hi">第一层：大变局下军工之变——需求端总量与方向判断</li><li>　顶层信号：&quot;如期实现建军一百年奋斗目标，加快把人民军队建成世界一流军队&quot;</li><li>　新安全格局保障新发展格局：更注重安全与发展的平衡 → 首提&quot;以新安全格局保障新发展格局&quot; → 关于国防建设可能减速的怀疑不攻自破</li><li>　军费主线：富国和强军相统一 → 2023 年国防预算增长目标 7.2%（较 2022 年 +0.1 个百分点）</li><li>　　阶段一 改革创新·经济快速发展：GDP CAGR=18.83%，军费 CAGR=15.67%</li><li>　　阶段二 重点发展国防建设：GDP CAGR=14.12%，军费 CAGR=16.15%</li><li>　　阶段三 加强经济扩张力度：GDP CAGR=11.16%，军费 CAGR=10.44%</li><li>　　阶段四 经济下行压力加大、军费保持逆势增长：GDP CAGR=6.69%，军费 CAGR=7.01%</li><li class="hi">　装备趋势研判（核心三角）：效费比牵引 → 【体系化】⇄【信息化】⇄【智能化】三者交互促进</li><li>　　体系化 → 军用通信（军用宽带通信、军用窄带通信）、模拟仿真（作战概念开发软件、战略问题仿真系统、作战方案评估系统）</li><li>　　信息化 → 电子对抗（电子侦察、电子干扰、电子防御）、卫星互联网（高低轨卫星互联网、低轨卫星互联网）、精确制导弹药（精确制导航弹、精确制导导弹）</li><li>　　智能化 → 无人装备（无人战车、无人侦察车、无人地面车辆）、无人艇/无人水面艇、水下机器人、无人潜艇等（截图局部模糊）</li><li>　　信息化支撑无人装备协同作战；智能化装备催生军工电子化行业空间</li><li class="hi">　需求侧&quot;量&quot;提速五方向：换 / 储 / 耗 / 损 / 护</li><li>　　换：淘汰一代装备、压减二代装备、批量列装三代以上装备</li><li>　　储：消耗弹药补充储备；飞机、船舶、坦克及相关配件储备</li><li>　　耗：导弹、火炮弹药、靶机等</li><li>　　损：航空发动机、刹车系统等</li><li>　　护：我国多款战机、战舰开始进入大修、维护期</li><li class="hi">第二层：2023年军工行业发展主旋律——&quot;安全·量·价·效&quot;四轮框架图（核心框架图）</li><li class="hi">　中心：安全为基 / 强化韧性 / 以量换价 / 以效创利（四字环绕：安全、量、价、效）</li><li>　【安全】← 强链、补链、固链、补短板；提升抗风险能力和韧性生存能力</li><li>　　输入变量：俄乌冲突、地缘政治等突发因素；逆全球化趋势、贸易保护主义抬头；产业政策避险、疫情冲击、战争库存消耗等（截图局部模糊）</li><li>　【韧性】← 行业格局变化、企业竞争加剧、国产替代、国产化需求 → 行业寡头、头部企业构建&quot;护城河&quot;、产业垄断、自主研发能力、成本控制能力及交付能力</li><li>　【量】（左侧）：需求端：高速增长 → 武器型号定型、需求高增、进入批量列装阶段 → 中上游集中度高、扩产、进入新一轮产能释放周期；供给端：产能与需求匹配（供需缺口）→ 提升供应链整体效能、激发国企主体活力、吸引社会资本投入</li><li>　【价】（右侧）：军队采购机制优化 → 提升军费使用效率、确保装备以最优性价比生成；价格形成机制、降价 → 长期看促进行业良性循环、可持续发展；军品订单开展招标竞价、通过以量换价适当降低采购成本、打破核心技术的垄断壁垒</li><li>　制度节点：2019 年《GJB9001C-2017 质量管理体系要求》相关；2021 年《军队…条例》相关（截图模糊）</li><li>　底层支撑——发挥产业链&quot;链长&quot;引领作用，成为军工行业越来越重要的补充力量：</li><li>　　军工央企：聚焦高质量发展 → 考核&quot;两利四率&quot;、聚焦主业、注重研发与价值创造、市场化激励机制改革、现代治理</li><li>　　民参军企业：专业化、规模化 → 技术引领、产业链协同、配套能力、规模化、专业化发展</li><li class="hi">第三层：军工央企改革深化，民参军迎来历史性机遇——供给侧主体框架</li><li>　军工央企：驶入高质量发展快车道 → 十四五&quot;发展目标：建成世界一流企业 / 发展重点：打造产业链链长及原创技术策源地&quot;</li><li>　　十大军工央企：兵器工业、兵器装备、中国船舶集团（中船集团）、航空工业、航发集团；航天科技、航天科工、中国电科（CETC）、中国电子（CEC）、中核集团</li><li>　　资产证券化提速路径：科研院所改制、混改、资产重组</li><li>　民参军：走向规模化、专业化</li><li>　　三个转移：自主可控·海外向国内转移；聚焦主业·国企向民企转移；军队保障有偿服务·军内向产业转移</li><li>　　一个降低：民参军门槛降低，配套层级逐渐提高（军品&quot;四证&quot;、装备&quot;三证&quot;、2018 年武器装备科研生产许可目录调整等——截图局部模糊）</li><li class="hi">第四层：军工行业资本市场迎风而起，持续壮大——资本市场框架</li><li>　军工上市公司加速涌现 → 资本市场助力军工能力建设 → 2022Q3 末公募基金对军工的持仓比例创下五年来新高 → 军工上市公司快速发展中的特点体现</li><li>　产业链分布：总装 / 分系统 / 军工电子 / 材料 / 零部件加工 / 军工通信 六大类，地域分布具有特点</li><li class="hi">第五层：复盘与估值——验证框架</li><li>　走势拆解：指数 = EPS × PE；指数涨跌幅 = EPS 涨跌幅（业绩贡献）+ PE 涨跌幅（估值贡献）+ 交叉影响（EPS 涨跌幅 × PE 涨跌幅）</li><li>　估值比较：央企 vs 民参军的 PE / PEG / PB 三条比值曲线</li><li class="hi">第六层：落地层——&quot;大军工&quot;十六大赛道（赛道选择清单）</li><li>　见&quot;战术&quot;小节逐条列出。</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 13 条</span></h2><ol class="lst"><li>数据源：Wind、（财政部）全国国防支出决算/预算草案数据、上市公司公告、十大军工央企官网、壳牌新闻（截图写作&quot;壳牌新闻&quot;，疑为&quot;媒体新闻&quot;——截图模糊）、人民日报、中航证券研究所整理。</li><li>指标构建 / 口径：</li><li>　政策词频法：统计十八大报告、十九大报告、二十大报告中&quot;安全&quot;&quot;发展&quot;词频及比率（&quot;安全&quot;与&quot;发展&quot;词频比率）。</li><li>　军费口径：2021 年及之前采用财政部公开的全国国防支出决算数据；2022 和 2023 年采用当年两会上提出的全国国防支出预算草案数据（课件备注明确）。</li><li>　CAGR 口径：按四阶段拆解 GDP CAGR 与军费 CAGR。</li><li>　集中度指标：CR10（前 10% 公司占市值/收入/净利润比重），分别用于市值集中度、收入集中度、净利润集中度。</li><li>　产业链分类口径：总装、分系统、军工电子、材料、零部件加工、军工通信六大类（上市公司家数与占比）。</li><li>　民参军统计口径：民参军上市公司数量、占 A 股比、营业收入、归母净利润、收入占比、净利润占比。</li><li>　资本市场口径：IPO、增发、可转债募集资金额；公募基金持仓比例。</li><li>　估值比较指标：军工央企上市公司 / 民参军上市公司的 PE、PEG、PB 比值。</li><li>　走势归因模型：指数 = EPS × PE 的乘法拆解（业绩贡献 + 估值贡献 + 交叉影响），按季度周期。</li><li>验证方法：政策词频纵向对比（三届党代会）；军费与 GDP 增速的阶段对比；市值/收入/净利润 CR10 时间序列；季度&quot;戴维斯&quot;归因柱状图复盘；央企与民参军估值比值曲线对比。</li><li>模型：四阶段军费-增长模型；&quot;安全-量-价-效&quot;四轮驱动框架；&quot;换储备损耗护&quot;五维需求模型；&quot;三圆&quot;体系化/信息化/智能化装备趋势模型。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>以&quot;安全&quot;为第一优先级：跟踪党代会/两会政策文本中&quot;安全&quot;词频与&quot;安全与发展&quot;平衡表述，词频比率持续上行（11.96%→23.71%→38.08%）即确认国防建设不会减速，作为行业贝塔的底层假设。</li><li>确认军费主旋律：以&quot;富国和强军相统一&quot;为总判断，锚定年度中央国防预算增长目标（2023 年 7.2%，较 2022 年上调 0.1pct），在经济下行期尤其关注军费逆势增长（阶段四 GDP CAGR 6.69% vs 军费 CAGR 7.01%）。</li><li>沿&quot;高效费比&quot;确定装备长期方向：以体系化、信息化、智能化为长期赛道母题，凡能提升效费比、支撑体系作战的细分方向给予战略配置权重。</li><li>把握&quot;安全为基、强化韧性；以量换价、以效创利&quot;的总逻辑：优先布局供应链安全（强链、补链、固链、补短板）与头部具备&quot;护城河&quot;、自主研发、成本控制、交付能力的企业。</li><li>看好央企高质量发展与资产证券化：围绕&quot;十四五&quot;建成世界一流企业、产业链链长及原创技术策源地目标，跟踪科研院所改制、混改、资产重组带来的资产注入机会。</li><li>看好民参军历史性机遇：自主可控、国产替代、&quot;小核心、大协作&quot;体系确立、门槛降低四重驱动下，民参军成长天花板大幅提升，战略上超配&quot;三个转移 + 一个降低&quot;受益标的。</li><li>顺应马太效应：行业从&quot;量升&quot;走向&quot;质变&quot;，战略上向头部集中，重点配置 CR10 提升过程中市占率与利润率双升的龙头。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>按&quot;大军工&quot;十六大赛道建立赛道池并轮动：航空（三维之变，引领高质量发展）、航空发动机（供需共振，进入收获期）、导弹（高消耗、高增长）、卫星制造（航天强国，需求明确）、卫星通信/卫星互联网（空间广阔，提速在即）、卫星导航（应用提速，增长确定）、卫星遥感（朝阳赛道，弹性亮眼）、船舶产业（&quot;军船为基&quot;与&quot;民船为翼&quot;军民共进）、智能弹药（量大价优，低成本、高效能、高需求）、军工材料（装备发展的先决要素）、军工电子（武器装备兵力&quot;倍增器&quot;）、维修测试（高质量与可靠性保障）、民机（产业启动放量，开启中国民机大时代）、军贸（&quot;第二曲线&quot;有望发力）、信创（自主可控之基）、新战争模式驱动新质装备发展（大国战略竞争热点、制胜未来关键领域）。</li><li>沿&quot;换、储、耗、损、护&quot;五维需求做节奏切换：备战训练常态化背景下，关注&quot;换&quot;（三代以上装备批量列装）、&quot;储&quot;（弹药与配件储备）、&quot;耗&quot;（导弹、火炮弹药、靶机消耗）、&quot;损&quot;（航空发动机、刹车系统更换）、&quot;护&quot;（战机战舰进入大修维护期）的订单节奏。</li><li>产业链位置选择：以配套为主，利用地域特点：军工资产业链公司数量最多（65 家、占 35%），总装最少（16 家、占 9%）；北京偏分系统/军工电子/军工通信，四川、陕西偏零部件加工，广东偏军工电子，江苏偏军工材料与零部件加工——按地域比较优势筛选配套标的。</li><li>央企 vs 民参军的估值节奏：2020 年后央企 PE 逐步提升并于 2021Q4 起超过民参军，PEG 差距扩大、PB 比逐渐增长——按估值比值切换央企/民参军相对仓位。</li><li>利用&quot;量提速→产能落地&quot;节奏：需求端型号定型与批量列装 → 中上游高集中度扩产 → 新一轮产能释放，沿&quot;需求-产能&quot;传导链把握扩产与产能释放时点。</li><li>利用&quot;价&quot;的节奏：军队采购机制优化、招标竞价、以量换价——短期关注降价对毛利率的压制，长期关注行业良性循环与可持续发展带来的龙头份额提升。</li><li>资本市场节奏：关注 IPO/再融资/定增/可转债募资节奏（2022 年 IPO 与再融资 705 亿元、同比 +77%）及公募持仓（2022Q3 末创五年新高）作为资金面与拥挤度信号。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>政策信号触发器：党代会/两会报告中&quot;安全&quot;词频或&quot;安全/发展&quot;比率再次跳升 → 上调行业仓位；国防预算增速目标较上年上调（如 7.2%、+0.1pct）→ 加仓军费敏感标的。</li><li>订单/量产信号：跟踪武器型号定型、进入批量列装、中上游扩产与产能释放公告，作为买入触发；&quot;换&quot;线关注三代以上装备批量列装，&quot;耗&quot;线关注导弹/火炮弹药/靶机消耗放量。</li><li>资产证券化事件驱动：以公告日为信号，跟踪科研院所改制、混改、资产重组、吸收合并、定增收购（如中直股份、中航电子/中航机电、西仪股份、中航沈飞、卫士通等案例）——按&quot;筹划阶段→审核通过→资产过户完成→完成/董事会预案&quot;进程节点做事件驱动。</li><li>集中度信号：季度跟踪 CR10（市值、收入、净利润）——CR10 持续上行且伴随平均市值规模提升 → 加仓头部、回避尾部（500 亿以上公司仅占 4%，100 亿以下占 58%）。</li><li>估值归因信号：按季度用&quot;指数涨跌幅 = EPS 涨跌幅 + PE 涨跌幅 + 交叉影响&quot;拆解——当上涨由业绩贡献主导则持有，当由估值贡献主导且交叉影响为正时警惕回撤（参考 2020Q3、2021Q1、2022Q3 的负向案例）。</li><li>相对估值切换信号：央企/民参军 PE 比值 2021Q4 起 &gt;1、PEG 差距扩大、PB 比止跌回升 → 战术性增配央企龙头。</li><li>民参军基本面验证信号：季度核对民参军上市公司数量（2014 年 26 家→114 家、占比 39%→59%）、营业收入（2016 年 564 亿元→2022Q3 1309 亿元）、归母净利润（2016 年 39 亿元→2022Q3 134 亿元）——数据持续验证则维持超配。</li><li>拥挤度纪律信号：公募基金军工持仓比例创五年新高（2022Q3 末）时降低预期收益、控制回撤；募资额同比 +239%（IPO）等过热信号出现时做好仓位管理。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>二十大报告&quot;安全&quot;出现 91 次，&quot;安全&quot;与&quot;发展&quot;词频比率 38.08%（十八大 11.96%、十九大 23.71%），国防建设可能减速的怀疑不攻自破。</li><li>2023 年根据预算报告草案，中央国防预算增长目标 7.2%，增幅较 2022 年上调 0.1 个百分点。</li><li>军费四阶段：改革创新发展期 GDP CAGR 18.83%/军费 15.67%；重点发展国防建设期 14.12%/16.15%；经济扩张期 11.16%/10.44%；经济下行期 6.69%/7.01%（军费逆势增长）。</li><li>军工电子拥有 65 家上市公司，占比 35% 居首；总装类最少，仅 16 家、占比 9%。</li><li>民参军上市公司由 2014 年 26 家升至 114 家，占比由 39% 升至 59%；营业收入由 2016 年 564 亿元升至 2022 前三季度 1309 亿元；归母净利润由 2016 年 39 亿元升至 2022Q3 的 134 亿元。</li><li>军工上市公司总市值由 2012 年 3523 亿元（占 A 股 1.54%）升至 2022 年 3.02 万亿元（占 A 股 4.13%），十年增加近 8 倍。</li><li>2022 年军工上市公司 IPO 和再融资总额 705 亿元，较 2021 年增长 77%，规模创历史新高；IPO 募资 385 亿元、同比 +239%；增发募资 285 亿元、同比 +9%；20 家定增在进行、涉及 327 亿元；可转债募资 36 亿元、同比 +48%。</li><li>500 亿以上大市值公司占比仅 4%，100 亿以下市值公司占比超一半、为 58%；2017 年以来市值集中度 CR10 呈增长趋势，10% 数量的公司占市值 40% 以上。</li><li>收入分布（2021 年）：收入 300 亿元以上公司 6 家（多为主机厂），收入集中 10 亿元以下占 43%，收入 CR10 近 60%；净利润分布（2021 年）：归母净利润 10 亿元以上公司 7 家，净利润集中 1-5 亿元占 39%，净利润 CR10 基本维持在 40% 以上。</li><li>&quot;十四五&quot;期间是军工行业上市公司市值规模快速扩张阶段，核心军工企业上市完毕后将逐渐转变为单独&quot;质&quot;升阶段，届时头部公司市值集中度有望加速上升。</li><li>估值特点：2020 年后央企上市公司 PE 逐步提升，2021Q4 起超过民参军上市公司；多数时间央企 PEG 高于民参军，2020 年后差距扩大；央企 PB 始终低于民参军，但 2020 年后二者 PB 比逐渐增长。</li><li>资产证券化未来几年仍处于提速快车道——科研院所改制、混改、资产重组均有望推动证券化进一步提速。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>自上而下：以国家安全战略与军费为行业贝塔源头，以&quot;效费比&quot;和装备&quot;体系化/智能化/信息化&quot;为长期阿尔法方向；自上而下验证后再自下而上选股。</li><li>重视供给结构：央企聚焦高质量发展（&quot;两利四率&quot;、聚焦主业、研发与价值创造、市场化激励、现代治理），民参军走向规模化专业化，两者按估值与事件节奏做相对配置。</li><li>重视头部集中：在&quot;量升&quot;到&quot;质变&quot;的切换中，以 CR10、平均市值规模、收入/净利润集中度为筛选器，向头部集中、回避长尾。</li><li>重视产业链位置与地域：以配套为主（军工电子数量最多），结合北京/四川陕西/广东/江苏的地域比较优势选股。</li><li>纪律化风险控制：用&quot;EPS×PE&quot;季度归因识别业绩驱动与估值驱动，用公募持仓比例与融资规模识别拥挤度，避免在情绪高点追高。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;如期实现建军一百年奋斗目标，加快把人民军队建成世界一流军队。&quot;</div><div class="q">&quot;首提&#x27;以新安全格局保障新发展格局&#x27;，关于国防建设可能减速的怀疑不攻自破。&quot;</div><div class="q">&quot;军费：实现富国和强军相统一仍将是我国国防建设的主旋律。&quot;</div><div class="q">&quot;现代战争高&#x27;效费比&#x27;追求推动装备体系化、信息化、智能化发展。&quot;</div><div class="q">&quot;安全为基，强化韧性；以量换价，以效创利。&quot;</div><div class="q">&quot;&#x27;量&#x27;升&#x27;质&#x27;也升，马太效应将会进一步体现。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 18 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.00.26.png</td><td>课程第一章目录：&quot;大变局下军工之变 / 全球军工形势 / 武器装备发展趋势研判&quot;三大部分。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.01.28.png</td><td>十八大/十九大/二十大报告&quot;安全&quot;&quot;发展&quot;词频与比率表（36/55/91；301/232/239；11.96%/23.71%/38.08%）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.02.38.png</td><td>1990-2023 年 GDP 与国防支出曲线及四阶段 CAGR，2023 年国防预算增长 7.2%。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.05.14.png</td><td>体系化/信息化/智能化三圆交叠图及各自催生的装备需求清单。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.07.27.png</td><td>&quot;换、储、耗、损、护&quot;武器装备&quot;量&quot;需求提速五方向图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.08.59.png</td><td>第二章目录：2023 年军工行业发展主旋律四点。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.14.27.png</td><td>&quot;安全-量-价-效&quot;四轮框架图（含底部&quot;链长&quot;引领、央企与民参军两支）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.24.02.png</td><td>十四五十大军工央企高质量发展目标与发展重点（兵器/船舶/航空/航发/航天/电科/电子/核）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.27.34.png</td><td>资产证券化时间轴（2009-2022）及 2022 年典型资本运作案例表。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.28.40.png</td><td>民参军数量/占比与收入/净利润占比图，及&quot;三个转移 + 一个降低&quot;示意图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.37.09.png</td><td>2012-2022 年军工上市公司数量占比与市值占比曲线（3523 亿元→3.02 万亿元）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.39.55.png</td><td>二级市场 IPO/增发/可转债募资柱状图（2022 年合计 705 亿元）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.43.12.png</td><td>军工上市公司产业链六大类分布与五地区比较优势柱状图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.43.20.png</td><td>市值分布、CR10 集中度、平均市值规模三图与&quot;量升质也升&quot;发展趋势判断。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.43.34.png</td><td>2021 年收入/净利润分布饼图与 CR10 曲线及马太效应判断。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.44.23.png</td><td>&quot;指数=EPS×PE&quot;季度归因柱状图（估值贡献/业绩贡献/交叉影响，2019Q4-2022Q4）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.53.13.png</td><td>军工央企 vs 民参军的 PE/PEG/PB 三条估值比值曲线及三点结论。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-09 16.54.11.png</td><td>&quot;大军工&quot;十六大赛道总表（航空、航发、导弹、卫星、船舶、智能弹药、军工材料、军工电子、民机、军贸、信创等）。</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>招商证券投资银行业务中的行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d6f8e">NO.10</div><h1>招商证券投资银行业务中的行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d6f8e">方法论</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">培训·学习·交流）；课件文件夹标注&quot;招商证券&quot;</span></div><div class="sc-thesis">面向投行（项目承揽 / 财务顾问 / 辅导上市 / 发行路演 / 资本市场）全生命周期业务、以《六维企业定位法》为核心工具、强调&quot;短时间、可复用、标准化、资源最大化运用&quot;的证券业从业行业研究方法论课程（SAC 证券培训课件）。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>投行行业研究与研究中心研究目的不同：投行解决的是项目机会、上市辅导和资本市场运作需求，研究中心解决的是二级市场投资机会、价值挖掘和退出时点需求。</li><li>投行行业研究关键词：短时间、可复用、标准化、资源最大化运用。</li><li>全面注册制下投资银行强调全生命周期服务，要求投行对产业框架结构、行业发展趋势和企业发展规律有更全面更深入的研究和判断。</li><li>任何新技术、新产业都需要经历初创期、泡沫期、低谷期、复苏期和成熟期五个阶段；行业进入复苏期和成熟期时往往出现密集的企业上市窗口。</li><li>六维企业定位法：企业定位 = f(αx + βy + γz + θp + φq + λm + ...)，通过绝对及相对位置、结合环境识别进行定位（类比自动驾驶定位技术）。</li><li>投行研究应&quot;从事后风险判断和处理，转化为事前风险提示和建议&quot;，降低客户整改成本，提前可用报告期。</li><li>中资投行与外资投行在行业研究上殊途同归：外资更重视行业研究、更早开展行业专业化融资和咨询服务；中资随注册制市场化发行推进及高科技公司上市开始更加重视行业研究。</li><li>投行行业研究的核心产出是&quot;具有行业特征的风险识别 + 项目经验和成果的复用 + 投行业解决方案&quot;三位一体能力。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 90 节点</span></h2><ol class="lst chain"><li class="hi">01 项目承揽</li><li>　行业权威机构最新报告库</li><li>　行业专业媒体行业动态库</li><li>　行业论坛、策略会资料</li><li>　项目建议书行业部分模板库</li><li>　行业细分赛道项目承揽图谱</li><li class="hi">02 财务顾问</li><li>　业务条线尽调框架及快速判断方法</li><li>　行业发行上市审核关注要点及定期宣讲</li><li>　战略及财务分析、规划框架</li><li>　尽调报告、商业计划书框架及模板</li><li>　企业和投资机构资源管理及匹配</li><li class="hi">03 发行路演（图中位于 02 之后、04 之前）</li><li>　行业内不同赛道估值逻辑及策略选项</li><li>　行业专用估值模型及估值参数库</li><li>　公司亮点及投资价值挖掘框架</li><li>　发行路演在辅导上市阶段规划筹备框架</li><li>　路演材料框架及标准化流程</li><li class="hi">04 辅导上市</li><li>　招股书框架及各章节逻辑关系培训资料</li><li>　发行上市审核动态库</li><li>　行业通用及专用备忘录</li><li>　行业可比公司分析</li><li>　各类文件标准化模板</li><li>　项目承做复盘整理经验库</li><li class="hi">05 资本市场</li><li>　行业上市公司长期跟踪及关键指标库</li><li>　产业并购整合、分拆上市项目机会预判框架</li><li>　产业链并购整合图谱、资源管理</li><li>　行业演变、技术发展窗口、国际巨头动态</li><li>　上市公司战略分析及咨询框架</li><li class="hi">初创</li><li>　股权/债权/结构：风险投资（VC）、私募融资（PE）；资产证券化</li><li>　对应工具：IPO / 新三板挂牌、公司债</li><li class="hi">成长</li><li>　首次公开发行股票（IPO）、新三板挂牌、并购</li><li>　公司债、中期票据、资产证券化</li><li class="hi">成熟</li><li>　股权融资、债权融资、并购融资、并购重组</li><li>　非公开发行、短期融资券、其他工具（可转换债券、优先股）、公开增发/配股</li><li class="hi">衰退</li><li>　结构融资、并购重组</li><li class="hi">x. 国家及产业政策（五层政策金字塔，自上而下）</li><li>　国家政策：国家顶层战略（十四五规划、重要讲话、政府工作报告、国家重大专项等）；国内外产业环境及针对性指导性政策（半导体、新能源汽车、&quot;碳中和、碳达峰&quot;等）</li><li>　产业政策：产业发展战略（主管部门制定的产业规划、行业标准等）；产业引导政策（产业转型升级方案、产业支持名单、&quot;专精特新&quot;小巨人等）</li><li>　监管政策：监管法律法规（各板块定位指引、负面清单等）；监管要求（特定行业具体监管要求及审核历史数据统计）</li><li>　地市及税收政策：地市鼓励政策（鼓励政策、措施、集群规划等）；税收优惠政策（政府补助、税收优惠）</li><li>　区域及产业平台政策：区域政策（投资额、软硬件资源、政府补助等）；产业平台政策（产业园、产业平台的资源分配及扶持措施）</li><li class="hi">y. 产业链生态图谱（坐标：纵轴&quot;垂直水平市场分布&quot; × 横轴&quot;产业细分行业/主要环节&quot;）</li><li>　产业链结构 → 产业中主要板块关系 → 主要应用方向 → 主要产品形态 → 主要玩家分布（五个递进节点）</li><li class="hi">z. 行业发展及环境（四模块）</li><li>　商业模式及发展路线：行业发展历程及一般发展规律、各发展路线优劣势及发展程度、全球头部企业发展路线选择及现状</li><li>　市场环境及周期变动：国内外供需关系及周期、国内外上下游关系发展瓶颈、国内自给率及市场空间、行业标准化及生态建设情况</li><li>　技术方向及演进趋势：行业技术关注要点及发展方向、判断技术先进性的关键指标和逻辑、全球巨头技术方向选择及能够实现/在研的最高水平</li><li>　行业热度及投资情况：研究机构/媒体/论坛等、行业知名专业/产业投资机构、行业投融资及兼并购情况、行业整体估值逻辑和估值水平</li><li class="hi">p. 细分领域及格局（四模块，蛇形串联）</li><li>　细分领域市场情况：细分领域在行业中的价值（地位/贡献）、与其他领域的依赖/关联关系、市场天花板/增长空间及速度、未来发展趋势及是否存在取代</li><li>　细分领域技术情况：技术实现路径及各自优劣势、目前主流技术水平/技术节点及成熟度、产品迭代周期（研发、试产、验证、量产）、技术先进性的核心判断逻辑及参考要素</li><li>　全球竞争格局：全球行业集中度及垄断情况、竞争的主要市场及应用所在、竞争策略/梯队及差异分布、市场地位/排名及占有率</li><li>　中国竞争格局：细分领域整体在全球市场中的地位、国内产业链闭环情况及卡脖子情况、国内企业类型（上市公司/初创/孵化等）、企业梯队结构及各企业优劣势</li><li class="hi">q. 可比公司间比较（目标企业 vs 可比公司，四维对标）</li><li>　市场地位：行业知名度及影响力、市场地位及排名情况（含特定应用场景）、国家/产业贡献度、股东背景</li><li>　业绩规模：基础财务指标、人员规模及结构、估值/市值水平及匹配度、近三年增长速度及增长预期、商业模式可复制性</li><li>　技术实力：技术路径选择及落地进度、技术水平发展情况、在研项目及中长期研发计划、技术指标体系、研发人员及投入占比</li><li>　产品竞争力：产品竞争力的体现、产品线丰富度和产品梯度、差异化竞争点、主要客户和订单情况</li><li class="hi">m. 公司自身特性（红字：视重要性及相关性可进行灵活增减）</li><li>　01 公司融资轮次及所处发展阶段</li><li>　02 公司特殊商业模式或细分赛道独特性</li><li>　03 公司性质（民营/国企/军工）</li><li>　04 公司自身团队、股东、资源</li><li class="hi">汇总公式（总结页）：企业定位 = f(αx + βy + γz + θp + φq + λm + …)；六维对应：x 国家及产业政策、y 产业链生态图谱、z 行业发展及环境、p 细分领域及格局、q 可比公司间比较、m 其他可参考维度（课件正文 m 为公司自身特性，总结页写作&quot;其他可参考维度&quot;）</li><li class="hi">项目承揽</li><li>　常见项目：行业科普及市场报告、行业峰会及论坛资料、可比公司分析师研报、可比公司招股及数据</li><li>　客户关注点：I 行业理解及企业定位；II 估值逻辑及方法；III 行业龙头发展借鉴；IV 竞争对手差异化分析</li><li class="hi">财务顾问</li><li>　常见项目：行业龙头历年业绩、可比公司历年融资、同行业分析师研报、公司行业及业务定位</li><li>　客户关注点：I 融资及财务规划；II 估值分析和建模；III 材料制作及投资沟通；IV 产业链对接</li><li class="hi">辅导上市</li><li>　常见项目：全维度业务财务数据、全维度产品技术演变、全维度产业政策梳理、全维度可比公司数据</li><li>　客户关注点：板块选择及定位分析、理解和呈现商业模式、竞争优势及亮点挖掘、估值策略及预计市值</li><li class="hi">发行路演</li><li>　常见项目：可比公司发行定价、行业龙头市值变动、市场发展趋势材料、可比公司投资者材料</li><li>　客户关注点：行业态势及发行窗口、材料制作及路演培训、路演对象和节奏把握、路演策略及复盘总结</li><li class="hi">资本市场</li><li>　常见项目：产业动态和发展分析、产业链上下游梳理、可比公司资本运作分析、财务及战略数据分析</li><li>　客户关注点：产业分析及战略规划、产业整合并购、分拆上市及相关服务、股权激励及投资等</li><li>对企业进行多维度定位与自动驾驶的定位技术相似：通过绝对及相对位置，结合环境识别进行定位</li><li>自动驾驶：通过卫星 GPS、路牌和基站 RFID、车载传感器、摄像头地标识别等信息，定位车辆所处的城市、道路、实时定位、车速等</li><li>企业定位：通过产业政策、行业发展、生态图谱、可比公司等信息，定位企业所处的行业环境、细分赛道、市场地位、发展状态等</li><li>图示映射：产业政策（卫星）／行业发展及环境（路牌）／可比公司（其他车辆 1st、2nd、3rd）／细分赛道（道路）→ 发展状态 + 市场地位</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 10 条</span></h2><ol class="lst"><li>数据源：行业权威机构最新报告库、行业专业媒体行业动态库、行业论坛/策略会资料、可比公司分析师研报、可比公司招股及数据、行业龙头历年业绩、全维度业务财务数据、全维度产品技术演变、全维度产业政策梳理、全维度可比公司数据、行业上市公司长期跟踪及关键指标库、发行上市审核动态库、行业专用估值模型及估值参数库、招股书框架、项目承做复盘整理经验库、行业专题备忘录。</li><li>指标构建：</li><li>　细分领域：行业排名、市场占有率、行业地位及影响力、市场天花板、增长空间及速度、行业集中度及垄断情况</li><li>　技术：技术路径及成熟度、产品迭代周期（研发—试产—验证—量产）、技术先进性的关键指标及逻辑、研发人员及投入占比、在研项目及中长期研发计划</li><li>　财务/估值：基础财务指标、人员规模及结构、估值/市值水平及匹配度、近三年增长速度及增长预期、行业整体估值逻辑和估值水平</li><li>　供应链：国内外供需关系及周期、上下游关系发展瓶颈、国内自给率及市场空间、行业标准化及生态建设情况、卡脖子情况</li><li>　企业：历次融资轮次/金额及估值、产品线丰富度及迭代情况、股东背景、公司性质</li><li>模型：六维企业定位函数 f(αx+βy+γz+θp+φq+λm+…)（课件未给出各权重的具体数值）；行业专用估值模型及估值参数库；产业链生态图谱（垂直水平市场分布 × 产业细分行业/主要环节）；金字塔式政策分层模型（国家政策→产业政策→监管政策→地市及税收政策→区域及产业平台政策）。</li><li>验证方法：多维度核查和交叉验证企业经营成果、盈利能力及未盈利企业预测的真实性；同行业可比公司比较分析；运用逆向思维验证企业竞争优势（有效差异化并排他独特性、可持续性）；以自动驾驶&quot;绝对及相对位置 + 环境识别&quot;作定位类比。</li><li>口径：监管角度判断上市实质性条件和规范性条件；信息和风险完整披露、合法合规前提下择机上市，实现企业价值最大化；注册制下全生命周期服务口径；投行与研究中心研究口径严格区分。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (8)</h3><ol><li>以&quot;全生命周期服务&quot;为总方向：覆盖初创（VC/PE）—成长（IPO/新三板挂牌/并购）—成熟（股权/债权/并购融资、并购重组）—衰退（结构融资/并购重组）全链条。（依据：22.50.23 生命周期图）</li><li>把行业研究前置到承揽阶段：承揽阶段显著前移且人员资源有限，须通过产业链梳理和挖掘在有机会的行业中提前发现优质企业。（依据：22.51.49）</li><li>赛道选择遵循行业五阶段周期：在初创期、泡沫期、低谷期持续重点关注，复苏期开始介入服务；成熟期竞争极为激烈、承揽机会相对有限。（依据：22.51.49）</li><li>聚焦优势行业提高专业深度：在一定周期内提升行业聚焦度，加强行业研究，增加在特定行业的专业深度（行业理解、客户服务经验、同行业审核动态追踪）。（依据：22.51.49）</li><li>以&quot;六维企业定位法&quot;作为统一的企业定位框架与项目筛选漏斗，用 f(αx+βy+γz+θp+φq+λm+…) 做多因子综合判断。（依据：23.17.39、23.33.24）</li><li>投研协同：与直投业务、研究业务、并购基金、产业基金、私募机构开展多方面合作交流，获得信任和资源推荐。（依据：22.50.23、22.51.49）</li><li>中心化资源复用：贯彻&quot;短时间、可复用、标准化、资源最大化运用&quot;的研究运作方式。（依据：22.46.27）</li><li>明确投行与研究边界：投行聚焦项目机会/上市辅导/资本市场运作，研究中心聚焦二级市场投资机会/价值挖掘/退出时点，避免研究目标错配。（依据：22.48.15）</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (8)</h3><ol><li>政策五层扫描：国家政策（十四五规划、重要讲话、政府工作报告、国家重大专项、半导体、新能源汽车、碳中和/碳达峰）→产业政策（专精特新&quot;小巨人&quot;、产业支持名单）→监管政策（各板块定位指引、负面清单）→地市及税收政策→区域及产业平台政策。（依据：23.19.37）</li><li>产业链生态图谱沿&quot;产业链结构→主要板块关系→主要应用方向→主要产品形态→主要玩家分布&quot;逐环节扫描，并标注垂直水平市场分布与细分行业/主要环节。（依据：23.21.39）</li><li>六维加权定位：按 α/β/γ/θ/φ/λ 对 x 国家及产业政策、y 产业链生态图谱、z 行业发展及环境、p 细分领域及格局、q 可比公司间比较、m 公司自身特性综合打分（权重需自行设定，课件未量化）。（依据：23.33.24）</li><li>细分领域&quot;市场—技术—全球格局—中国格局&quot;四象限扫描：盯市场天花板/增长空间/是否存在取代、技术路径成熟度与迭代周期（研发—试产—验证—量产）、全球集中度与卡脖子情况。（依据：23.29.53）</li><li>可比公司四维对标：市场地位、业绩规模、技术实力、产品竞争力（目标企业 vs 可比公司），逐项列表比较。（依据：23.31.09）</li><li>按五大业务阶段切换关注点清单（项目承揽/财务顾问/辅导上市/发行路演/资本市场），阶段性输出不同交付物。（依据：23.16.10）</li><li>五阶段节奏：复苏期开始介入服务，成熟期谨慎评估承揽性价比；以&quot;竞争对手差异化分析&quot;作为承揽切入点。（依据：22.51.49、23.16.10）</li><li>行业热度跟踪：研究机构、媒体、论坛、行业知名专业/产业投资机构、行业投融资及兼并购情况、行业整体估值逻辑和估值水平。（依据：23.26.16）</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>【信号】行业进入复苏期或成熟期 →【动作】启动密集上市窗口的项目承揽与挖掘。（依据：22.51.49&quot;复苏期和成熟期往往出现密集的企业上市窗口&quot;）</li><li>【信号】行业规模增速放缓、竞争激烈程度上升 →【动作】触发持续经营风险/成长性预警，由事后判断转为事前风险提示和建议，降低客户整改成本、提前可用报告期。（依据：22.54.52）</li><li>【信号】技术方向出现新的关键指标或全球巨头技术路线/在研最高水平变化 →【动作】核查技术先进性的关键指标和逻辑，重估标的技术虚实。（依据：23.26.16）</li><li>【信号】细分领域出现取代风险或国内产业链卡脖子 →【动作】重估市场天花板与产业链闭环情况，调整该赛道权重。（依据：23.29.53）</li><li>【动作】尽调报告、招股说明书&quot;业务与技术&quot;部分（行业部分与募投部分可行性分析）→ 以研报成果为资源库，直接复用、提取和更新维护，缩短投标时间及人员投入。（依据：22.54.52）</li><li>【动作】同行业可比公司业务/财务数据、行业相关政策、行业专题备忘录、各类模板 → 标准化复用；遇到相同相似的重点、难点问题在不同项目间交叉论证和完善，形成标准化解决方案。（依据：22.54.52）</li><li>【动作】发行路演阶段：把握行业态势及发行窗口，准备可比公司发行定价、行业龙头市值变动、市场发展趋势材料、可比公司投资者材料；把握路演对象和节奏，路演后复盘总结。（依据：23.16.10）</li><li>【动作】上市后资本市场：建立行业上市公司长期跟踪及关键指标库，预判产业并购整合、分拆上市项目机会，开展产业分析及战略规划、股权激励及投资等。（依据：22.46.27、23.16.10）</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>投行与研究中心在行研上最大的区别：投行解决项目机会、上市辅导和资本市场运作需求，研究中心解决二级市场投资机会、价值挖掘和退出时点需求。</li><li>投资银行的行业研究关键词：短时间、可复用、标准化、资源最大化运用。</li><li>投资银行监管制度五个阶段：额度管理审批阶段、指标管理审批阶段、核准制下的&quot;通道制&quot;阶段、核准制下的保荐制阶段，目前已进入注册制阶段全面推广阶段。</li><li>2020年3月新《证券法》实施，明确全面推行证券发行注册制度，压实中介机构市场&quot;看门人&quot;的法律职责、建立健全多层次资本市场体系等主要内容。</li><li>根据成熟资本市场经验，投资银行财务顾问业务的营业收入占投行业务总收入稳定在40%以上；中国目前国内投行收入以承销收入为主，财务顾问收入占比仅25%左右，财务顾问业务增长空间较大。</li><li>任何新技术、新产业都需要经历初创期、泡沫期、低谷期、复苏期和成熟期五个阶段；行业进入复苏期和成熟期时往往出现密集的企业上市窗口。</li><li>注册制下投行将从单纯的承销保荐服务向拓展企业价值链服务转变，投资业务与直投业务、研究业务等业务的协同合作将会更加密切，与专业投资机构的配合沟通将会愈加深入。</li><li>投行业务未来最大的挑战之一是在可支配资源的约束下的项目甄别和经营机会成本；通过对行业和区域深入研究、积累专业知识与经验，可有效甄别和筛选出更为优质的项目。</li><li>相对中资投行，外资投行更重视行业研究、更早开展行业专业化融资和咨询服务；外资投行在发行路演和股票销售阶段承担更重要的角色，中资投行在上市审核阶段承担更重要的角色。</li><li>中资投行逐步推进行业分组，目前主要集中在金融、健康、消费、TMT等经济总量大、生命周期长的行业；随着注册制市场化发行的推进及高科技公司上市，中资投行开始更加重视行业研究。</li><li>企业定位框架：企业定位 = f(αx + βy + γz + θp + φq + λm + …)，六维为 x 国家及产业政策、y 产业链生态图谱、z 行业发展及环境、p 细分领域及格局、q 可比公司间比较、m 公司自身特性（总结页对应&quot;其他可参考维度&quot;）。</li><li>公司自身特性维度视重要性及相关性可进行灵活增减，含公司融资轮次及所处发展阶段、特殊商业模式或细分赛道独特性、公司性质（民营/国企/军工）、公司自身团队/股东/资源。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>研究服务于&quot;发现价值—塑造价值—实现价值&quot;的全生命周期：以行业研究驱动项目甄别、企业定位、风险识别、估值定价与资本运作，而非单一环节点缀。</li><li>资源约束下的机会成本意识：把有限的人力与资本配置到&quot;有机会的行业赛道&quot;和&quot;有价值的优质企业&quot;，提前介入、深度绑定（&quot;利用自身技术和资源，为企业提供前瞻性的融资、整改和战略执行等方面的专业建议与支持，才能与企业实现更深程度的绑定和更稳定的合作关系&quot;）。</li><li>专业化聚焦胜于广撒网：提升行业聚焦度形成专业深度与经验复用，从而提高承揽竞争力。</li><li>合规与披露底线：在信息和风险完整披露、合法合规前提下择机上市，实现企业价值最大化；由&quot;事后风险判断&quot;转向&quot;事前风险提示&quot;。</li><li>对 A 股实证研究的启示（推断，非课件原文，须注意）：可尝试把六维变量函数化为可观测因子（x 政策、y 产业链、z 行业环境、p 细分格局、q 可比公司、m 公司特性）做面板回归或打分模型；但课件未给出 α/β/γ/θ/φ/λ 的具体权重，实证中需自行估计与检验，不得把课件框架直接当作已验证的量化结论。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;投资银行的行业研究关键词：短时间、可复用、标准化、资源最大化运用。&quot;</div><div class="q">&quot;投行解决的是项目机会、上市辅导和资本市场运作需求，研究中心解决的是二级市场投资机会、价值挖掘和退出时点需求。&quot;</div><div class="q">&quot;全面注册制下投资银行强调全生命周期服务，要求投行对产业框架结构、行业发展趋势和企业发展规律有更全面更深入的研究和判断，才能为各阶段企业融资和战略执行提供高质量的服务。&quot;</div><div class="q">&quot;任何新技术、新产业都需要经历初创期、泡沫期、低谷期、复苏期和成熟期五个阶段。&quot;</div><div class="q">&quot;从事后风险判断和处理，转化为事前风险提示和建议，降低客户整改成本，提前可用报告期。&quot;</div><div class="q">&quot;企业定位框架 = f(αx + βy + γz + θp + φq + λm + …)。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>招商证券消费行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b0703a">NO.11</div><h1>招商证券消费行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b0703a">消费</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">SAC 证券培训</span></div><div class="sc-thesis">面向证券市场初级、中级从业人员，用&quot;全景分析→行业生命周期→竞争格局→进入退出壁垒→上下游产业链→产品服务属性分类&quot;六大模块，系统解构消费品公司、把握其发展关键要素，形成前瞻性的准确判断。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>人口决定论：人口总数对消费品有总体影响；人口性别、年龄结构对消费品有决定性影响。</li><li>经济发展水平决定消费水平：人均GDP跨越关键位阶带来消费质变——2003年1000美元&quot;从量向质&quot;，2019年10000美元&quot;从重质向重品&quot;。</li><li>财富流转理论（招商证券原创）：财富在&quot;I不会赚钱不会花钱→II会赚钱不会花钱→III会赚钱会花钱→IV不会赚钱会花钱→I&quot;四阶段循环流转；国家稳定发展、人民生活富足，一代一代消费倾向不断提升。</li><li>货币—通胀—资产泡沫传导论：一切通胀都是货币现象（弗里德曼）；关键在于通胀发生在什么领域，取决于供需关系、存货囤积对价格的弹性、正反馈形成的可能性；货币宽松对各个领域产生不同影响、互相传导，共同提高货币流通速度，是最大的正反馈效应。</li><li>消费分级理论：收入层&quot;高流动性⇒收入两级分化⇒消费升级&quot;；产品层&quot;产品战略⇒产品两级分化⇒奢侈品形成&quot;；高端品提价以标榜高贵品牌，大众品降价以扩大市场份额。</li><li>行业生命周期渗透率理论：以产品渗透率10%/50%/70%/90%划分行业发展期、春秋战国、寡头竞争、成熟期；行业生命周期由一代代产品周期叠加形成。</li><li>投资机会两头论：机会一头在行业成长初期（百花齐放），一头在行业整合末期（剩者为王），中间是艰难的整合期。</li><li>产品服务属性&quot;独家分类&quot;：把分类拓展到整个消费品、甚至非消费的工业品；以&quot;差异化—标准化×高端—大众&quot;四象限，叠加&quot;阴型/阳型&quot;两套增长逻辑（阴型像下围棋、算术增长；阳型像下象棋、几何增长）。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 58 节点</span></h2><ol class="lst chain"><li class="hi">总纲：六大模块（目录页）</li><li>　01. 全景分析</li><li>　02. 行业生命周期</li><li>　03. 行业竞争格局</li><li>　04. 行业进入退出壁垒</li><li>　05. 上下游产业链</li><li>　06. 产品服务属性分类</li><li class="hi">1. 全景分析</li><li>　1.1 人口</li><li>　　人口总数 → 对消费品有总体影响</li><li>　　人口性别、年龄结构 → 对消费品有决定性影响</li><li>　　人口政策节点：2013年11月15日单独二孩／2016年1月1日全面二孩／2021年5月31日三孩政策</li><li>　1.2 经济</li><li>　　经济发展水平 → 决定消费水平（人均GDP：2003年1000美元／2019年10000美元）</li><li>　　消费倾向 → 财富流转图（招商证券原创，四阶段循环）</li><li>　　货币宽松、资产泡沫与通货膨胀（传导图，见 Research methods）</li><li>　　消费分级（收入层／产品层双链）</li><li>　1.3 疫情 → 影响全球供需格局</li><li>　1.4 政策影响 → 政策导向：减负、共同富裕、约束无序资本</li><li class="hi">2. 行业生命周期</li><li>　渗透率节点（S曲线）：</li><li>　　超过10% → 行业进入快速发展期【关键节点】</li><li>　　50% → 行业厮杀从春秋进入战国【关键节点】</li><li>　　超过70% → 行业进入寡头竞争阶段【关键节点】</li><li>　　超过90% → 行业进入成熟期【关键节点】</li><li>　行业生命周期与投资机会对照图：产品生命周期曲线 vs 股价大致走势</li><li>　界定方法（三步验证）：确定消费总容量（人均消费量的国际比较推测）→ 市场集中度指标验证 → 收购成本、投资回报率验证</li><li>　产品周期判断：具体分析、不断更新修正；消费群体分梯队（城镇与农村，发达国家与发展中国家）；公司产品梯队综合判断</li><li class="hi">3. 行业竞争格局</li><li>　案例：瓶装水行业市占率变迁（1元水到2元水，2010-2019）</li><li>　案例：奶粉行业国产品牌快速崛起并趋于高端化（2010-2019）</li><li>　行业整合速度研究：大众品快于高端品；行业危机加快整合；资本介入加速整合；政策准入/垄断资源易集中；需求变化快则难集中</li><li class="hi">4. 行业进入退出壁垒</li><li>　进入门槛不高（过剩产能、完善线上线下渠道、消费者喜新厌旧 → 新品牌如雨后春笋）</li><li>　新进大众品公司：利用数字化手段、拉近与消费者距离、快速做大规模（淘宝天猫、京东、拼多多）</li><li>　新进高端品公司：差异化定位、更高定价、小众人群轻奢路线</li><li>　退出壁垒不高：清算价值很低</li><li class="hi">5. 上下游产业链</li><li>　全产业链主链：原材料 → 采购商 → 初加工 → 深加工 → 经销商 → 终端</li><li>　　【关键节点】原材料：周期性／农产品／大金属小金属／大宗商品；看资源的占有；看需求拉动；供给要注意罢工</li><li>　　【关键节点】采购商→初加工：资源整合能力</li><li>　　【关键节点】设备商：周期性很强，高端看技术</li><li>　　【关键节点】初加工：看规模优势</li><li>　　【关键节点】深加工：看技术优势</li><li>　　【关键节点】基础设施／房地产／金融服务：看杠杆、流动性风险</li><li>　　【关键节点】经销商：大经销商、深度分销</li><li>　　【关键节点】终端：非周期；看人口、产品力、品牌力、渠道力</li><li>　　【关键节点】消费服务：衣食住行游购、科教文体卫娱</li><li>　案例：火锅底料产业链（原材料供应商→工厂→餐饮/经销商→终端消费），各环节标注毛利率/净利率</li><li class="hi">6. 产品服务属性分类（独家分类四象限图）</li><li>　纵轴：大众 ↔ 高端（上端&quot;差异化／流动性驱动／一荣俱荣一损俱损&quot;，下端&quot;标准化／剩者为王&quot;）</li><li>　横轴：标准化 ↔ 差异化</li><li>　左上【阴型·高端·差异化】：名校教育、特色小镇、大型游乐园、医院医美、高端百货餐饮、住宅等</li><li>　右上【阳型·高端·差异化】：白酒、红酒、药品、化妆品、婴幼儿奶粉、高端服饰、高科技产品、进口替代等</li><li>　左下【阴型·大众·标准化】：啤酒、酸奶、低温肉、大众餐饮超市本地服务、水泥、玻璃、包装物等定制化软硬件、定制家居、建筑、房地产等</li><li>　右下【阳型·大众·标准化】：绝大部分制造业、中国出口、金融中介、综合型电商等</li><li>　阴型属性（左侧）：销售半径小、定制产品多产品、重服务、易守难攻、像下围棋、算术增长</li><li>　阳型属性（右侧）：销售半径大、标准产品大单品、轻服务、你死我活、像下象棋、几何增长</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 28 条</span></h2><ol class="lst"><li>数据源</li><li>　国家统计局（人口、人均GDP、城镇居民家庭平均每百户耐用消费品拥有量）</li><li>　第七次全国人口普查（人口结构、地区分布）</li><li>　欧睿（瓶装水市占率、奶粉行业市占率）</li><li>　WHO/疫情数据页（全球新冠数据）</li><li>　教育部（政策文件）</li><li>　元气森林（品牌案例）</li><li>　招商证券研究（财富流转图、货币传导图、火锅底料产业链、产品服务属性分类）</li><li>核心指标</li><li>　人口类：总人口、出生人口、出生率、死亡率、自然增长率、性别比（总人口/出生人口）、年龄结构、地区人口占比</li><li>　经济类：人均GDP、人均消费量、消费倾向</li><li>　周期/格局类：产品渗透率、市场集中度、收购成本、投资回报率</li><li>　产业链类：毛利率、净利率、原材料成本占比、开瓶率、净开店数、单店消费、消费人次、单人消费量</li><li>　属性类：销售半径、标准化/差异化、高端/大众</li><li>模型/框架</li><li>　财富流转图（四阶段循环）</li><li>　货币宽松传导图（基础货币供给×货币乘数 → 虚拟经济/实体经济 → 各子市场）</li><li>　生命周期渗透率S曲线与股价对照图</li><li>　全产业链图、火锅底料产业链图</li><li>　产品服务属性四象限图</li><li>验证方法</li><li>　消费总容量：人均消费量的国际比较推测</li><li>　生命周期界定：市场集中度指标验证；收购成本、投资回报率验证</li><li>　产品周期：不断更新修正；分消费梯队（城镇/农村、发达国家/发展中国家）判断；公司多产品梯队综合判断</li><li>口径与提醒</li><li>　经销环节须防止窜货，否则各层级经销商利润率无法保障</li><li>　须保障实际消费掉（如白酒的开瓶率），否则产生过度渠道库存</li><li>　数据保留原口径：万人、‰、美元、人民币元、百分比等</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>以&quot;全景分析（人口/经济/疫情/政策）→生命周期→竞争格局→壁垒→产业链→属性分类&quot;六步框架作为行业研究主线。</li><li>经济发展水平决定消费水平，沿人均GDP 1000美元→10000美元的两次质变把握消费升级方向。</li><li>用财富流转四阶段框架判断代际消费倾向提升的中长期方向。</li><li>用货币宽松—通胀—资产泡沫传导图，判断流动性落在虚拟经济还是实体经济、落在哪个领域。</li><li>用产品服务属性四象限确定赛道方向：阳型（几何增长）看标准化扩张，阴型（算术增长）看差异化壁垒；高端(流动性驱动)与大众(剩者为王)采取不同估值逻辑。</li><li>关注人口结构变化的方向性影响：出生率担忧下婴幼儿/奶粉公司估值下行，养老产业持续获关注。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>投资机会在两头：成长初期&quot;百花齐放&quot;、整合末期&quot;剩者为王&quot;，规避中间艰难整合期；留意升级品的春天与大规模并购。</li><li>用渗透率10%/50%/70%/90%节点判断行业所处节奏与竞争烈度。</li><li>行业整合速度研判：大众品快于高端品；危机与资本是加速器；政策准入/垄断资源易集中、需求变化快难集中。</li><li>消费分级下的定价战术：高端品提价标榜品牌，大众品降价扩大份额。</li><li>产业链调研必不可少，逐环节核算利润率（上游农产品、代工/自建工厂、餐饮、经销、终端）。</li><li>经销环节管控节奏：防窜货、保开瓶率，防止过度渠道库存。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>生命周期界定三步动作：人均消费量国际比较定容量 → 市场集中度验证 → 收购成本/投资回报率验证。</li><li>龙头估值动作：No.1公司即使当前净利率较低，可按经验的天花板净利率计算公允业绩及市值；并追问&quot;还有两重估值是什么？&quot;</li><li>产品周期跟踪动作：具体分析、不断更新修正，按消费梯队（城镇/农村、发达国家/发展中国家）与公司产品梯队综合判断。</li><li>全产业链逐环节信号：原材料看资源占有/需求拉动/罢工；设备商高端看技术；初加工看规模优势；深加工看技术优势；经销商看深度分销；终端看人口/产品力/品牌力/渠道力。</li><li>产业链拆解量化：原材料成本占60-90%；代工厂毛利率25-30%、净利率10-15%；底料品牌毛利率40%、净利率10-20%；连锁餐饮毛利率50%（净开店数×单店消费）；农贸15-20%、KA 30-35%、电商70%（消费人次×单人消费量）。</li><li>渠道变革动作：新进公司借数字化手段（淘宝天猫、京东、拼多多）拉近消费者、快速做大规模。</li><li>高端新品牌切入动作：差异化定位、更高定价、小众人群轻奢路线（元气森林&quot;0糖0脂0卡&quot;横空出世案例）。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>2021年年末全国人口141260万人，比上年末增加48万人；全年出生人口1062万人，出生率7.52‰；死亡人口1014万人，死亡率7.18‰；自然增长率0.34‰。</li><li>人口政策：2013年11月15日单独二孩；2016年1月1日全面二孩；2021年5月31日三孩政策。</li><li>2021年5月11日第七次全国人口普查：男性占51.2%，女性占48.76%，总人口性别比105.07（与2010年基本持平、略有降低），出生人口性别比111.3（较2010年下降6.8）；东部39.93%、中部25.83%、西部27.12%、东北6.98%，人口向经济发达区域、城市群进一步集聚。</li><li>2003年人均GDP达1000美元，一轮消费升级崛起，消费从量向质转变；2019年人均GDP达10000美元，代表新一轮质变，消费从重质向重品转变。</li><li>疫情数据（WHO，截至2022.4.6）：1,265,525 new cases in last 24hrs；492,189,439 cumulative cases；6,159,474 cumulative deaths。中国疫情率先控制、生产恢复成为全球制造中心；美国躺平后需求回暖；东南亚考虑躺平恢复生产。</li><li>生命周期渗透率节点：超过10%进入快速发展期；50%从春秋进入战国；超过70%进入寡头竞争；超过90%进入成熟期。</li><li>近几年因对出生率的担心，股票市场婴幼儿产品公司如奶粉公司估值一路下行，养老产业得到持续关注。</li><li>瓶装水行业市占率变迁（1元水到2元水，2010-2019）：农夫山泉由约7-8%升至约11.5%，怡宝由约2.5%升至约9.5%，康师傅由约16%降至约5%，娃哈哈由约10%降至约3%。</li><li>奶粉行业国产品牌快速崛起并趋于高端化（2010-2019）：雀巢、飞鹤、达能、雅培、美赞臣、君乐宝、伊利、澳优、合生元等（图例中另有&quot;素素&quot;，截图模糊），国产品牌份额由约37%升至约75%。</li><li>火锅底料产业链量化：原材料成本占60-90%；代工厂毛利率25-30%、净利率10-15%；底料品牌毛利率40%、净利率10-20%；连锁餐饮毛利率50%（大型海底捞、中小型张亮麻辣烫）；农贸15-20%、KA 30-35%、电商70%。</li><li>大众消费品行业进入门槛不高（过剩产能、完善线上线下渠道、消费者喜新厌旧），新品牌如雨后春笋；退出壁垒亦不高，清算价值很低。</li><li>高端消费品公司声誉有累积效应，新进公司差异化定位、更高定价、小众人群轻奢路线较易成功。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>两头下注：行业成长初期布局&quot;百花齐放&quot;的众多参与者，整合末期布局&quot;剩者为王&quot;的胜出者；中间整合期谨慎，留意升级品春天与大规模并购的阶段性机会。</li><li>龙头估值范式：对No.1公司不以当前低净利率为限，按经验天花板净利率测算公允业绩及市值，并思考&quot;两重估值&quot;。</li><li>调研驱动：产业链调研必不可少，逐环节利润率都要核算；渠道健康以&quot;防窜货、保开瓶率&quot;为信号，警惕过度渠道库存。</li><li>属性配仓：阳型（销售半径大、标准产品大单品、轻服务、你死我活、像下象棋、几何增长）与阴型（销售半径小、定制产品多产品、重服务、易守难攻、像下围棋、算术增长）对应不同竞争与增长逻辑；高端&quot;流动性驱动、一荣俱荣一损俱损&quot;，大众&quot;剩者为王&quot;。</li><li>政策与人口约束：政策导向&quot;减负、共同富裕、约束无序资本&quot;构成消费行业政策背景；人口老龄化与出生率下行改变赛道景气结构（婴幼儿承压、养老受关注）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;人口性别、年龄结构对消费品有决定性影响。&quot;</div><div class="q">&quot;经济发展水平决定消费水平。&quot;</div><div class="q">&quot;高端品提价以标榜高贵品牌，大众品降价以扩大市场份额。&quot;</div><div class="q">&quot;投资机会在两头：一头是行业成长初期，百花齐放；一头是行业整合末期，剩者为王，中间是艰难的整合期。&quot;</div><div class="q">&quot;一切通胀都是货币现象——弗里德曼。&quot;</div><div class="q">&quot;产业链调研必不可少。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 25 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截图序号</td><td>文件名（截屏2026-12-08）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">1</td><td>17.29.25</td></tr><tr><td style="font-family:var(--mono);font-size:11px">2</td><td>17.29.51</td></tr><tr><td style="font-family:var(--mono);font-size:11px">3</td><td>17.30.43</td></tr><tr><td style="font-family:var(--mono);font-size:11px">4</td><td>17.31.51</td></tr><tr><td style="font-family:var(--mono);font-size:11px">5</td><td>17.34.21</td></tr><tr><td style="font-family:var(--mono);font-size:11px">6</td><td>17.36.21</td></tr><tr><td style="font-family:var(--mono);font-size:11px">7</td><td>17.38.38</td></tr><tr><td style="font-family:var(--mono);font-size:11px">8</td><td>17.41.08</td></tr><tr><td style="font-family:var(--mono);font-size:11px">9</td><td>17.41.32</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10</td><td>17.43.18</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11</td><td>17.44.39</td></tr><tr><td style="font-family:var(--mono);font-size:11px">12</td><td>17.45.19</td></tr><tr><td style="font-family:var(--mono);font-size:11px">13</td><td>17.48.04</td></tr><tr><td style="font-family:var(--mono);font-size:11px">14</td><td>17.49.55</td></tr><tr><td style="font-family:var(--mono);font-size:11px">15</td><td>17.52.08</td></tr><tr><td style="font-family:var(--mono);font-size:11px">16</td><td>17.53.56</td></tr><tr><td style="font-family:var(--mono);font-size:11px">17</td><td>17.55.39</td></tr><tr><td style="font-family:var(--mono);font-size:11px">18</td><td>17.57.06</td></tr><tr><td style="font-family:var(--mono);font-size:11px">19</td><td>18.00.02</td></tr><tr><td style="font-family:var(--mono);font-size:11px">20</td><td>18.01.26</td></tr><tr><td style="font-family:var(--mono);font-size:11px">21</td><td>18.02.21</td></tr><tr><td style="font-family:var(--mono);font-size:11px">22</td><td>18.04.02</td></tr><tr><td style="font-family:var(--mono);font-size:11px">23</td><td>18.05.08</td></tr><tr><td style="font-family:var(--mono);font-size:11px">24</td><td>18.07.20</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

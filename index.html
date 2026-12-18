@@ -711,12 +711,13 @@ body{
     <div class="section-header reveal">
       <span class="eyebrow eyebrow-finance"><span class="bar"></span>FINANCE</span>
       <h2>金融分析师<span class="accent">专业技能体系</span></h2>
-      <p>聚焦期货、衍生品与 ETF 指数化投资三大实战方向，配套 R / Python 双语模型与策略代码</p>
+      <p>期货、衍生品、ETF 指数化投资三大实战方向 + 25 门券商行业研究框架的投资战略知识中枢</p>
     </div>
     <p class="finance-intro reveal">
       在量化与指数化投资时代，体系化的专业分析能力是投研与一线展业的基石。以下三套技能图谱由浅入深梳理核心知识框架、模型算法与可运行代码，
       分别覆盖 <b>期货分析师</b>、<b>FDA 衍生品分析师</b> 与 <b>ETF 策略师</b> 三条成长路径——
       既是系统学习的路线图，也是可直接上手的实战工具箱。
+      下方另附 <b>行业投资战略研究中心</b>：将 25 门券商行业研究框架课提炼为「战略 / 战术 / 战法」三层实战体系，可直接嵌供大模型学习。
     </p>
 
     <div class="skills-grid">
@@ -741,6 +742,36 @@ body{
         <div class="card-sub">5 阶成长路径 / 26 只重点 ETF / 9 类策略：指数认知、产品图谱、持有·轮动·期现·组合配置</div>
         <span class="card-badge badge-finance">ETF · 指数投资</span>
       </a>
+      <a class="skill-card finance-card reveal reveal-delay-3" href="industry-strategy-center.html" target="_blank">
+        <span class="card-arrow">&#8599;</span>
+        <div class="card-icon">🏭</div>
+        <div class="card-title">行业投资战略研究中心</div>
+        <div class="card-sub">25 门券商框架 / 200 条理论 / 167 战略 · 165 战术 · 188 战法：把行业研究拆成可复用的投资经验数据</div>
+        <span class="card-badge badge-finance">行业研究 · 战略战术战法</span>
+      </a>
+    </div>
+
+    <!-- 行业投资战略研究中心 · 内嵌 -->
+    <div class="r-frame-wrap reveal reveal-delay-3" style="border-radius:14px;margin-top:24px">
+      <div class="r-frame-head" style="border-radius:14px 14px 0 0">
+        <div class="r-frame-title">
+          <span class="r-mark">行</span>
+          行业投资战略研究中心 · 25 门 SAC 券商框架课程知识中枢
+        </div>
+        <div class="r-frame-actions">
+          <button class="r-btn" id="industryFrameReload">↻ 重新加载</button>
+          <a class="r-btn solid" href="industry-strategy-center.html" target="_blank">⤢ 全屏打开</a>
+          <a class="r-btn" href="行业投资经验数据.txt" target="_blank">📄 经验数据 TXT</a>
+        </div>
+      </div>
+      <iframe id="industryFrame" src="industry-strategy-center.html" title="行业投资战略研究中心" loading="lazy" style="height:820px"></iframe>
+    </div>
+    <div class="r-summary reveal reveal-delay-3">
+      <div class="r-stat"><b>25</b><span>门课程 / 23 家机构</span></div>
+      <div class="r-stat"><b>200</b><span>条核心理论</span></div>
+      <div class="r-stat"><b>520</b><span>条战略战术战法</span></div>
+      <div class="r-stat"><b>304</b><span>条核心观点</span></div>
+      <div class="r-stat"><b>1075</b><span>个框架节点</span></div>
     </div>
   </section>
 
@@ -999,16 +1030,29 @@ body{
       </div>
     </div>
 
-    <!-- 中观产业研究：骨架预留 -->
+    <!-- 中观产业研究：已填充 25 门行业框架课程 -->
     <div class="r-panel" id="panel-industry">
-      <div class="r-skeleton reveal">
+      <div class="r-frame-head reveal">
+        <div class="r-frame-title">
+          <span class="r-mark">行</span>
+          中观产业研究 · 25 门券商行业研究框架的「战略 / 战术 / 战法」体系
+        </div>
+        <div class="r-frame-actions">
+          <button class="r-btn" id="industryPanelReload">↻ 重新加载</button>
+          <a class="r-btn solid" href="industry-strategy-center.html" target="_blank">⤢ 全屏打开</a>
+        </div>
+      </div>
+      <div class="r-frame-wrap reveal">
+        <iframe id="industryPanelFrame" src="industry-strategy-center.html" title="行业投资战略研究中心" loading="eager"></iframe>
+      </div>
+      <div class="r-skeleton reveal" style="margin-top:22px">
         <div class="r-skeleton-head">
-          <h3>中观产业研究</h3>
-          <span class="r-status">Content In Progress</span>
+          <h3>中观研究 · 六大通用模块</h3>
+          <span class="r-status" style="background:rgba(31,122,107,.12);color:var(--c-blue)">25 门框架已覆盖</span>
         </div>
         <p>
           承接全球宏观的判断，落到产业层面：以产业链图谱为骨架，用景气度、产能周期与政策约束三类指标交叉验证赛道选择。
-          以下模块为预留结构，后续逐项填充内容与数据。
+          上方为 25 门行业框架课的结构化知识中枢，下方为跨行业通用研究模块。
         </p>
         <div class="r-mod-grid">
           <div class="r-mod">
@@ -2091,6 +2135,20 @@ body{
   if(reloadBtn && frame){
     reloadBtn.addEventListener('click', function(){
       frame.src = frame.src;
+    });
+  }
+  var indReload = document.getElementById('industryFrameReload');
+  var indFrame = document.getElementById('industryFrame');
+  if(indReload && indFrame){
+    indReload.addEventListener('click', function(){
+      indFrame.src = indFrame.src;
+    });
+  }
+  var indPReload = document.getElementById('industryPanelReload');
+  var indPFrame = document.getElementById('industryPanelFrame');
+  if(indPReload && indPFrame){
+    indPReload.addEventListener('click', function(){
+      indPFrame.src = indPFrame.src;
     });
   }
 })();

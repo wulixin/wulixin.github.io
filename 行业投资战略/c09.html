@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>德邦证券医药行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d8f5c">NO.09</div><h1>德邦证券医药行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d8f5c">医药</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">德邦证券（研究所）；SAC 证券业协会培训（培训·学习·交流）。</span></div><div class="sc-thesis">用&quot;供给端（一致性评价净化存量＋鼓励创新做大增量）与需求端（医保从扩容到控费再到支付改革）&quot;两侧的政策和量化数据，定位医药行业所处的制度周期，并据此在&quot;仿制药回归制造、创新药走向世界&quot;的结构分化中筛选优质标的、规避劣质标的。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 9 条</span></h2><ol class="lst"><li>医药行业是&quot;永远的朝阳行业&quot;——城镇化、老龄化、疾病谱变化使需求持续增长且无限大，叠加消费属性、科技属性、强监管属性三重行业特点。</li><li>医药行业走势由&quot;医药＋医保&quot;双轮驱动，可划分为&quot;医保扩容—粗暴控费—改革优化结构—新格局在路上&quot;四个阶段，当前（2020-2025）处于&quot;医药新时代&quot;。</li><li>供给端逻辑是&quot;一致性评价净化存量＋鼓励创新做大增量&quot;：仿制药回归制造、只剩&quot;价格战&quot;，创新药迎来最佳发展环境。</li><li>需求端逻辑是&quot;医保从扩容到粗暴控费再到支付改革&quot;，支付改革三大核心为&quot;项目准入、支付标准、付费方式&quot;。</li><li>国家医疗保障局作为&quot;超级医保局&quot;大买方，以&quot;团购/带量采购&quot;模式削弱药企销售和医生对药品市场的把控能力。</li><li>医改（公立医院改革＋分级诊疗＋医药分家）将重构终端需求格局：药品从收入中心变为成本中心，处方外流、渠道下沉、第三方检查与服务蓬勃发展。</li><li>创新药政策驱动下走向世界舞台：license out 自 2020 年后猛增，NMPA 批准原研药数量到 2021 年超过 FDA 批准量。</li><li>医保谈判决定新药放量速度，降价幅度趋于合理——&quot;以价换量&quot;后纳入品种销售额显著放大。</li><li>板块行情存在风格切换：09-15 年为中小票行情，16-20 年为大票行情。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 27 节点</span></h2><ol class="lst chain"><li class="hi">总框架：医药行业投资分析 = 行业属性定位 + 制度周期定位 + 供需两端拆解 + 产业链与分类映射 + 行情复盘</li><li class="hi">　第一步：行业属性定位（&quot;医药行业投资概况&quot;）</li><li>　　三大驱动：城镇化、老龄化、疾病谱变化 → &quot;永远的朝阳行业&quot;</li><li>　　三大属性：消费属性（需求持续增长且无限大）／科技属性（新产品、新技术、新模式层出不穷）／强监管属性（关系国计民生，研发、生产、销售及医疗服务均强监管）</li><li class="hi">　第二步：制度周期定位（&quot;国内医药制度变迁——新医改&quot;，医药/医保/医疗三列时间轴）</li><li>　　1950-1978 计划经济 → 1979-1998 市场经济 → 1999-2008 第一轮医改 → 2009-2016 新医改 → 2017- 三联动脉</li><li>　　关键节点：1998 城镇医保、2003 新农合、2011 医保控费启动、2017 国家医保局成立/两票制、2018 带量采购试点</li><li class="hi">　第三步：供需两端拆解（本框架核心）</li><li class="hi">　　供给端：&quot;一致性评价净化存量＋鼓励创新做大增量&quot;【关键节点】</li><li>　　　存量：一致性评价（2016 年 3 月出台，5 年再注册期限）→ 2021 年后未通过品种淘汰、企业数压缩至 2000 家以内</li><li>　　　增量：创新政策链（2017 加入 ICH／化药注册分类改革／医保谈判支持创新／10·8 顶层文件 → 2019 集采改革 → 2020《药品注册管理办法》、注册分类、专利纠纷早期解决、三个特殊审评通道）→ 创新药迎来最佳发展环境</li><li class="hi">　　需求端：&quot;医保从扩容到粗暴控费再到支付改革&quot;【关键节点】</li><li>　　　医保持续扩容（收支增长）＋商保发展</li><li>　　　三大核心：项目准入／支付标准／付费方式</li><li>　　　三抓手：支付方式改革（总额预算、单病种付费、DRGs、DIP）／调整支出结构（控制药占比 45%→30%、限制辅助用药）／降低药价腾笼换鸟（医保谈判与目录调整、集中带量采购）</li><li class="hi">　第四步：产业链与分类映射</li><li class="hi">　　产业链（监管＋支付＋流转）【关键节点】：</li><li>　　　监管方：卫委会 → 医院/诊所（70%）、疾控中心（疫苗）；市场监管总局/药监局 → 设备/原料/辅料/耗材/包材企业、生产企业、流通企业；国家医疗保障局 → 支付 → 患者</li><li>　　　流转链：设备/原料/辅料/耗材/包材企业 → 生产企业 → 流通企业 → 医院/诊所（70%）／OTC（30%）／疾控中心（疫苗）→ 患者</li><li>　　　国家医疗保障局五大职能：医疗保险管理／医药价格管理／药品和医用耗材招标采购管理／保险基金管理／医疗服务行为监管</li><li class="hi">　　行业分类树：医药研发生产销售产业链 = 科研·制药·器械上游（设备/耗材/原料）→ CRO → CDMO → CSO；医药工业（化学药／生物制品／中药／医疗器械）；医药商业（商业批发／商业零售／专科连锁医疗）；医疗服务（综合医疗／互联网医疗）</li><li class="hi">　第五步：医改重构终端需求（&quot;医疗体制改革&quot;金字塔模型）</li><li>　　分级诊疗：三级医院（急危重症＋常见病、慢性病等普通门诊减少）↔ 二级医院（慢性病、恢复期，部分转型慢性病医疗机构）↔ 县级医院（县域内常见病、多发病）↔ 基层医院（诊断明确、病情稳定的病人、晚期肿瘤患者）</li><li>　　　向上转诊信号：病情缓和、稳定后转诊；向下转诊信号：急危重症、疑难杂症转诊</li><li>　　医药分家：药品成医院成本中心 → 处方外流 → 药店成最佳承接中心；检查降本增效 → 第三方蓬勃发展；服务价格回归正常 → 行业景气</li><li class="hi">　第六步：行情复盘验证（&quot;医药指数近 10 年板块行情复盘&quot;）</li><li>　　将政策事件与医药生物（申万）指数、超额收益一一对应，识别&quot;中小票行情 vs 大票行情&quot;及主题轮动节奏。</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 12 条</span></h2><ol class="lst"><li>政策时间线法：以文件/事件为节点构建制度变迁表（如 1950-2017 五阶段、2016-2020 供给端政策链、2020 年 4 项加速创新政策），用政策定性判断行业方向。</li><li>供需两侧框架法：供给端看&quot;存量出清＋增量创新&quot;，需求端看&quot;医保扩容→控费→支付改革&quot;，两侧交叉定位赛道景气。</li><li>产业链拆解与分类树法：沿&quot;上游（设备/原料/辅料/耗材/包材）—生产—流通—终端（医院诊所 70%／OTC 30%／疾控疫苗）—患者&quot;映射环节；按&quot;医药工业／医药商业／医疗服务＋CRO/CDMO/CSO&quot;归类公司。</li><li>国际对标法：用 IQVIA 美国市场数据对标国内仿制药终局——处方量占比 90.3% 但销售额仅占 23%（专利药处方量 9.7%、销售额 77%），据此外推国内降价大势。</li><li>量化指标构建：</li><li>　供给/创新指标：药品生产企业家数（7700 家，原料药和制剂 4360 家、化药 3520 家、中成药 2160 家、生产中成药含饮片 4360 家）、一致性评价淘汰后目标（2000 家以内）；license in／license out 数量；NMPA 与 FDA 批准原研药数量。</li><li>　需求指标：医保收支及增速、商保收支及增速（2011-2022H1）；药占比（45%→30%）；医保谈判品种数、谈判年限分布、最高/平均降幅、纳入后销售额变化。</li><li>　终端结构指标：公立医院收入结构（药品、卫生材料、治疗、检查、财政补助等费用占比，2012/2016/2020 三期，分公立医院/三级/二级/一级）。</li><li>　行情指标：医药生物（申万）指数、上证 A 股、超额收益（2009-2022）。</li><li>事件驱动复盘法：把双信封、限抗令、两票制、国家集采、疫苗事件、贸易战、科创板、港股 18A、疫情等事件与指数/超额收益对应，验证政策—行情传导。</li><li>数据口径：①创新药数量&quot;仅计算创新化药及生物药，中药新药未计入，如 21 年国内另有 12 款中药新药获批&quot;；②美国格局图口径为&quot;销售额-左、处方量-右&quot;；③公立医院收入结构为&quot;费用占比&quot;。</li><li>数据来源：德邦证券研究所；IQVIA 报告。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>把医药作为长期&quot;朝阳赛道&quot;配置，底层逻辑是城镇化＋老龄化＋疾病谱变化带来的无限需求。</li><li>先定&quot;制度周期位置&quot;再定仓位：确认当前处于 2020-2025&quot;改革优化结构／新格局在路上／医药新时代&quot;，创新药持续上市放量、龙头企业发展进入新周期。</li><li>沿供给端两条主线布局：一边规避&quot;未通过一致性评价&quot;的存量仿制药，一边超配政策全力支持的创新药。</li><li>沿需求端顺政策方向：接受&quot;医保谈判＋带量采购&quot;为长期趋势，配置能以价换量、放量速度快的结构性受益方向，回避被控费压制的辅助用药与格局差的高值耗材。</li><li>把握&quot;医药分家＋分级诊疗&quot;带来的终端重构方向：处方外流利好零售药店，渠道下沉利好县级/基层，检查降本利好第三方。</li><li>用风格判断定大方向：09-15 年中小票行情、16-20 年大票行情——在创新药和核心龙头风格下以龙头资产为主。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>创新药赛道：优选具备 license out 能力、原研获 NMPA 批准、能借助三个特殊审评通道（突破性疗法/附条件上市/优先审批）放量的公司。</li><li>CXO 赛道（CRO/CDMO/CSO）：在 19-20 年中&quot;鼓励创新、科创板、港股 18A、CXO 繁荣&quot;及&quot;CXO 风格极致化&quot;阶段超配。</li><li>零售药店赛道：承接医药分家处方外流（益丰药房、老百姓、大参林、一心堂、健之佳等）。</li><li>医疗服务与第三方检查赛道：把握服务价格回归正常、第三方蓬勃发展、互联网医疗（物联网医院及线上诊疗）等细分。</li><li>节奏：紧跟政策事件窗口——2017 加入 ICH/医保目录调整、2018 集采与两票制、2020 注册管理办法与专利纠纷机制、2021 后一致性评价淘汰落地，提前布局政策催化方向。</li><li>主题节奏：疫情相关主题、医保支付改革深化（DRG/DIP）、集采预期（耗材、IVD、种植牙、生长激素、血制品）等主题按事件驱动做波段。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>一致性评价信号：以&quot;2016 年 3 月出台、5 年再注册期限&quot;推算 2021 年为淘汰年，回避未过评品种、关注行业家企业数从 7700 家向 2000 家以内出清过程中的份额集中。</li><li>谈判降幅信号：跟踪三轮医保谈判平均降幅 44%→57%→61%（最高降幅 70%→90%），当降价趋于合理、降幅收窄即关注谈判品种放量。</li><li>以价换量信号：历史样本显示纳入目录后销售额变化——2017 纳入品种 +128%、2018 纳入品种 +337%、2019 纳入品种 +39%，据此在&quot;纳入目录&quot;事件点买入放量标的。</li><li>审批数量信号：当 NMPA 批准原研药数量超过 FDA（2021 年 25 vs 49，&quot;超过&quot;为课件文字表述，与图中数值口径不一致，标注&quot;截图存疑&quot;）、license out 数量创台阶（2020 年 70、2021 年 52）时，加仓创新药。</li><li>收入结构信号：跟踪公立医院药品收入占比 40.1%（2012）→34.3%（2016）→24.9%（2020）、卫生材料占比 7.7%→11.5%，据此减配被压缩的药占比环节、警惕高值耗材承压。</li><li>药占比信号：以&quot;药占比从 45% 降到 30% 左右&quot;为目标线，判断医院端结构调整和辅助用药监控力度。</li><li>渠道信号：以&quot;城市公立医院市场增速放缓、县级医院及基层市场增长迅速、企业销售渠道下沉&quot;为动作依据，调整销售渠道相关标的区域配置。</li><li>行情信号：以超额收益转正/负转负结合事件（如 22 年初疫情及俄乌冲突后 4-6 月反弹）做风格切换与仓位调节。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>城镇化、老龄化、疾病谱变化使医药行业成为&quot;永远的朝阳行业&quot;；消费需求持续增长且无限大。</li><li>1999-2011 年医保扩容带来行业高速增长；2011-2015 年粗暴医保控费下行业增速降到个位数；2015-2020 年改革优化结构下从仿制到创新转型；2020-2025 年疫情后时代国内创新药持续上市放量、龙头企业发展新周期。</li><li>供给端：2021 年后国内未通过仿制药一致性评价品种将彻底淘汰；国内药品生产企业 7700 家，未来或到 2000 家以内。</li><li>美国市场仿制药处方量占比 90.3% 但销售额仅占 23%，专利期创新药处方量仅占 9.7%、销售额占 77%——国内仿制药&quot;只剩价格战一条路，长期看来降价是大势所趋&quot;。</li><li>2020 年之前国内药企合作以 license in 为主，2020 年后 license out 猛增；图中 license in/out 由 2015 年 32/7 增至 2021 年 141/52（2022H1 为 36/27）。</li><li>创新药审批：图中 FDA 批准原研药数量 2015 年 45、2021 年 49、2022H1 为 19；NMPA 为 2015 年 2、2021 年 25、2022H1 为 14，课件文字称&quot;到 2021 年已经超过 FDA 批准量&quot;（与图中数值不一致，标注&quot;截图存疑&quot;）。</li><li>医保谈判决定新药放量速度、降价幅度趋于合理：三轮谈判最高降幅 70%／71%／85%／90%，平均降幅 44%／57%／61%（2017-2020）。</li><li>公立医院收入结构（2012-2020，8 年）：总收入增长 1.58 倍、CAGR 12.6%；药品收入增长 0.61 倍、占比 40.1%→24.9%；卫生材料增长 2.86 倍、占比 7.7%→11.5%；检查收入增长 1.71 倍、占比 10.3%→10.8%；门诊/治疗/手术/护理收入增长 1.66 倍、占比 16.9%→17.4%；财政补助增长 4.04 倍。</li><li>分级诊疗解决&quot;看病难&quot;（三甲医院好但挤、基层医院闲但差），医药分家解决&quot;看病贵&quot;（大检查大处方、靠药和检查费赚钱）；结果是城市公立医院增速放缓、县级及基层市场增长迅速、渠道下沉。</li><li>医药产业链终端格局：医院/诊所占 70%、OTC 占 30%，疾控中心负责疫苗。</li><li>控药占比目标为&quot;从 45% 降到 30% 左右&quot;；集中带量采购使药企&quot;薄利多销&quot;、采购方&quot;以量换价&quot;取得双赢。</li><li>行情复盘：09-10 年医保扩容红利；11 年双信封、限抗令；18 年下半年国家集采、疫苗事件、贸易战；19-20 年中鼓励创新、科创板、港股 18A、CXO 和医疗服繁荣；21 年中至今创新药内卷化、投资回报率下降，22 年 4-6 月有所反弹；09-15 年中小票行情、16-20 年大票行情。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>philosophy：以&quot;制度周期＋政策方向&quot;为纲，以&quot;供需两端量化数据&quot;为验证，自下而上在结构分化中选优质标的、弃劣质标的；尊重政策作为医药行业最大变量。</li><li>配置含义：</li><li>　长期底仓：创新药、CXO（CRO/CDMO/CSO）等政策鼓励、走向世界的成长方向，以龙头资产为主。</li><li>　结构性机会：零售药店（处方外流）、县级/基层医疗（渠道下沉）、第三方检查与医疗服务（降本增效、价格回归）、互联网医疗。</li><li>　规避方向：未通过一致性评价的仿制药、被控费/药占比压制的品种、辅助用药、格局差且承压的高值耗材。</li><li>　节奏管理：以政策事件（医保谈判、集采、审批通道、目录调整）和行情风格（中小票/大票）决定加减仓与波段。</li><li>　风险提示：课件标注&quot;仅用于教学展示不作为投资建议&quot;，需自行阅读正文信息披露及法律声明。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;医药行业：永远的朝阳行业——城镇化、老龄化、疾病谱变化使得医药行业成为永远的朝阳行业。&quot;</div><div class="q">&quot;供给端：一致性评价净化存量＋鼓励创新做大增量。&quot;</div><div class="q">&quot;一致性评价后进入通用名支付模式，&#x27;超级医保局&#x27;作为大买方以&#x27;团购&#x27;模式削弱药企销售和医生对药品市场的把控能力，仿制药只剩&#x27;价格战&#x27;一条路，长期看来，降价是大势所趋。&quot;</div><div class="q">&quot;需求端：医保从扩容到粗暴控费再到支付改革。&quot;</div><div class="q">&quot;2020 年之后，license out 对外授权数量猛增，2021 年维持在新的台阶，表明国内药企的创新能力提升，在国际上具备一定的竞争力。&quot;</div><div class="q">&quot;分级诊疗解决看病难：三甲医院好，但挤；基层医院闲，但差。医药分家解决看病贵：大检查和大处方，医院和医生靠药和检查费赚钱。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

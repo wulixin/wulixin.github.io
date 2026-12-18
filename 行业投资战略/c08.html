@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>广发证券汽车行业研究方法与框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b4555c">NO.08</div><h1>广发证券汽车行业研究方法与框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b4555c">汽车</span></div><div class="sc-thesis">以&quot;宏观周期定位—中观数据链跟踪—微观财报验证&quot;三层交叉验证为骨架，把乘用车/重卡/轻卡三条赛道拆成&quot;战略方向—战术节奏—战法信号&quot;的可执行投资研究框架。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>汽车行业总产值占GDP比重较大，是国民经济支柱产业之一，产业链长、辐射面广，&quot;稳增长、保就业、促消费离不开汽车&quot;。</li><li>汽车是&quot;早周期&quot;行业，对部分宏观指标具有领先、与确认的作用；汽车行业批发销量增速与PMI是同步指标。</li><li>长波周期：乘用车行业长期趋势是持续增长、仍有空间，但增速在放缓，千人保有量仍有提升空间。</li><li>从千人保有量国际比较看，成熟市场汽车保有量与汽车年销量的比值在15左右，我国汽车销量仍有较大空间。</li><li>自下而上研究：紧密跟踪产业内、上下游的诸多数据，谨慎评估，汽车行业对于自下而上的研究有极强的指示意义。</li><li>重卡行业保有量过剩问题已解决，过剩的重卡保有量或已出清，供需已较为匹配。</li><li>轻卡将迎来未来5—8年的规范化红利期，排放升级开启供给侧改革并驱动高端化。</li><li>财务分析优势在于三张报表可基本描摹上市公司，弊端在于上市公司调节能力强、数据可能产生误差，必须全面考虑、多方求证。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 19 节点</span></h2><ol class="lst chain"><li>总框架：汽车行业基本面研究思路及所处阶段探讨（按乘用车 / 重卡 / 轻卡三条赛道分别拆解为&quot;三齿轮&quot;）</li><li>　乘用车（齿轮）：复苏的必然性 + 复苏的曲折性 + 投资的性价比</li><li>　重卡（齿轮）：规范化推动升级 + 供需格局持续优化 + 定价有望回归正常</li><li>　轻卡（齿轮）：排放升级开启供给侧改革 + 规范化提升销量中枢 + 技术进步与高端化</li><li>数据链框架（自下而上，车企生产 → 车企 → 渠道 → 渠道 → 消费终端）</li><li>　车企生产：合格证、产量（两者较为接近）→ 派生【企业库存】</li><li>　车企 → 渠道：即&quot;销量&quot;＝批发数 → 派生【渠道库存】</li><li class="hi">　渠道 → 消费终端：乘联会零售数、保险数/上牌数 → 更接近真实的终端需求情况（关键节点）</li><li>宏观指标框架（经验及计量分析：领先指标 / 同步指标 / 滞后指标）</li><li>　狭义乘用车：领先（固定资产投资新开工投资总额、宏观经济景气度领先指标、新增人民币贷款、M2、CPI）；同步（工业增加值、全社会发电量、全社会用电量、PMI）；滞后（公路货运周转量、房屋新开工面积、GDP、PPI）</li><li>　中重卡：领先（固定资产投资新开工投资总额、宏观经济景气度领先指标、M2、CPI）；同步（工业增加值、全社会发电量、全社会用电量、PMI）；滞后（GDP、国房景气指数、公路货运周转量、PPI）</li><li>财务分析框架（上市公司财务分析的利与弊）</li><li>　上市公司规模实力：资产负债表→资产、净资产；利润表→收入；现金流量表→经营性现金流量</li><li>　可变成本：原材料成本指数、劳动力成本（变化部分）、存货周转率</li><li>　固定成本：资产负债率、研发投入费用化部分、劳动力成本（静态部分）、固定资产折旧（简易法和详细方法）</li><li>　利润质量：经营性净现金流与净利润匹配情况、经营性净现金流+应收票据增加值与净利润匹配情况、应收账款、研发投入费用化的比重</li><li>估值框架（怎么理解底部的估值？底部低估值 OR 底部高估值）</li><li class="hi">　乘用车指数PE(TTM)处于相对较高位置 → 关键判断：&quot;那就要看盈利能不能兑现&quot;（底部高估值多因盈利低）</li><li>　汽车与子版块PE估值分位数（统计区间05年以来）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 9 条</span></h2><ol class="lst"><li>数据源：国家统计局、中汽协（产销快讯每月10号左右发布，全国性工业行业协会、具权威性）、乘联会（每个月初公布，是最早公布的数据，含乘用车产量/批发量/零售量）、中机中心、商联会、中国汽车技术研究中心（合格证数据月初发布）、Wind、Bloomberg、CEIC、公司公告与公司财报、上市公司调研与草根调研、世界银行、国际交通论坛、《96/53/EC》法规、交通部。</li><li>指标构建：</li><li>　调整后经营性现金流＝经营性现金流量净额 + 应收票据增加值；</li><li>　汽车保有量/汽车年销量比值（成熟市场约15）；</li><li>　千人保有量（辆）；</li><li>　重卡预期保有量同比增速＝GDP增速×0.46（另一口径×0.69）；</li><li>　PE估值分位数（统计区间2005年以来）；累计复合增速测算。</li><li>验证方法：投资时钟判断拐点；宏观指标领先—同步—滞后经验与计量分析；自下而上数据链交叉验证（合格证/产量/批发/零售/上牌）；财报拐点提前验证（案例一：A公司12年拐点）。</li><li>口径与备注：16、17年重卡实际保有量为国统局保有量×80%（考虑超标超限带来运力下滑）；美国保有量数据为15年数据（考虑美国近年销量平稳，估计与19年保有量差异不大）；美国/日本/韩国为汽车数据、法国/英国为乘用车数据（部分国家比值表）；欧洲卡车最高载重量按96/53/EC执行（适用于M2、M3类客车和N2、N3类载货车，12吨以上卡车），补充法规2002/7/EC仅改巴士尺寸限值。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>长期方向：乘用车行业长期趋势持续增长、仍有空间，但增速在放缓；增长中高增速阶段已过、千人保有量有提升空间。</li><li>早周期定位：汽车是&quot;早周期&quot;行业且为国民经济支柱产业，作为稳增长、保就业、促消费的重要抓手，可从宏观周期位置定方向。</li><li>重卡方向：保有量过剩问题已解决、过剩保有量或已出清、供需已较为匹配，景气趋势大概率连续第七年好于市场预期。</li><li>轻卡方向：迎来未来5—8年的规范化红利期，排放升级开启供给侧改革、驱动高端化，单车运力下降约一半带来销量倍增逻辑。</li><li>龙头主线：法规约束下供给侧出清加速，具有核心竞争力、品牌向上、组织效率高、成本管控能力强的龙头公司份额和利润有望进一步提升。</li><li>估值方向：底部须区分&quot;底部低估值&quot;与&quot;底部高估值&quot;，核心看盈利能否兑现；重卡估值在需求长期正面表现后仍有上行空间。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (5)</h3><ol><li>三赛道差异化配置：乘用车看&quot;复苏必然性/曲折性/性价比&quot;三重齿轮；重卡看&quot;规范化推动升级/供需优化/定价回归正常&quot;；轻卡看&quot;排放升级/销量中枢/高端化&quot;。</li><li>区域节奏：中西部地区仍有较强需求潜力（仅北京、浙江、江苏、山东等13个地区超过全国平均水平）；高收入地区乘用车需求恢复显著好于中低收入地区。</li><li>重卡节奏：国五库存消化完毕后，22年季度销量将环比超正常季节性回升，同比增速&quot;低开高走&quot;。</li><li>估值分位择时（22年4月8日，05年以来）：汽车整车79%、汽车零部件51%、乘用车78%、商用载货车69%；乘用车估值偏高时需等盈利兑现。</li><li>需求修复节奏：复产复工 → 工资反弹 → 消费倾向依次修复，工资作为消费领先指标已明显反弹，需求上行呈&quot;确定性高、斜率未必较高、持续时间较长&quot;特征。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (6)</h3><ol><li>拐点同步确认：用PMI与汽车行业批发销量增速作为同步指标，结合投资时钟判断拐点。</li><li>领先指标跟踪：固定资产投资新开工投资总额（狭义乘用车领先5个月、中重卡领先6—7个月）、新增人民币贷款（5—6个月）、M2（4—5个月/中重卡*）、宏观经济景气度领先指标（3—4个月/5—6个月）。</li><li>财报提前信号：调整后经营性现金流对上升拐点有较好预测作用、约提前1—2个季度；配合存货周转率开始提高确认拐点（案例一：A公司12年1季度起存货周转率提高、12年2季度调整后现金流较11年2季度大幅提高16.5亿元，12年3季度营收同比-2.0%、归母净利润同比转正为+95.1%，12年9月股价止跌回升）。</li><li>库存去化信号：月度跟踪重卡国五库存（21年6月17.9万辆 → 7月13 → 8月10 → 9月7.38 → 10月5.5 → 11月3.5 → 12月2.5万辆），保守考虑22年1季度末消化完毕作为销量拐点信号。</li><li>空间测算动作：用保有量/年销量比值15与千人保有量上限400辆（对应14亿人口保有量5.6亿辆、销量3733万辆）对照当前销量测算余量。</li><li>财务排雷与验证：三张报表交叉验证，重点看经营性净现金流+应收票据增加值与净利润匹配情况、应收账款、研发投入费用化比重，对调节能力强的数据&quot;多方求证&quot;。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>汽车类占我国限额以上社零结构28%（2021年），高于石油类14%、粮油食品类11%、服装纺织类9%、家电类6%、中西药品类4%、其他类28%；汽车工业总产值2005—2017年从约1万亿元升至约8.8万亿元，占GDP比重约7%—13%。</li><li>我国乘用车年度销量复合增速：22.6%、14.7%，累计销量测算复合增速为6.4%——长期增长但增速明显放缓。</li><li>千人保有量空间：17—20年我国汽车年销量分别为2894、2804、2575、2527万辆；若未来年销量中枢3000万辆对应保有量4.5亿辆、14亿人口千人保有量约320辆；若千人保有量上限400辆对应保有量5.6亿辆、销量3733万辆，而20年为2531万辆，仍有较大空间。</li><li>部分国家保有量/年销量比值（原表）：美国14.16、日本15.09、韩国15.37、法国15.11、英国14.86。</li><li>2019年底部分国家汽车千人保有量（辆，世界银行）：美国837、日本591、德国589、英国579、马来西亚433、俄罗斯373、巴西350、墨西哥297、中国173、印尼87、印度22。</li><li>乘用车行业营业收入（亿元）2014年8697.28、2015年9796.61、2016年11551.89、2017年13004.86、2018年13513.799、2019年12866.56、2020年12122.41、2021Q1-Q3 9717.6；归母净利润（亿元）2014年480.37、2018年549.616、2019年359.51、2020年312.495、2021Q1-Q3 324.8——近几年业绩同比下滑，2020年下滑幅度收窄。</li><li>上汽集团营业收入（亿元）2014年6300.01 → 2018年9021.94 → 2020年7421.32 → 2021Q1-Q3 5527.1；归母净利润（亿元）2014年279.73 → 2018年360.09 → 2020年204.31 → 2021Q1-Q3 203.5。</li><li>收入增速放缓对中低收入群体影响更大：20年1季度高/中/低收入地区终端销量同比下降36.2%、39.5%、36.4%，2季度环比增长64.1%、45.0%、37.3%；4—8月月均终端销量环比1—3月增长68.7%、53.4%、38.4%。</li><li>中性预测：2022年终端销量同比增长5%~10%，批发销量同比增长10%~15%；乘用车终端销量累计复合增速7.6%；21年全年人均可支配收入名义增速两年CAGR为6.9%，已修复至接近疫情下增速区间的下轨。</li><li>重卡预期保有量同比增速与GDP增速的关系：系数0.46或0.69；以0.46口径，16年预期保有量406.3万辆、实际455.6万辆、透支需求49.3万辆，17年预期418.5、实际508.3、透支89.9万辆；以0.69口径，16年预期459.4、实际455.6、透支需求-3.9万辆，过剩已出清。</li><li>轻卡单价（含税）2020年9.3万元 → 2021年11.1万元，其中排放升级1万+、客户年轻化配置需求升级0.3万+、安全法规0.5万+；某两家龙头公司轻卡分部利润率2012年-10.40%、2013年-9.50%、2014年-7%、2016年0.5%、2017年2.6%、2018年3.7%，2019/2020年两家公司分别约-2.36%/-10.9%与3.1%/3.20%（截图对两家公司的并列标注，部分模糊）。</li><li>估值：22年4月8日汽车与子版块PE估值分位数（05年以来）汽车整车79%、汽车零部件51%、乘用车78%、商用载货车69%；我国重卡估值中国重汽当前13.9倍（区间7.9—36.6、均值16.5）、潍柴动力当前12.5倍（区间7.1—30.0、均值14.0）、威孚高科当前7.5倍（区间6.0—29.3、均值13.0，截图模糊处已取清晰标注值）；12年至今康明斯、日野、帕卡、五十铃PETTM估值大多维持在10—20倍左右。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>方法论上强调&quot;宏观领先指标 + 中观数据链 + 微观财报&quot;三重验证，并明确自下而上数据对行业研究的极强指示意义；先判方向（早周期位置、保有量空间、供需出清），再选赛道（乘用车/重卡/轻卡各自齿轮），最后用信号（PMI同步、现金流提前1—2季度、库存去化）落实节奏。</li><li>配置上偏好&quot;法规约束下供给侧出清加速&quot;带来的龙头集中度与盈利提升，重视核心竞争力、品牌向上、组织效率高、成本管控能力强的公司。</li><li>估值层面不以绝对低估值作为买入唯一依据，强调&quot;底部高估值要看盈利兑现&quot;，把盈利兑现能力置于估值分位之前。</li><li>区域与收入结构上向中西部潜力地区和收入恢复更强的高收入地区倾斜，警惕收入增速放缓对中低收入群体消费恢复的拖累。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;稳增长、保就业、促消费离不开汽车。&quot;</div><div class="q">&quot;投资时钟是一种有效的投资逻辑，但拐点如何判断？汽车是&#x27;早周期&#x27;行业，对部分宏观指标具有领先、与确认的作用。&quot;</div><div class="q">&quot;紧密跟踪产业内、上下游的诸多数据，谨慎评估；汽车行业对于自下而上的研究有极强的指示意义。&quot;</div><div class="q">&quot;长波周期：乘用车行业长期趋势是持续增长、仍有空间，但增速在放缓。&quot;</div><div class="q">&quot;调整后现金流对上升拐点有较好预测作用，约提前1—2个季度。&quot;</div><div class="q">&quot;那就看盈利能不能兑现。&quot;（底部估值页原文）</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

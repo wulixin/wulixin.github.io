@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>首创证券非周期性行业分析方法探讨</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d6f8e">NO.25</div><h1>首创证券非周期性行业分析方法探讨</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d6f8e">方法论</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">首创证券（Capital Securities）</span></div><div class="sc-thesis">一份以&quot;精密结构件行业&quot;为具体案例、面向证券分析师的非周期性行业分析方法论培训课件：用&quot;行业管理及外部环境—供求与市场分析—行业财务指标分析—板块历史行情分析—产业链分析&quot;五步框架，把行业层面研究逐层传导到公司业绩预期与股票估值，最终落到投资评级与投资组合策略。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>行业分析是研究的起点与参照系：行业分析与预期 → 公司资源禀赋条件与公司战略选择 → 公司经营行为 → 公司业绩预期 &gt;&gt;&gt; 股票估值 &gt;&gt;&gt; 投资评级（课件原链，含 &quot;&gt;&gt;&gt;&gt;&quot; 递进符号）。</li><li>公司业绩的核心驱动因素往往来自行业层面；公司研究模型中的许多假设来自宏观和行业研究，在公司研究中需找到合适的参照系及估值方法。</li><li>将行业看做一个整体，通过行业比较帮助制定投资组合的策略（行业比较 → 组合策略）。</li><li>SCP 范式：行业的市场结构决定企业的市场行为，在一个给定的市场结构下，市场行为又是市场绩效的决定因素。</li><li>供求—价格—现金流传导链：供给与需求 &gt;&gt;&gt; 产量与价格 &gt;&gt;&gt; 现金流的增长率；供给与需求分析是行业分析的基础步骤。</li><li>行业生命周期观：行业结构演变与行业发展的生命周期密切相关；不同阶段盈利状况不同，吸引不同性质的资金。</li><li>产业链利润分配观：需追踪利润总额在产业链上的分配结构，识别本行业在价值链中的位置（核心零部件 vs 非核心零部件）。</li><li>估值变化可分解：板块表现源于前瞻性估值比率（如 PE、P/CF）的变化或财务指标的变化，据此可排除心理因素（如预期）对结果变化的影响。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 43 节点</span></h2><ol class="lst chain"><li class="hi">总逻辑链【关键节点】：行业分析与预期 → 公司资源禀赋条件与公司战略选择 → 公司经营行为 → 公司业绩预期 &gt;&gt;&gt; 股票估值 &gt;&gt;&gt; 投资评级</li><li>　将行业看做一个整体，通过行业比较帮助制定投资组合的策略</li><li class="hi">目录五大模块：01 行业管理及外部环境 / 02 供求与市场分析 / 03 行业财务指标分析 / 04 板块历史行情分析 / 05 产业链分析</li><li class="hi">01 行业管理及外部环境（会影响行业的供给、需求、竞争格局、产业链关系等；看似简约却不简单）</li><li>　梳理影响行业的政策（课件表格列举 5 项，见&quot;政策梳理&quot;与 Chart index）</li><li class="hi">02 供求与市场分析（供给与需求 &gt;&gt;&gt; 产量与价格 &gt;&gt;&gt; 现金流的增长率；找出导致估值变化的因素）【关键节点】</li><li class="hi">　需求与供给分析（行业分析的基础步骤）【关键节点】</li><li>　　需求分析：供求分析的第一步、需求的估计与预测、影响需求变化的因素、行业内部需求结构变化、行业间需求结构变化</li><li>　　关注产能变动：供给与产量和产能的关系、当前产能利用水平、正在建设的产能、一般生产线使用周期、新建周期与资本要求</li><li>　　关注产销量、销售收入的变动：这些指标影响人们对未来需求量变化的预期</li><li>　　研发及新技术：关注研发支出，新技术可能改变需求、改变效率、促进行业融合，改变产品、人员、企业、行业的生命周期</li><li class="hi">　2.1 需求分析：影响需求变化的因素（外部因素：产业政策等；需求侧：购买能力、消费倾向等；供给侧：替代产品、技术进步等）</li><li class="hi">　2.2 关注产能变动：影响供给的宏观因素、供给与产量和产能的关系、当前产能利用水平、正在建设的产能、未来的投资计划、一般生产线使用周期/新建周期与资本要求、寻找产能与需求之间的差距、行业长期与短期如何确定、注意产能的结构</li><li class="hi">　2.5 供求分析用到的一些指标</li><li>　　产能：优先考虑更重要的因素（哪个因素对行业定价有最重要的影响、当行业回报改善时哪个因素最想增加）；通常是关键设备或者特殊员工</li><li>　　需求：不需要太多细分，除非后期公司研究中会用到</li><li>　　平均销售价格（ASP）：价格如何响应产能和需求的变化；行业主要玩家的价格如何随时间变化</li><li class="hi">　市场分析</li><li>　　市场结构分析：常见的市场结构、进入壁垒与退出障碍、行业的区域分布</li><li>　　市场行为分析：不同的市场行为、企业竞争战略选择中体现出的行业特征</li><li class="hi">　2.6 市场结构分析</li><li>　　1、企业之间的关系：规模经济与市场集中；完全竞争、垄断竞争、寡头垄断、完全垄断；不同市场结构下企业行为产生的绩效不同；不同市场结构下的政府管制</li><li>　　2、产品之间的关系（以服务器机型分类销售额及增长率为例）</li><li>　　4、行业的区域分布：产业布局理论（区位选择的三个成本因素是运输费用、劳动力费用和聚集力）；市场因素同样不容忽视；循环累积因果论；区域间增长差异呈倒U形变化</li><li class="hi">　2.7 市场行为分析</li><li>　　企业战略选择的行业特征：价格（价格变动、定价权）、研究与开发、企业联合与重组、多元化、产业技术及其进步</li><li>　　企业战略类型：成本领先战略、差别化战略、聚焦战略、……</li><li>　　【关键节点】企业战略 &gt;&gt;&gt; 企业财务分析 &gt;&gt;&gt; 企业竞争力评价 &gt;&gt;&gt; 业绩预期 &gt;&gt;&gt; 股票估值</li><li class="hi">03 行业财务指标分析：通过财务特征分析研究行业财务状况随时间改变，观察产能、需求、宏观经济如何影响行业的历史财务状况</li><li>　重要指标：营业收入（Revenue）、主要产品或服务的价格（ASP）、息税前利润（EBIT）、税前利润（Pre-tax income）、净利润（Net income）、自由现金流（FCF）、分红（Dividends）、净资本性支出（Net Capex）、资本回报率（ROIC）、净资产收益率（ROE）</li><li>　注意事项：盈利分析重视杜邦分析；成本分析重视变动成本与固定成本；特定融资环境（如融资的行业优惠）；横向纵向比较；敏感性分析；竞争战略 &gt;&gt;&gt; 财务指标 &gt;&gt;&gt; 企业竞争力评价</li><li class="hi">04 板块历史行情分析【关键节点】</li><li>　1、观察行业跑赢和跑输参照系的情况</li><li>　2、分析板块表现是源于前瞻性估值比率（如 PE，P/CF）变化或财务指标变化，从而排除心理因素（如预期）对结果变化的影响</li><li>　3、考察行业基本面变化到反映到行情表现的时间</li><li>　数据：行业股价的历史数据（公司等权重）；行业前瞻性财务指标（如一致预测 EPS）；参照系（对股价的一致性预测）</li><li class="hi">05 产业链分析（了解行业的运行环境、上下游如何对行业产生影响、行业的竞争优势等）</li><li class="hi">　5.1 产业链上行业之间的关系【关键节点】</li><li>　　上游：用于生产的主要原材料所在的行业——有色金属行业、工程塑料行业、陶瓷/硅胶等新型材料行业</li><li>　　公司所处：精密电子零部件制造行业</li><li>　　下游：对金属结构（外观）件、连接器、电磁屏蔽件等产品有应用需求的行业——主要有消费电子行业、光电器件行业</li><li class="hi">　5.2 利润总额在产业链上的分配结构【关键节点】</li><li>　　以苹果 2017 年物料清单拆解全球价值链分工，识别中国生产成本及劳动力成本占比</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 13 条</span></h2><ol class="lst"><li>数据源</li><li>　根据公司公告整理（产能/产量/产能利用率表、服务器销售额表）</li><li>　行业协会、与行业相关的咨询公司（如 Gartner、IDC）、行业期刊（2.5 供求分析指标页）</li><li>　公司年报（确定本行业的客户，可从年报中获得部分信息）</li><li>　苹果公司 2018 年对外公布的 2017 年物料清单（产业链利润分配）</li><li>　行业股价历史数据（公司等权重）、一致预测 EPS、对股价的一致性预测（板块历史行情分析）</li><li>指标</li><li>　供求侧：供给、需求、产量、价格、产能利用率、产销量、销售收入、平均销售价格（ASP）、关键设备/特殊员工</li><li>　财务侧：营业收入（Revenue）、ASP、EBIT、Pre-tax income、Net income、FCF、Dividends、Net Capex、ROIC、ROE</li><li>　估值侧：PE、P/CF、一致预测 EPS</li><li>模型/范式：SCP（市场结构—市场行为—市场绩效）；产业布局理论（运输费用、劳动力费用、聚集力）；循环累积因果论（区域间增长差异呈倒U形变化）；行业生命周期四阶段（导入期—成长期—成熟期—衰退期）；四类市场结构（完全竞争、垄断竞争、寡头垄断、完全垄断）；三种基本竞争战略（成本领先、差别化、聚焦）；杜邦分析；敏感性分析</li><li>验证方法：横向纵向比较；前瞻性估值比率变化 vs 财务指标变化以排除心理因素（预期）；跑赢/跑输参照系比较；产能与需求之间的差距；行业基本面变化到行情表现的时间差</li><li>口径提示：行业股价历史数据采用&quot;公司等权重&quot;；产能表口径为&quot;折算产量（件）/标准产能（件）/产能利用率&quot;，数据&quot;根据公司公告整理&quot;；服务器销售额表单位为&quot;亿元&quot;，数据源 Gartner、公司公告</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>确立&quot;行业分析先行&quot;的研究顺序：行业分析与预期 → 公司资源禀赋与公司战略选择 → 公司经营行为 → 公司业绩预期 &gt;&gt;&gt; 股票估值 &gt;&gt;&gt; 投资评级。</li><li>把行业看做一个整体，通过行业比较帮助制定投资组合的策略（而非孤立看个股）。</li><li>以&quot;五大模块&quot;搭建分析骨架：行业管理及外部环境、供求与市场分析、行业财务指标分析、板块历史行情分析、产业链分析。</li><li>始终坚持供给与需求分析这一&quot;行业分析的基础步骤&quot;，沿&quot;供给与需求 &gt;&gt;&gt; 产量与价格 &gt;&gt;&gt; 现金流的增长率&quot;链条推进。</li><li>在公司研究中寻找合适的参照系及估值方法，认识到公司研究模型的许多假设来自宏观和行业研究。</li><li>识别行业所处成长阶段（新兴行业导入/成长、成熟行业、衰退行业），因不同阶段盈利状况不同、吸引不同性质的资金。</li><li>用产业链视角定位公司所处环节（精密电子零部件制造行业）及其上下游影响与竞争优势。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>行业管理及外部环境：梳理会影响行业供给、需求、竞争格局、产业链关系的政策与外部环境（看似简约却不简单）。</li><li>需求分析：分解外部因素（产业政策）、需求侧（购买能力、消费倾向）、供给侧（替代产品、技术进步）三类驱动。</li><li>产能分析：跟踪影响供给的宏观因素、当前产能利用水平、在建产能、未来投资计划、生产线使用/新建周期与资本要求，寻找产能与需求之间的差距，并注意产能的结构。</li><li>市场分析双线并行：市场结构分析（企业关系、产品关系、区域分布）与市场行为分析（价格、研发、联合重组、多元化、产业技术），用 SCP 框架连接结构与绩效。</li><li>财务分析：围绕重要财务指标做横向纵向比较与敏感性分析，落实&quot;竞争战略&gt;&gt;&gt;财务指标&gt;&gt;&gt;企业竞争力评价&quot;。</li><li>板块历史行情分析：看跑赢/跑输参照系、拆解估值比率与财务指标变化、测度基本面变化到行情表现的时间差。</li><li>节奏上关注&quot;研发及新技术&quot;可能改变需求、效率、行业融合乃至产品/人员/企业/行业的生命周期。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>产能端优先抓&quot;更重要的因素&quot;——哪个因素对行业定价影响最重要、行业回报改善时公司最想增加的因素；通常是关键设备或者特殊员工。</li><li>需求端&quot;不需要太多细分，除非后期公司研究中会用到&quot;；用平均销售价格（ASP）观察价格如何响应产能与需求变化、行业主要玩家价格如何随时间变化。</li><li>用需求量的变化及未来趋势判断行业成长阶段（导入期/成长期/成熟期/衰退期）。</li><li>看产销量、销售收入的变动，据此判断人们对未来需求量变化的预期。</li><li>财务作战：盈利分析重视杜邦分析，成本分析重视变动成本与固定成本，并留意特定融资环境（如融资的行业优惠）。</li><li>行情作战：用前瞻性估值比率（PE、P/CF）与财务指标的变化，排除心理因素（如预期）对结果变化的影响；以一致预测 EPS 与&quot;对股价的一致性预测&quot;为参照系。</li><li>产业链作战：确定输入本行业的最主要产品或服务，注意观察最大的供货商；确定本行业的客户（可从年报中获得部分信息）。</li><li>追踪利润总额在产业链上的分配——以苹果 2017 年物料清单为例判定核心/非核心零部件环节及成本、劳动力成本占比。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 11 条</span></h2><ol class="lst"><li>伟大的分析师是在更宏观层面工作的人——课件引 Drew Jones：&quot;Great analysts are those who work on a more macro level.&quot;</li><li>行业分析及预期是&quot;公司资源禀赋—战略选择—经营行为—业绩预期—股票估值—投资评级&quot;链条的最前端驱动。</li><li>政策梳理列举 5 项：其中《当前优先发展的高技术产业化重点领域指南（2011年度）》将移动通信产业列入培育发展战略性新兴产业的重点领域；国务院《关于加快培育和发展战略性新兴产业的决定》提出&quot;新一代信息技术为主的七大扶持产业&quot;；工信部信息产业&quot;十二五&quot;发展规划将智能终端列为重大项目；科技部医疗器械科技产业&quot;十二五&quot;专项规划聚焦关键技术、核心部件和重大产品创新；工信部电子信息制造业&quot;十二五&quot;发展规划提出规模以上电子信息制造业销售收入年均增速保持在10%左右。</li><li>需求侧：精密结构件行业属于国家重点鼓励发展的产业；下游移动通信终端行业是《中国制造2025》中的重点领域；移动设备数量增长、物联网设备连接数增长；随消费升级深化，外观逐渐成为选择移动通信设备的重要考量。</li><li>供给侧：无线充电技术的实现需要3D玻璃材质的结构件；5G的天线变革很可能需要非金属材质的结构件以及天线内置技术的进步。</li><li>产能利用（数据来源：根据公司公告整理）：2016年1-6月手机及平板电脑结构件折算产量199,874,638件、标准产能168,537,600件、产能利用率118.59%；2015年度该品类产能利用率129.03%；医疗手术器械结构件2016年1-6月产能利用率86.72%；光伏产品结构件2016年1-6月98.28%。</li><li>市场结构（饼图，数据来源 Gartner、公司公告）：一组显示 HPE 37.9%、DELL EMC 24.1%、IBM 19%、Cisco 6.6%、Lenovo 6.6%、Others 5.8%；另一组显示 DELL EMC 48.25%、HPE 17.92%、Huawei 16.82%、Lenovo 6.01%、IBM 5.41%、Others 5.61%（截图较小，部分百分比为小字，标注&quot;截图模糊&quot;，以原图为准）。</li><li>产品结构（服务器机型销售额，单位亿元，数据来源 Gartner、公司公告）：合计由2014年400.10亿元增至2015年515.82亿元（增长率28.92%）、2016年629.96亿元（增长率22.13%）；其中 Rack-Optimized（机架服务器）2016年销售额497.89亿元、增长率30.72%。</li><li>区域分布：产业布局理论认为区位选择的三个成本因素是运输费用、劳动力费用和聚集力；循环累积因果论指出市场经济力量的正常趋势与其说是缩小区域间差异，不如说是扩大区域间差异；随着国家经济发展，区域间增长差异呈倒U形变化。</li><li>产业链利润分配：苹果公司2018年对外公布的2017年物料清单显示，iPhone供货商来自美国、德国、日本、韩国、中国台湾、中国大陆等14个国家和地区的183家企业；美国供应商主要提供核心芯片、内存和集成电路等核心零部件，日本提供摄像头模组等光学组件及显示面板，中国台湾主要从事印刷电路板生产、代工中央处理器芯片及最终组装，韩国提供显示面板和部分芯片；中国大陆共有33家供应商提供声学组件以及结构件等非核心零部件；中国生产成本占25%~35%，其中15%左右为零部件加工和最终组装所投入的劳动力成本。</li><li>板块历史行情分析可用于考察行业基本面变化到反映到行情表现的时间，并以&quot;公司等权重&quot;的行业股价历史数据为口径。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>研究哲学：以宏观/行业视角为先（&quot;更宏观层面&quot;），行业是公司业绩的核心驱动与估值假设来源；研究重在&quot;找参照系、做比较、看传导&quot;。</li><li>配置含义：将行业视为整体，通过行业比较制定投资组合策略；依据行业生命周期阶段（不同阶段盈利状况不同、吸引不同性质资金）与产业链利润分配位置判断方向。</li><li>决策路径：市场结构 → 企业行为 → 财务表现 → 竞争力评价 → 业绩预期 → 股票估值 → 投资评级，形成从行业到个股评级的完整闭环。</li><li>风险控制：用横向纵向比较、敏感性分析、估值比率与财务指标变化拆解来排除心理因素（预期）干扰，并以参照系校验相对表现（跑赢/跑输）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;Great analysts are those who work on a more macro level. — Drew Jones&quot;</div><div class="q">&quot;公司业绩的核心驱动因素往往来自行业层面。&quot;</div><div class="q">&quot;将行业看做一个整体，通过行业比较帮助制定投资组合的策略。&quot;</div><div class="q">&quot;供给与需求分析是行业分析的基础步骤。&quot;</div><div class="q">&quot;SCP：行业的市场结构决定企业的市场行为，在一个给定的市场结构下，市场行为又是市场绩效的决定因素。&quot;</div><div class="q">&quot;产能：优先考虑更重要的因素（如：哪个因素对行业定价有最重要的影响、当行业回报改善时哪个因素是公司最想增加的）。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

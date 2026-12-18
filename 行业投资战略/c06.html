@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国海证券快递行业投资框架：短期看政策、中期看格局、长期看成本</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#2fa39b">NO.06</div><h1>国海证券快递行业投资框架：短期看政策、中期看格局、长期看成本</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#2fa39b">交运</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">国海证券（SEALAND SECURITIES）</span></div><div class="sc-thesis">以&quot;短期看政策、中期看格局、长期看成本&quot;为纲，用&quot;供需出清&quot;与&quot;成本优势&quot;两条主线，判断中国快递业自2019Q4起的恶性价格战已近2年、加速出清在即，看好政策密集期板块龙头的估值修复行情。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>快递行业投资框架为&quot;短期看政策、中期看格局、长期看成本&quot;三段论。</li><li>作为同质化程度较高的行业，供需条件的优化是行业大行情启动的必要条件。</li><li>全球经验：美国和日本均历经三年恶性价格战完成出清，拐点出现在&quot;高速成长期结束后第三年&quot;（美国1993年FedEx、日本1991年Yamato）。</li><li>重资产快递行业的成本三要素：规模是基础、投资是工具、管理是杠杆。</li><li>供给驱动出清链条：资本开支扩张 → 产能过剩 → 供需缺口扩大 → 存量竞争 → 价格战 → 加速出清。</li><li>政策成为决定快递企业价值的核心变量，派费上调与密集监管政策共同改变价格战力度。</li><li>行业历经一年估值消化、低利润预期充分，龙头市值处于底部区间，存在估值修复空间。</li><li>供需测算方法：自下而上加总头部企业供给增量，与行业业务增量对比，缺口扩大即指向存量竞争。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 31 节点</span></h2><ol class="lst chain"><li class="hi">总框架：快递行业投资框架（三段论）</li><li class="hi">　短期看政策（对应估值修复）</li><li>　　监管政策密集 → 价格战发起者放缓产能投入</li><li>　　派费上调 → 加快行业价格战力度 → 有望加速行业出清</li><li>　　政策成为决定快递企业价值的核心变量</li><li>　　当前处于政策密集期、政策催化剂较多 → 看好板块龙头估值修复行情</li><li>　　【注：3.1 独立页缺失，以上要点散见于 3.2 与估值页】</li><li class="hi">　中期看格局（对应出清兑现）</li><li>　　起点：中国快递恶性价格战始于 2019Q4，持续近 2 年</li><li>　　必要条件：供需条件优化是行业大行情启动的必要条件</li><li>　　海外对标</li><li>　　　美国：高速成长期结束后第 3 年（1993年）FedEx 时效件利润率触底回升，价格战阶段性结束；1992年 FedEx 开始持续创造超额收益</li><li>　　　日本：高速成长期结束后第 3 年（1991年）Yamato 开始持续创造超额收益，价格战放缓甚至结束</li><li>　　国内验证：极兔突围成功（2021Q2 日均票量超 2000万票）、CR3 与 CR5 不断提升</li><li class="hi">　　结论：加速出清在即</li><li class="hi">　长期看成本（对应长期胜出）</li><li>　　成本三要素</li><li>　　　规模 = 基础（中通市占率行业第一）</li><li>　　　投资 = 工具（中通投资规模行业第一）</li><li>　　　管理 = 杠杆（中通管理机制灵活、同建共享模式）</li><li>　　结果：中通单票成本最低，已建立明确竞争优势</li><li class="hi">　现状诊断（第一章）</li><li>　　1.1 格局：增速换挡、分化；极兔突围、CR3/CR5 提升</li><li>　　1.2 竞争：通达百单票收入边际企稳；顺丰业务结构调整致单票收入下降</li><li>　　1.3 运营：成本端通胀压力较大，单票成本降幅收窄</li><li>　　　业务增速换挡 → 产能利用率回落 → 无足够业务量释放规模效应 → 未能继续摊薄成本</li><li>　　　道路通行费减免取消 + 油价上涨 → 单票运输成本优化趋势放缓</li><li class="hi">　供需推演（第二章）</li><li>　　2.1 供给：中通资本开支首次停止扩张；顺丰资本开支创历史新高；投向主要为转运中心</li><li>　　2.2 资金：资金缺口明显 → 债务融资（短期融资券/超短期融资券）+ 股权融资（非公开发行股票）</li><li>　　2.3 供需测算：2021 年供给增量 329亿票 vs 行业增量 250亿票 → 供需缺口扩大 → 存量竞争加速出清</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 15 条</span></h2><ol class="lst"><li>数据源：上市公司定期报告（资本开支、利润、经营活动现金流、单票收入、单票成本、业务量）、行业业务量统计与集中度、公司融资公告（短期融资券、超短期融资券、非公开发行股票）、监管政策与派费调整信息。</li><li>指标构建</li><li>　单票收入同比降幅及其环比收窄幅度（pcts）</li><li>　单票成本同比降幅、单票中转成本、单票运输成本（元/票）</li><li>　资本开支（亿元、同比 %）、资本开支/利润倍数、资本开支/经营活动现金流倍数</li><li>　单票固定资产差额（元）、转运中心投入占比</li><li>　业务量增速（季度/半年度）、CR3/CR5 行业集中度</li><li>　供需缺口 = 头部企业供给增量 − 行业业务增量（亿票）</li><li>　市值空间 = 业务量 × 单票利润 × PE</li><li>模型与测算</li><li>　2025 年保守情景市值测算：行业业务量 1600亿票（2020-2025 年 CAGR 14%），前三名市占率 30%/25%/20%，单票利润 0.2-0.3 元，PE 20-30 倍 → 4320亿/1600亿/1280亿元</li><li>　海外对标法：以美日&quot;高速成长期结束后第三年&quot;为时间锚，平移至中国 2019Q4 起的价格战周期</li><li>　供需平衡表法：自下而上加总通达百世、顺丰、极兔、京东物流的产能投放，对比行业需求增量</li><li>验证方法：国际经验对照（FedEx、Yamato）、同业横向对比（通达系 + 顺丰 + 极兔）、时间序列拐点识别（利润率触底回升、超额收益起始时点）。</li><li>口径提示：业务量增速需剔除 2020Q1 低基数；单票收入/成本为同比口径；集中度用 CR3/CR5；估值页标题&quot;2025 龙头市值 3600亿&quot;与表内第一名 4320亿元存在口径差异，均按原文保留；图表明细数值部分截图模糊。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>用&quot;政策—格局—成本&quot;三段论定方向：短期看政策催化、中期看出清兑现、长期看成本胜出。</li><li>行业方向：供需失衡 + 存量竞争 → 加速出清；供需条件优化是行业大行情启动的必要条件。</li><li>出清时点：对标美日&quot;三年恶性价格战&quot;与&quot;高速成长期结束后第 3 年&quot;，中国价格战自 2019Q4 起已近 2 年，加速出清在即。</li><li>长期赢家：具备规模、投资、管理三要素优势且单票成本最低的龙头（中通为典型样本）。</li><li>政策定调：政策是决定快递企业价值的核心变量，派费上调 + 监管密集 → 价格战力度变化、加速出清。</li><li>估值方向：历经一年估值消化，低利润预期充分，龙头市值处于底部区间，看好估值修复行情。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>赛道选择：聚焦&quot;中低端电商快递&quot;赛道（估值页以 400亿票、0.2 元单票利润、20 倍 PE 测第二名 1600亿元市值）。</li><li>节奏一（政策）：政策密集期跟踪监管政策、派费上调、短融/超短融与定增落地，做估值修复。</li><li>节奏二（价格）：以单票收入降幅环比收窄为价格战缓和信号——中通 7.24pcts、韵达 11.87pcts、圆通 6.13pcts、申通 17.58pcts。</li><li>节奏三（产能）：跟踪龙头中通资本开支首次停止扩张（2021H1 +12.99%、Q2 −1%）与顺丰创历史新高（97.79亿元、+146.08%）的分化。</li><li>节奏四（供需）：跟踪供给增量 329亿票 vs 行业增量 250亿票，京东物流加入继续扩大供需差，存量竞争加速出清。</li><li>节奏五（成本）：跟踪单票成本降幅收窄、单票中转成本反弹与单票运输成本受通行费取消/油价上涨影响而反弹。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>加仓信号：CR3/CR5 持续提升 + 单票收入降幅环比收窄 + 市值处于底部区间 + 政策催化剂出现 → 布局板块龙头。</li><li>规避信号：供给增量持续大于行业增量、产能利用率回落、单票成本降幅收窄或反弹（成本端通胀压力）、价格战重新加剧。</li><li>龙头筛选：按&quot;市占率第一 + 投资规模第一 + 管理机制灵活（同建共享）+ 单票成本最低&quot;四维度筛龙头（中通）。</li><li>市值标尺：用&quot;业务量 × 单票利润 × PE&quot;估算目标市值；2025 年 TOP3 对应 4320亿/1600亿/1280亿元（保守假设 1600亿票）。</li><li>资金面信号：跟踪资本开支/利润（行业 6-7 倍，顺丰 12 倍、圆通 4 倍）、资本开支/经营现金流（2-3 倍）及融资落地（顺丰短融+超短融合计 39.8亿元、定增 220亿元；韵达超短融 20亿元；圆通 10亿元；申通定增 35亿元）判断融资紧迫度与后续产能弹性。</li><li>产能结构信号：跟踪转运中心投入占比（韵达 49.91%、圆通 45.76%、顺丰 31.49%）与单票固定资产差距（圆通、韵达、申通与中通约 1元差距）。</li><li>仓位纪律：政策密集期以估值修复为主，待供需条件优化（出清完成）后再加大周期仓位。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 13 条</span></h2><ol class="lst"><li>中国快递恶性价格战始于 2019Q4、已持续近 2 年；供需条件优化是行业大行情启动的必要条件，加速出清在即。</li><li>2021Q2 行业业务量增速达 29%（剔除 2020Q1 低基数），除顺丰（37%）与圆通（30%）外其余企业均低于行业增速，申通、百世落后，增速换挡、分化。</li><li>2021Q2 极兔日均票量已超过 2000万票，突围成功，侵占头部份额、吞并尾部业务，行业 CR3、CR5 不断提升。</li><li>二季度以来通达系单票收入降幅环比收窄：中通 7.24pcts、韵达 11.87pcts、圆通 6.13pcts、申通 17.58pcts；价格战发起者放缓产能投入 + 密集监管政策 → 单票收入边际企稳。</li><li>2021Q1&amp;Q2 顺丰单票收入分别同比下降 13.24% 与 13.40%，主因业务结构调整（标准陆运产品升级为新标快、电商件实行直营与加盟双模式）。</li><li>2021H1 单票成本同比降幅（顺丰 2.20%、中通 2.91%、韵达 12.16%、圆通 2.35%、申通 10.71%、百世 10.42%）收窄；中通、圆通、申通单票运输成本分别为 0.52元、0.51元、0.36元，同比 +10.29%、0.00%、−16.39%，通行费减免取消与油价上涨使优化放缓。</li><li>2021H1 中通资本开支同比 +12.99%（Q2 −1%）首次停止扩张，圆通 +79.13%、申通 +39.25%、韵达 +37.75% 仍高投入，百世 −44% 掉队；圆通、韵达、申通单票固定资产仍与中通有 1元左右差距。</li><li>2021H1 顺丰资本开支达 97.79亿元、同比大增 146.08%，创历史新高，投向转运分拨、空运网络与土地资源；各企业转运中心投入占比：韵达 49.91%、圆通 45.76%、顺丰 31.49%。</li><li>2021H1 头部企业资本开支平均达利润的 6-7 倍、经营活动现金流的 2-3 倍；顺丰为 12 倍与 2 倍，圆通为 4 倍与 3 倍，融资需求紧迫。</li><li>2021 年通达百世、顺丰与极兔带来 329亿票供给增量，行业业务增长仅 250亿票，供需缺口扩大；京东物流加入将继续扩大供需差，存量竞争加速出清。</li><li>美日均历经三年恶性价格战出清：1993年（高速成长期结束后第 3 年）FedEx 时效件利润率触底回升、1992年开始持续创造超额收益；1991年（第 3 年）Yamato 开始持续创造超额收益，价格战放缓甚至结束。</li><li>成本三要素中通全项领先：市占率行业第一、投资规模行业第一、管理机制灵活（同建共享；2002年成立、2013年整合、2014年收购8个加盟商、2015年再收购16个加盟商，董事长期间持股 27.3%），单票成本最低。</li><li>保守估计 2025 年行业业务量 1600亿票（2020-2025 年 CAGR 14%），前三名市占率 30%/25%/20%、单票利润 0.2-0.3 元、PE 20-30 倍，对应市值 4320亿/1600亿/1280亿元（页标题另称&quot;龙头市值 3600亿&quot;，按原文保留）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>投资哲学：周期底部看政策催化、格局集中看出清兑现、长期竞争看成本三要素——三段论分别对应&quot;估值修复—出清兑现—长期胜出&quot;三层收益来源。</li><li>配置方向：中低端电商快递赛道，优先市占率、投资规模、管理效率、单票成本四维领先的龙头。</li><li>配置时点：政策密集期做估值修复；待供需条件优化、出清完成后再加周期仓位。</li><li>估值方法：自下而上&quot;业务量 × 单票利润 × PE&quot;三因子测算 + 海外美日三年价格战对标 + 供需缺口跟踪（329亿票 vs 250亿票）。</li><li>主要风险：供给增量持续高于行业增量、价格战反复、成本端通胀（通行费减免取消、油价上涨）、产能利用率回落。</li><li>说明：课程标题为&quot;短期看政策、中期看格局、长期看成本&quot;，但截图中未收录&quot;3.1 短期看政策&quot;独立页，相关论述仅散见于 3.2 与估值页，未作臆造补充。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;快递行业投资框架：短期看政策、中期看格局、长期看成本。&quot;</div><div class="q">&quot;作为同质化程度较高的行业，供需条件的优化是行业大行情启动的必要条件。&quot;</div><div class="q">&quot;中国快递恶性价格战始于2019Q4，已经开始持续将近2年，加速出清在即。&quot;</div><div class="q">&quot;决定其成本的三要素是规模、投资和管理，其中规模是基础，投资是工具，管理是杠杆。&quot;</div><div class="q">&quot;2021年通达百世、顺丰与极兔能够带来329亿票的供给增量，而行业业务增长仅有250亿票，供需缺口扩大。&quot;</div><div class="q">&quot;政策成为决定快递企业价值的核心变量，派费上调加快了行业价格战力度，有望加速行业出清。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 10 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 17.12.08.png</td><td>封面：课程标题&quot;快递行业投资框架：短期看政策、中期看格局、长期看成本&quot;与主讲人许可。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 17.17.51.png</td><td>1.1 格局：2021H1 企业业务量增速换挡/分化表、极兔突围成功、CR3/CR5 不断提升图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 17.22.43.png</td><td>1.2 竞争：2021Q2 通达百单票收入降幅收窄、2021年1-7月单票收入企稳图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 17.25.21.png / 17.26.36.png</td><td>1.3 运营：单票成本降幅收窄、中转成本反弹、单票运输成本优化放缓图（两页内容重复）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 21.09.42.png / 21.13.17.png</td><td>2.1 供给：资本开支柱状图、资本开支主要投向转运中心明细表、中通单票固定资产领先图（两页重复）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 21.19.44.png</td><td>2.2 资金：资本开支/利润与现金流倍数图、2021 年头部企业短融与股权融资明细表。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 21.22.40.png</td><td>2.3 供需测算：2015-2023E 通达百世/顺丰/极兔供给量与行业业务量柱状图（329亿票）。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 17.11.17.png</td><td>3.2 中期看格局：2019Q4 中国恶性价格战启动、美日 FedEx/Yamato 超额收益对照图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 21.23.11.png</td><td>3.3 长期看成本：成本（中通最低）/规模（市占率第一）/投资（规模第一）/管理（同建共享模式）四图。</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-16 21.46.54.png</td><td>估值页：2025 年保守假设 1600亿票下快递行业 TOP3 市值测算表（4320/1600/1280亿元）。</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

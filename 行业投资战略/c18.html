@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券新经济下的科技投资机遇——计算机行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#1f7a6b">NO.18</div><h1>长江证券新经济下的科技投资机遇——计算机行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#1f7a6b">科技</span></div><div class="sc-thesis">以&quot;云—管—端&quot;技术周期与&quot;从 IT 到 DT&quot;的数据要素主线为纲，搭建计算机行业（服务器/IDC、5G 应用、信息安全、国产替代、云计算/SaaS、金融 IT）研究框架；核心判断是云计算为 5~10 年黄金赛道、国产替代迎历史性机遇（2020 年或为推广元年）、信息安全行情才刚刚开始（2020 年为业绩弹性兑现之年）。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>技术周期论（云—管—端）：&quot;云&quot;主题联动与概念导入期为 2013~2015 年，自 2017 年起逐步迈入业绩兑现期；从 BATH 架构转变看出云计算已进入商业化推广阶段，&quot;端&quot;侧技术亦相应成熟，因此在&quot;管&quot;补全最后一块拼图后，AIoT 大时代或将正式开启。（S2）</li><li>从 IT 到 DT（流量→处理需求→景气）：复盘 4G 时代，C 端应用爆发带来数据量高速增长；2013 年~2015 年是 4G 网络建设高峰期，运营商资本开支增速维持高位，工信部数据显示自 2015 年起我国移动流量已连续四年实现翻倍增长，整体网络流量增长提速。（S3）</li><li>长短周期共振论：国内互联网厂商资本开支与业务需求的短期背离接近尾声；云计算大规模应用、人工智能算力提升、5G 大规模商用&quot;三驱并行&quot;，支撑互联网巨头服务器投入持续提升，2019 年短暂下滑后服务器市场迎来新一轮高速增长期。（S4、S5）</li><li>上游领先指标验证法：跟踪 Intel 与 Aspeed 两大服务器上游核心供应商——Intel 芯片在 X86 服务器行业市场份额维持 90% 以上，Aspeed 为全球服务器 BMC 芯片龙头、市占率超过 60%；Intel 季度营收与全球服务器市场表现基本一致，Aspeed 营收较全球服务器市场表现领先约一个季度。（S4）</li><li>政策—订单—业绩三段论：对标医疗 IT，信息安全行业&quot;政策驱动 → 订单改善兑现 → 业绩改善兑现&quot;，基于业绩视角 2020 年将成为业绩弹性兑现之年，基于估值视角行情才刚刚开始。（S11、S12）</li><li>生态构建与国产替代论：&quot;构建生态是关键&quot;，我国 IT 行业规模巨大但核心技术极度依赖进口，芯片、操作系统、数据库、存储等领域自给率低，&quot;缺芯少魂&quot;状态持续；华为鲲鹏入局加速国产替代并重构 IT 价值分配体系。（S13–S17）</li><li>转云财务优化论：云转型通过&quot;激活存量客户、吸收盗版用户&quot;提升收入/现金流量，通过&quot;平滑收入波动、提高盈利质量&quot;提升盈利能力，最终推升 DCF 估值 P = Σ CF_t/(1+r)^t（分子 CF↑、P↑）。（S18、S19）</li><li>周期属性判断论：非银 IT 企业收入与 GDP 正相关性较大但部分时期呈现&quot;抗周期性/逆周期&quot;（如 2014H2-2015H1、2017H2-2018H1），除经济周期外还受政策、金融创新、产品升级等因素作用。（S21）</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 100 节点</span></h2><ol class="lst chain"><li class="hi">时间轴（2002→2018）与三阶段：PC 互联网时代 → 移动互联网时代 → 产业互联网时代</li><li class="hi">　四条主线：阿里巴巴 / 腾讯 / 华为 / 百度</li><li>　PC 互联网时代（2002、2003、2004、2007、2008、2009、2011）</li><li>　移动互联网时代（2012、2013、2015、2016）</li><li>　产业互联网时代（2017、2018）</li><li>　关键节点（截图文字较小，部分公司事件标注&quot;截图模糊&quot;）：阿里云成立、支付宝成立、淘宝网、天猫、阿里云&quot;云栖大会&quot;、华为&quot;云管端&quot;与&quot;昇腾/鲲鹏&quot;、百度 Apollo/AI 战略等；具体年份对应事件以原图为准。</li><li class="hi">关键结论节点：云（2013~2015 导入）→ 业绩兑现（2017 起）→ 管补齐 → AIoT 大时代开启。</li><li>阶段划分：</li><li class="hi">　稳定期</li><li class="hi">　2013-2015 年 第一轮云计算周期</li><li class="hi">　稳定期</li><li class="hi">　2017Q4-至今 第二轮云计算+5G 周期</li><li>关键节点（标注原图文字）：</li><li>　2014 年 2 月：中移动获得 TD-LTE 4G 牌照，4G 商用拉开大幕（部分文字截图模糊）</li><li>　2015 年 Q3：硬件涨价 / 国产化开始推动 / 新一轮周期</li><li>　2016 年 Q1：FANG 与 BAT 开始（大规模资本开支）</li><li>　2017 年 Q4：FANG 资本开支大幅扩大（截图模糊）</li><li>　2018 年：国产 CPU、操作系统…达 50%，打破国外垄断…（截图模糊）</li><li>　2018 年 Q4：北美 FAANG 与 BAT 资本开支同比增速下滑，进入短暂调整期</li><li>　2019 年 Q3：上游芯片厂商去库存接近尾声，国内云计算需求开始复苏，资本开支上行周期</li><li class="hi">原理：远控驾驶（ToD）中，当 E2E 时延控制在 10ms 以内时，在时速 90 公里下远程紧急制动所产生的刹车距离不超过 25 厘米。</li><li class="hi">实际测试：</li><li>　2017 年 2 月，世界移动通信大会召开之前，华为和德国航天中心（DLR）在慕尼黑共同测试 5G 自动驾驶，5G V2X 超低时延超高可靠连接可避免车辆之间发生碰撞。</li><li>　2017 年 6 月，中国移动、上海汽车和华为共同首次展示 5G 远控驾驶；上汽集团智能概念车 iGS 搭载华为 5G 解决方案，在 5G 超低时延（小于 10 毫秒）支持下，转向、加速和制动等实时控制指令得到保障。</li><li class="hi">年度流程：一季度：定预算 → 二季度：预算批复 → 三季度：找发包商 → 四季度：完成招标</li><li class="hi">三阶段对齐：政策驱动 → 订单改善兑现 → 业绩改善兑现</li><li>　医疗 IT：</li><li>　　政策驱动：2017H1 医联体、互联网+医疗政策；2018H2 卫健委条线：电子病历；2019H1 医保局条线：DRGs</li><li>　　订单改善兑现：2017H2~2018；2019 全年；2019H2</li><li>　　业绩改善兑现：2018H2~2019；预期：2020 年；预期：2020H2</li><li>　信息安全：</li><li>　　政策驱动：2018H2 等保 2.0 征求意见稿（少部分强需求机构提前布局）；2019H1 等保 2.0（大部分机构）</li><li>　　订单改善兑现：2019 年（部分强需求机构提前布局）；2020 年（大部分机构）</li><li class="hi">　　业绩改善兑现：2019H2 及以后；2020 年及以后（红框强调）</li><li>传统 IT 厂商（基础硬件）：</li><li>　计算芯片：CPU：飞腾（长城、曙光、申威、海光（曙光、申威））、GPU：景嘉微</li><li>　服务器&amp;部件：浪潮、曙光、紫光、700、单易信息（部分截图模糊）</li><li>　PC：长城、联想、紫光、中国软件</li><li>　存储：浪潮、曙光、同有、易存（部分截图模糊）</li><li>传统 IT 厂商（基础软件）：</li><li>　中间件：东方通、普元、金蝶、中创、宝兰德</li><li>　数据库：武汉达梦（中国软件）、南大通用、人大金仓（太极）、昆仑</li><li>　操作系统：中标麒麟、银河麒麟、红旗、深度、普华、中科方德</li><li>华为鲲鹏计算生态（基础硬件）：</li><li>　计算芯片：CPU：鲲鹏；AI：昇腾</li><li>　服务器&amp;部件：华为、神州数码、清华同方、 Extreme 信息（截图模糊）</li><li>　PC：华为；存储：华为、爱数、鼎平科技（截图模糊）</li><li>华为鲲鹏计算生态（基础软件）：</li><li>　中间件：东方通、金蝶、中创、宝兰德</li><li>　数据库：GaussDB、武汉达梦（中国软件）、南大通用、人大金仓（太极）、神舟通用</li><li>　操作系统：中标麒麟、银河麒麟、深度、普华、华为鸿蒙 OS</li><li class="hi">应用&amp;集成（右侧）：</li><li>　办公软件：金山办公、永中、中标软件、瀚高、点量科技</li><li>　行业软件：ERP：用友、金蝶；OA：泛微、致远；银行：长亮科技、神州信息；电信：东方国信、亚信；政务：南威、太极、北明软件；电力：国电南瑞、东土科技</li><li>　集成：太极、东华、华宇、华东电脑、中国软件、中软国际、中国长城</li><li class="hi">信息安全厂商提供保护（底部）：天融信、中学信息、北信源、绿盟科技、深信服、启明星辰、卫士通、任子行、安恒信息</li><li class="hi">Application｜应用（软件，红）：支持业务——免费支持主流应用和开发迁移</li><li class="hi">AI framework｜AI框架（软件，红）</li><li class="hi">Middleware｜中间件（软件，红）</li><li class="hi">Database｜数据库（软件，红）：投资发展核心能力，探索生态建设，全力支持伙伴发展；开源数据库 GaussDB OLTP 数据库、开源操作系统</li><li class="hi">Operating system｜操作系统（软件，红）：开源操作系统</li><li class="hi">Integrated equipment｜整机（红）：使能伙伴——开放基于鲲鹏+昇腾处理器的主板、SSD/网卡/RAID 等部件，使能合作伙伴发展自有品牌部件、服务器和 PC 等；共同制定开放的 CMP 管理接口标准</li><li class="hi">Components｜部件（红）</li><li class="hi">Mainboard｜主板（蓝，华为）</li><li class="hi">HUAWEI CLOUD｜华为云（蓝，华为）：华为聚焦——Kunpeng+Ascend；华为云</li><li class="hi">Ascend+Kunpeng 处理器（蓝，华为）</li><li>图例：软件（红）/ 华为（蓝）</li><li class="hi">鲲鹏计算生态 → 加速国产替代：</li><li>　硬件：承接鲲鹏硬件及整机生产，对 WinTel 体系进行替代提升市占率</li><li>　软件：与华为鲲鹏硬件进行适配，对原有 WinTel 体系进行替代提升市占率</li><li>　集成：积极融入华为鲲鹏生态，承接鲲鹏生态集成业务，提升市占率</li><li class="hi">鲲鹏计算生态 → 重塑国产 IT 价值体系：</li><li>　硬件：短期重塑硬件价值分配体系，提升鲲鹏硬件厂商利润率</li><li>　软件：重塑软件价值体系，帮助合作伙伴基于鲲鹏云开发新应用替代传统应用，提升产品化率，打破现有格局，推动行业集中</li><li>　集成：积极融入新计算平台，转型为 MSP 厂商，提升市占率与利润率</li><li class="hi">确定性产业机遇：</li><li>　产业升级：IaaS 产业成熟孕育 SaaS 发展优质土壤</li><li>　自上而下：外部政策助力企业级 SaaS</li><li>　自下而上：企业内部内生需求旺盛</li><li class="hi">5~10 年的 IT 黄金赛道：</li><li class="hi">　美国云计算产业成熟度较高 → 结论一：中美企业级 SaaS 市场规模差距较大，但中国企业 SaaS 发展空间巨大</li><li class="hi">　美国企业级 SaaS 已有稳定而成熟的经营模式 → 结论二：平滑周期、优化财务、数据价值变革商业模式，平台化获未来良机</li><li class="hi">传统软件公司突围占优：</li><li>　互联网企业缺乏行业理解</li><li>　初创企业具备发展潜质，但客户积累少且经营困难</li><li>　传统软件公司向云转型积极转型已初见成效</li><li class="hi">存量市场（下游）金融企业 IT 支出：</li><li>　金融企业盈利能力：</li><li>　　宏观经济 ← GDP 增速</li><li>　　市场成交量 ← 难预期，β 属性</li><li>　政策变化 ← 资管新规、IT 纳入考核等</li><li>　金融创新 ← 沪伦通、CDR、科创板、量化交易等</li><li>　产品升级迭代 ← 架构升级、成交量高负载</li><li class="hi">增量市场：</li><li>　国内新成立金融机构</li><li>　合资金融企业 ← 金融业对外开放</li><li class="hi">云转型 → 激活存量客户 + 吸收盗版用户 → 收入/现金流量的提升 → P↑</li><li class="hi">云转型 → 平滑收入波动 + 提高盈利质量 → 盈利能力质的提升 → P↑</li><li>估值公式：P = Σ_{t=1}^{∞} CF_t / (1+r)^t（CF↑ → P↑）</li><li>红字结论：各企业云端转型进入稳定期后，收入重回增长通道，同时费用率呈下降趋势，盈利能力稳定提升。</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 23 条</span></h2><ol class="lst"><li>Wind（S1 行情、S5 服务器指数、S12 估值、S19 财务、S20 AWS/阿里云收入、S21 相关性）</li><li>IDC（S3 服务器、S4 全球服务器市场）</li><li>Cisco（S3 全球数据流量）</li><li>工信部（S3 移动流量、S14 软件行业规模）</li><li>赛迪顾问（S9 信息安全分类市场、S10 物联网/工业互联网安全、S14 自给率）</li><li>易观国际（S7 车联网规模与智能网联车销量）</li><li>Gartner（S20 全球公有云市场）</li><li>信通院（S20 我国公有云市场）</li><li>华为官网（S16、S17）、华为《5G时代十大应用场景白皮书》（S6）</li><li>各大公司官网（S2）、公司财报（S4）、安恒信息招股说明书（S10）</li><li>行情类：计算机指数涨跌幅、沪深 300 涨跌幅、超额收益（S1）</li><li>流量/硬件类：全球服务器出货量增长率、全球数据流量增长率、全球 IDC 市场规模同比（S3）；Intel 数据中心业务营收（亿美元）、Aspeed 营收（亿美元）、全球服务器市场规模（亿美元）（S4）</li><li>景气/渗透类：软件行业规模（百亿元）、国产软硬件自给率（国内外产品份额 %）（S14）；物联网/工业互联网安全市场规模（亿元）及增长率（S10）</li><li>估值/财务类：PE 估值中枢（S12）、收入变动（转型元年=100% 标准化）、销售费用率（S19）</li><li>相关性类：非银 IT/银行 IT 企业收入同比增速 vs GDP 同比增速（右轴）（S21）</li><li>DCF 估值：P = Σ CF_t/(1+r)^t，用于说明云转型对现金流与估值的推升（S19）</li><li>上游验证法：用 Intel（X86 份额 90% 以上）与 Aspeed（BMC 市占率超 60%）季度营收交叉验证服务器行业景气，Aspeed 领先约一个季度（S4）</li><li>对标推演法：以医疗 IT 的&quot;政策—订单—业绩&quot;节奏对标信息安全（S11）；以美国 SaaS 发展阶段对标中国（S20）</li><li>历史估值中枢对比：以估值中枢虚线判断信息安全相对医疗 IT 的位置（S12）</li><li>标准化对比：以企业全面云转型年份为 T（前后顺序递延）对收入做标准化，对比 Aspen/Cadence/Adobe/Autodesk（S19）</li><li>超额收益 = 计算机行业涨跌幅 − 沪深 300 涨跌幅（S1）</li><li>图注：&quot;以企业全面云转型年份为 T，前后顺序递延。其中，Aspen T=2009 年，Cadence T=2007 年，Adobe T=2012 年，Autodesk T=2016 年。&quot;（S19）</li><li>单位标注：S1 超额收益单位为 %；S4 营收单位为亿美元；S14 软件行业规模单位为百亿元；S10 市场规模单位为亿元。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>把握&quot;云—管—端&quot;技术周期：云计算进入商业化推广阶段，AIoT 大时代为长期方向（S2）。</li><li>坚定&quot;云计算：5-10 年黄金赛道&quot;主线：中美企业级 SaaS 规模差距大、中国企业 SaaS 发展空间巨大（S20、S24）。</li><li>国产替代为政策强周期、历史性机遇，2020 年或为推广元年；生态构建是关键（S13–S17）。</li><li>从 IT 到 DT：数据是核心生产要素，流量增长驱动服务器/IDC 景气（S3）。</li><li>信息安全受等保 2.0 与 5G 新场景驱动，对标医疗 IT 行情才刚刚开始（S8–S12）。</li><li>金融 IT 受金融创新带动增量 IT 建设，推动行业拐点向上（S21、S22）。</li><li>转云是软件公司突围占优路径：平滑周期、优化财务、平台化（S18、S19、S24）。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>服务器：用&quot;三驱并行&quot;（云计算、AI 算力、5G）判断资本开支上行，2019 年下滑期后布局新一轮高速增长（S5）。</li><li>信息安全：按&quot;政策驱动→订单兑现→业绩兑现&quot;节奏，2020 年业绩弹性兑现；关注态势感知平台、等保 2.0 新增安全管理中心（S9、S11）。</li><li>国产替代：沿鲲鹏生态链（芯片/整机/部件→中间件/数据库/操作系统→应用/集成→信息安全）寻找受益环节（S15–S17）。</li><li>SaaS：沿&quot;自上而下政策+自下而上内生需求&quot;双线，跟踪 IaaS 成熟度孕育 SaaS 的土壤（S24）。</li><li>5G 应用：优先智能驾驶（5G 最大应用之一）、车联网前装（S6、S7），其次 5G 驱动的物联网与工控安全（S8）。</li><li>金融 IT：区分存量市场（盈利能力/政策/创新/产品升级）与增量市场（新设机构/合资机构）两条线索（S22）。</li><li>中美对标：以美国 SaaS 发展阶段定位中国所处位置（落后约 5~7 年），判断成长空间（S20）。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>跟踪 Aspeed 营收——较全球服务器市场表现领先约一个季度，作为服务器景气的领先信号（S4）。</li><li>跟踪 Intel 季度营收与全球服务器市场的一致性，验证行业景气（S4）。</li><li>跟踪 FANG（FAANG）与 BAT 资本开支同比增速：2018Q4 下滑进入调整，2019Q3 上游去库存接近尾声、需求复苏（S5）。</li><li>跟踪季度预算节奏信号：Q1 定预算、Q2 预算批复、Q3 找发包商、Q4 完成招标（S11）。</li><li>观察政策催化：等保 2.0 征求意见稿（2018H2）→等保 2.0（2019H1）→工信部《加强工业互联网安全工作的指导意见》（S10、S11）。</li><li>用估值中枢虚线判断位置：信息安全相对医疗 IT 估值仍处低位 → &quot;行情才刚刚开始&quot;（S12）。</li><li>财务信号：转云后收入重回增长通道、销售费用率下降、盈利能力提升，关注收入标准化曲线上拐（S19）。</li><li>周期属性信号：当非银 IT 收入增速与 GDP 增速背离（如 2014H2-2015H1、2017H2-2018H1）时，提示&quot;逆周期&quot;因素（政策/创新）作用（S21）。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>计算机行业历年超额收益：2007 年 75.53%、2009 年 31.17%、2010 年 42.00%、2013 年 83.37%、2015 年 120.39%、2019 年 46.19%（超额收益 27.66%）；2016 年 −24.84%、2017 年 −40.58% 为低谷。（S1）</li><li>计算机指数历年涨跌幅：2007 年 237.07%、2015 年 125.97%、2009 年 127.88%；沪深 300 同期 2015 年仅 5.98%。（S1）</li><li>&quot;云&quot;概念导入期 2013~2015 年，2017 年起进入业绩兑现期；&quot;管&quot;补齐后 AIoT 大时代或将开启。（S2）</li><li>自 2015 年起我国移动流量已连续四年实现翻倍增长。（S3）</li><li>Intel 在 X86 服务器市场份额维持 90% 以上，Aspeed BMC 芯片市占率超过 60%，营收领先全球服务器市场约一个季度。（S4）</li><li>2019 年短暂下滑期后，服务器市场将迎来新一轮高速增长期。（S5）</li><li>5G 超低时延（小于 10 毫秒）保障远控驾驶实时控制；E2E 时延 10ms 以内、时速 90 公里下刹车距离不超过 25 厘米。（S6）</li><li>预计 2022 年全球车联网市场规模 1629 亿美元，中国 530 亿美元；全球智能网联汽车销量 7838 万辆，约占整体汽车销量的 69%。（S7）</li><li>中国物联网安全市场规模：2016 年 49.8 亿元 → 2021E 301.4 亿元；工业互联网安全：2016 年 56.5 亿元 → 2021E 226 亿元。（S10）</li><li>基于业绩视角，2020 年将成为信息安全业绩弹性兑现之年；基于估值视角行情才刚刚开始。（S11、S12）</li><li>2018 年我国软件行业实现营收 63061 亿元（同比 +14.2%），利润 8079 亿元（同比 +9.7%）；国产自给率：操作系统 3%、数据库 5%、服务器 13%、网络设备 62%（国内份额）。（S14）</li><li>中国整体 SaaS 发展进程落后美国 5~7 年左右；云计算是 5-10 年黄金赛道。（S20、S24）</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>赛道优先于择时：云计算作为 5-10 年确定性黄金赛道，值得长期配置；企业级 SaaS 空间是核心矛盾（S20、S24）。</li><li>双击思维：政策（自上而下）与内生需求（自下而上）共振的方向优先（S24）。</li><li>领先指标+财务验证：用上游营收（Aspeed 领先一季度）、资本开支、转云后收入/费用率变化验证拐点，而非单纯追涨（S4、S5、S19）。</li><li>节奏化布局：按&quot;政策→订单→业绩&quot;三段论把握信息安全 2020 年业绩兑现窗口，用对标医疗 IT 的估值差定位（S11、S12）。</li><li>价值重估视角：鲲鹏入局不仅替代更在重构 IT 价值分配体系，硬件利润率、软件产品化率、集成商 MSP 转型带来重估（S17）。</li><li>周期属性区分：银行 IT 受外包/经济周期影响小、非银 IT 顺周期但有&quot;逆周期&quot;窗口，配置上做区分（S21）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;云—管—端架构中，&#x27;云&#x27;主题联动与概念导入期为 2013~2015 年，自 2017 年起逐步迈入业绩兑现期……在&#x27;管&#x27;补全最后一块拼图后，AIoT 大时代或将正式开启。&quot;（S2）</div><div class="q">&quot;复盘 4G 时代，C 端应用的爆发带来数据量的高速增长……自 2015 年起我国移动流量已连续四年实现翻倍增长。&quot;（S3）</div><div class="q">&quot;构建生态是关键，华为入局加速国产替代进程。&quot;（S15 标题）</div><div class="q">&quot;鲲鹏不只是替代更是重构 IT 生态……华为或将改变国产 IT 长期低附加值与高定制化的现状，重塑整个国产 IT 的价值分配体系。&quot;（S17）</div><div class="q">&quot;各企业云端转型进入稳定期后，收入重回增长通道，同时费用率呈下降趋势，盈利能力稳定提升。&quot;（S19）</div><div class="q">&quot;从中美 SaaS 产业的发展阶段来看，中国整体发展进程落后美国 5~7 年左右。&quot;（S20）</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 25 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">页</td><td>图表</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S1</td><td>计算机指数历史涨幅（2007-2019）＋历年涨跌幅与超额收益表</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S2</td><td>BATH 布局时间轴（2002-2018）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S3</td><td>全球数据流量与服务器销量、IDC 市场规模趋势（2012-2019E）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S4</td><td>Intel / Aspeed 营收与全球服务器市场对比（2014Q1-2019Q1）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S5</td><td>服务器指数长周期图</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S6</td><td>表 3：5G 低时延解决自动驾驶安全问题</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S7</td><td>全球及中国车联网规模、前装智能网联车销量（2017-2022E）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S8</td><td>表：5G 领域与安全要求</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S9</td><td>2017 年中国信息安全分类产品市场规模（饼图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S10</td><td>中国物联网安全、工业互联网安全市场规模及增速（2016-2021E）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S11</td><td>对标医疗 IT：政策—订单—业绩节奏图</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S12</td><td>医疗 IT vs 信息安全估值走势（含中枢虚线）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S13</td><td>PART 02 章节页</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S14</td><td>中国软件行业市场规模（2011-2018）＋国产软硬件自给率</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S15</td><td>传统 IT 厂商 vs 华为鲲鹏生态全景图</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S16</td><td>鲲鹏计算产业栈（应用→处理器 9 层）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S17</td><td>鲲鹏对国产 IT 生态的影响（思维导图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S18</td><td>传统软件模式 vs 云计算模式对比表</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S19</td><td>财务优化传导图＋三家公司云转型曲线</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S20</td><td>中美 SaaS 阶段时间轴＋IaaS 龙头收入增速＋公有云市场（中美）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S21</td><td>非银 IT/银行 IT 收入增速与 GDP 相关性（2012H1-2018H1）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S22</td><td>金融 IT 成长性五因素框架图</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S23</td><td>鲲鹏对国产 IT 生态的影响（与 S17 同图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">S24</td><td>云计算 5-10 年黄金赛道逻辑树</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

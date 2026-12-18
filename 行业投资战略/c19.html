@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券汽车行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b4555c">NO.19</div><h1>长江证券汽车行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b4555c">汽车</span></div><div class="sc-thesis">长江证券汽车行业研究框架——以&quot;整车+零部件&quot;两大板块为骨架，沿&quot;总量（补库+出口）与结构（电动化、智能化、科技化）&quot;两条主线，用销量双口径、领先指标、车型周期、供应链对标与三化筛选矩阵，捕捉大变革时代的投资机会。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>销量双口径理论：汽车销量包括批发销量和零售销量两个口径——批发销量是车企卖给经销商的数量，直接与车企业绩相关；零售销量是经销商卖给消费者的数量，行业内多以上牌量（交强险口径）表征，零售销量的好坏决定未来批发销量的水平。</li><li>领先指标理论：M2增速和PMI指数领先汽车销量（一处表述为&quot;领先汽车销量一个月左右&quot;，另一处为&quot;领先汽车销量1-3个月左右&quot;）。汽车仍处消费普及期，需求未饱和、供给弹性较大、价格对需求弹性小，货币扩张通过提升购买能力转换为销量增加而非价格上涨；PMI反映采购经理人对未来经济的预期，领先宏观经济指标和汽车销量。</li><li>传统框架——行业拐点+新车周期（海外成熟市场）：销量低增速、高波动背景下，成长导向的投资框架或面临调整；投资机会在于寻找行业与企业&quot;双重拐点&quot;——当行业增速摆脱下行周期转向向上反弹、叠加企业绩效大幅改善时，车企往往带来可观收益（复盘美股福特三个行业拐点均实现利润大幅提升、股价显著受益）。</li><li>公司beta——车型周期质量四维评价：车型生命周期分导入爬坡期、成熟期、衰退期三阶段；车型周期是企业综合实力的反映，实力较强的车企其车型生命周期具备四个特征：爬坡时间短、销量在竞品车型中高、成熟期持续时间长、换代及时（对应&quot;销量爬坡快/竞品中销量高/成熟期长/换代及时&quot;四象限，中心为&quot;综合实力&quot;）。</li><li>智能电动颠覆竞争要素：电动化实现核心技术赛道切换、降低技术难度——传统整车厂在&quot;三大件&quot;（发动机、变速箱、底盘）精尖领域经验技术成熟、差距短期难完全追赶，电动车普及通过改变车型构件方式变换技术赛道，为自主品牌提供超车机会；自主新能源车型动力表现上甚至超过合资产品。</li><li>智能化成为下一战场，全栈自研把握机遇：智能驾驶全栈自研，闭环数据将形成新的壁垒——英伟达开放式架构使车企获得行车底层数据并利用真实数据改进自动驾驶模型，形成数据闭环训练模式、获得正向反馈。</li><li>智能车供应链对标智能手机供应链：国内汽车供应链企业与国外企业规模差距巨大，未来有望形成更优于手机供应链的格局；智能手机领域外企巨头集中于高价值核心芯片（高通、联发科）与高端屏幕（三星），国内企业依靠中低端屏幕、模组、结构件做出可比规模；汽车零部件领域国内企业凭三电技术储备与高效响应能力、适应性获得价值量分散的更大市场，有望涌现一批世界一流企业。</li><li>三化增量理论：电动化（动力总成改变创造电池、电机电控，续航提升要求轻量化、热管理配套）、智能化（感知—决策—执行闭环，带动传感器、控制计算平台、底盘电子渗透率提升）、科技化（智能座舱、多功能座椅、智能车灯、空气悬架等差异化科技配置率提升）使智能电动汽车内部零部件发生巨大变化，带动增量市场。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 49 节点</span></h2><ol class="lst chain"><li>总纲：长江证券汽车行业研究框架（SAC 证券培训）</li><li class="hi">　01 汽车行业上下游产业链简要梳理</li><li>　　汽车零部件子行业简介</li><li>　　　产业组织形式：分级供应商模式（金字塔结构）</li><li>　　　　顶层【整车企业】</li><li class="hi">　　　　中层 一级供应商（OEM）：提供发动机、变速箱等模块化产品或整车关键零部件，可能是整车厂子公司或参股公司</li><li>　　　　底层 二、三级供应商：为一级供应商提供组件或其他较小零部件</li><li>　　　　主要零部件示意：发动机、变速箱、座椅、车灯（汽车产品由上万个零部件组成）</li><li>　　汽车行业核心数据跟踪之销量【关键节点：双口径】</li><li>　　　传导关系：车企生产→整车卖给经销商→经销商卖给消费者→经销商向车企提车</li><li>　　　批发销量（车企→经销商，直接关联车企业绩）</li><li>　　　零售销量（经销商→消费者，多用上牌量/交强险口径）</li><li>　　汽车行业的领先指标【关键节点：M2、PMI】</li><li>　　　M2增速（提升购买能力→销量增加）</li><li>　　　PMI指数（反映采购经理人预期，领先宏观指标与汽车销量）</li><li class="hi">　02 整车板块分析框架：大变革时代的投资框架变迁</li><li>　　传统汽车投资框架（海外成熟市场：行业拐点+新车周期）</li><li>　　　美国乘用车销量自1980s起处于波动状态（1925-1980由300万辆增至1100万辆，复合增速约2.4%；1980年起在1000-1800万辆大幅波动）</li><li>　　　美国汽车销量波动与GDP增速密切相关（GDP快增年份购车意愿强、销量增速高；GDP慢增/负增年份销量低位或负增）</li><li>　　　低增速、高波动下的投资机会：寻找行业与企业双重拐点【关键节点】</li><li>　　　复盘美股福特：三个重要行业拐点下利润大幅提升、股价显著受益（行业拐点与公司拐点向上时具有显著超额收益）</li><li>　　公司beta：如何评价车型周期质量【关键节点：四维度】</li><li>　　　车型生命周期三阶段：导入爬坡期→成熟期→衰退期</li><li>　　　车型生命周期理想特征（四象限）：销量爬坡快 / 竞品中销量高 / 成熟期长 / 换代及时；中心=综合实力</li><li>　　智能电动颠覆竞争要素</li><li>　　　电动化：核心技术赛道切换（发动机/变速箱/底盘自研→电池/电机/电控），自主品牌弯道超车</li><li>　　　动力性能自主已无劣势：比亚迪汉、极氪001 vs 保时捷Taycan、model3、小鹏P7、id4</li><li>　　智能化成为下一战场，自主自研把握机遇【关键节点：数据闭环】</li><li>　　　封闭模式（Mobileye）：软硬件一体化打包出售、软件无法更改</li><li>　　　开放模式（NVIDIA）：硬件算力开放工具、车企自行开发算法</li><li>　　　自动驾驶数据闭环训练模型：采集→标注→训练→仿真→验证→迭代（循环）</li><li>　　　特斯拉Autopilot累积里程达到数十亿公里；小鹏自动驾驶（NGP）功能累计行车里程快速增长</li><li class="hi">　03 零部件板块分析框架：为差异化时代赋能，国产零部件获新机</li><li>　　智能车供应链有望对标智能手机供应链【关键节点：国产替代】</li><li>　　　智能手机供应链：海外（高通、联发科、三星）+ 国内（中低端屏幕、模组、结构件）</li><li>　　　汽车供应链：海外巨头技术领先、配套头部整车企业；国内三电储备+高效响应</li><li>　　电动化、智能化、科技化有望带动显著增量</li><li>　　　智能电动汽车重点零部件分解：动力总成（三合一电驱、变速箱、电机控制器、多合一电驱）、热管理系统、传感器、线控底盘轻量化、域控制器、汽车总线（空气悬架、CDC）、底盘电子（线控油门、EPS、IBS）、车载计算平台（车载计算芯片、存储、MCU、SoC）、VCU整车控制器、智能座舱（HUD、车内氛围灯、中控屏、仪表、流媒体）、智能车灯（贯穿式尾灯、矩阵式大灯、外部迎宾灯）、车镜（流媒体后视镜、电子后视镜）、电池高压（电池、电芯壳、高压连接器、高压线束）等（部分标签截图模糊）</li><li class="hi">　　投资价值筛选矩阵【关键节点：四维评估】</li><li>　　　主线：电动化 / 智能化 / 科技化</li><li>　　　评估维度：单车价值 × 渗透率 × 国产化率 × 国内企业竞争力</li><li class="hi">　04 行业展望：总量具备补库需求，新能源渗透再提升</li><li>　　总量：补库+出口将成为今年增长核心动力</li><li>　　　库存：供给受限导致行业库存处于低位（2021年库存累计减少约53万辆；截至2022年1月库存系数1.46）</li><li>　　　内需：高端消费持续领先，中低端需求有待发力（M2、PMI领先销量；2021年M2、PMI下行带来销量增速压力）</li><li>　　　缺芯影响：批发端2021年批发总销量2145万辆（同比+6.5%），缺芯高峰8月销量仅155万辆、9月环比+12.8%；零售端8/9月同比-8.1%/-13.4%</li><li>　　电动：总量井喷，区域下探+插混崛起是亮点【关键节点】</li><li>　　　限购城市新能源渗透率仍大幅领先（2021年限购城市/其他一二线/其他三四线分别21.5%/9.7%/9.3%）</li><li>　　　预计2022年新能源汽车销量有望达到510万辆左右水平（2021年332万辆，同比增长53%）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 25 条</span></h2><ol class="lst"><li>数据源</li><li>　中汽协：汽车批发销量、新能源汽车批发销量、乘用车销量</li><li>　中国汽车流通协会：经销商库存、上牌量、终端折扣率</li><li>　Wind：宏观数据（M2、PMI）、美股与福特复盘数据、销量增速</li><li>　其他：IHS、Tech Insights、ZDC、InsideEVs、IT之家、小鹏汽车（自动驾驶里程）、&quot;中国汽车&quot;</li><li>指标</li><li>　销量类：批发销量、零售销量、上牌量（交强险口径）、销量同比/YoY</li><li>　宏观领先类：M2同比增速、PMI指数</li><li>　库存类：经销商渠道库存变化（辆）、经销商库存系数</li><li>　价格/需求类：终端折扣率</li><li>　产品力类：百公里加速时间（s）、续航（km）、定价</li><li>　选股类：单车价值、渗透率、国产化率、国内企业竞争力</li><li>　智能化类：Autopilot累积里程（亿公里）、NGP累计行车里程（万公里）</li><li>模型/验证方法</li><li>　产业链传导验证：车企→经销商→消费者→经销商提车，用批发/零售双口径交叉验证需求</li><li>　领先指标验证：M2、PMI与汽车销量增速时间序列对照（M2同比增速与汽车销量增速比较、PMI指数与汽车销量增速比较）</li><li>　海外成熟市场复盘验证：美国乘用车销量与GDP增速同步性；美股福特在行业拐点+公司拐点下的超额收益</li><li>　车型周期验证：以车型生命周期三阶段和理想特征四维度评价公司beta</li><li>　供应链对标验证：汽车供应链对标智能手机供应链（国内外企业2020年收入对比）</li><li>　数据闭环验证：自动驾驶数据闭环训练模型、特斯拉/小鹏累计里程</li><li>口径说明</li><li>　批发 vs 零售：批发=车企卖给经销商（直接关联企业业绩）；零售=经销商卖给消费者（多用上牌量/交强险口径，决定未来批发）</li><li>　领先期：M2增速和PMI指数&quot;领先汽车销量一个月左右&quot;（第8张页）；另一页表述&quot;领先汽车销量1-3个月左右&quot;（第17张页，内需部分）——两处口径并存，按原文保留</li><li>　库存系数：截至2022年1月为1.46，明显低于过去同期正常水平</li><li>　上牌总销量：2021年全年2038万辆，同比增长6.9%</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>把握电动化&quot;核心技术赛道切换&quot;大方向——从传统&quot;三大件&quot;（发动机、变速箱、底盘）转向电池、电机、电控，降低技术难度，为自主品牌提供弯道超车机会。</li><li>将智能化定位为&quot;下一战场&quot;，坚持全栈自研，以闭环数据构建新壁垒（对标英伟达开放式架构的数据闭环训练模式）。</li><li>沿智能车供应链对标智能手机供应链的国产替代路径布局，国内企业凭三电技术储备与高效响应能力有望涌现世界一流企业。</li><li>以&quot;电动化、智能化、科技化&quot;三条主线为配置总纲，综合单车价值、渗透率、国产化率、国内企业竞争力筛选投资环节。</li><li>总量层面以&quot;补库+出口&quot;作为增长核心动力，把握低库存下的补库需求。</li><li>借鉴海外成熟市场经验，在低增速、高波动背景下从&quot;成长导向&quot;转向&quot;行业拐点+企业拐点&quot;双重拐点框架。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>跟踪批发/零售双口径销量，以零售（上牌量/交强险口径）判断未来批发销量走势与需求强弱。</li><li>用M2增速、PMI作为领先指标（领先销量约1个月或1-3个月）判断需求节奏；M2/PMI下行时警惕销量增速压力。</li><li>以四维度评价车型周期质量：爬坡时间短、销量在竞品车型中高、成熟期持续时间长、换代及时。</li><li>跟踪库存周期：经销商库存累计变化（2021年减少约53万辆）与库存系数（2022年1月1.46）判断补库需求。</li><li>关注区域结构差异：限购城市新能源渗透率领先（2021年21.5%），把握区域下探与插混崛起的结构性机会。</li><li>以四维矩阵（单车价值/渗透率/国产化率/国内企业竞争力）横向比较各环节：热管理、轻量化、电驱、电机电控、传感器、底盘电子、域控制器、HUD灯控、空气悬架、天幕玻璃、多功能座椅等。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (6)</h3><ol><li>买入信号：当行业增速摆脱下行周期转向向上反弹、叠加企业绩效大幅改善时布局整车股（美股福特复盘：行业拐点+公司拐点向上时具有显著超额收益）。</li><li>壁垒信号：关注具备全栈自研能力与数据积累优势的车企（特斯拉Autopilot累积里程达到数十亿公里；小鹏NGP里程快速增长），数据闭环构成后来者难以逾越的壁垒。</li><li>渗透率拐点信号：优先低渗透率+国产化率提升+竞争力增强的环节（传感器、底盘电子、域控制器、HUD灯控渗透率↗）。</li><li>缺芯缓解信号：批发销量环比改善（2021年9月环比+12.8%）、终端折扣由回收转向收敛时，关注被压制需求释放。</li><li>新能源放量信号：以2022年新能源乘用车批发510万辆、同比+53%为年度目标锚，结合渗透率曲线（2025E延续上行）确认景气趋势。</li><li>competitor 对比信号：以动力性能（百公里加速、续航）与定价横向对比自主与合资/豪华车型（比亚迪汉、极氪001 vs 保时捷Taycan、model3、小鹏P7、id4），验证&quot;动力性能自主已无劣势&quot;。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>2021年批发总销量为2145万辆，同比增长6.5%；2021年全年上牌总销量为2038万辆，同比增长6.9%。</li><li>缺芯影响贯穿2021年全年，缺芯高峰出现于8月，批发销量仅有155万辆，后续逐步缓解，9月销量环比增长12.8%；零售端8/9月同比增速分别为-8.1%/-13.4%。</li><li>2021年供给受限、终端库存下降较多，经销商库存累计减少约53万辆（与往年库存总量略有增长的正常情况形成鲜明对比）；截至2022年1月经销商库存系数为1.46，明显低于过去同期正常水平。</li><li>预计2022年新能源汽车销量有望达到510万辆左右水平：2021年新能源乘用车批发销量为332万辆，2022年达到510万辆，同比增长53%；私人消费、网约车新能源化加速、各地出租车逐步电动化共同助力运营销量恢复。</li><li>从C端消费看，限购城市/其他一二线/其他三四线城市在2021年新能源渗透率分别为21.5%/9.7%/9.3%，限购城市新能源接纳度仍然领先。</li><li>M2增速和PMI指数领先汽车销量——&quot;领先一个月左右&quot;（领先指标页）/ &quot;1-3个月左右&quot;（内需页）；2021年M2、PMI各自均有所下行，使得汽车销量增速也出现下行压力。</li><li>美国乘用车销量1925-1980年由300万辆增长至1100万辆，复合增速约2.4%；1980年起增长基本停滞，处于1000-1800万辆之间大幅波动状态，销量增速与GDP增速基本同步。</li><li>自主新能源车型动力表现上甚至超过合资产品：自主品牌比亚迪汉、极氪001以30万左右定价可达到百万级别保时捷同样动力表现，与同价位一的ID系列对比全面胜出。</li><li>特斯拉Autopilot累积里程：2018年4月0.78、2018年5月1.61、2018年10月2.57、2018年11月16.00、2020年2月48.23（亿公里）；小鹏自动驾驶（NGP）累计行车里程：2021年2月20日107.4、2021年5月31日502.0、2021年10月8日1286.2（万公里）。</li><li>实力较强的车企车型生命周期具备四个特征：1）爬坡时间短；2）销量在竞品车型中高；3）成熟期持续时间长；4）换代及时。</li><li>车型生命周期分三个阶段：导入爬坡期、成熟期、衰退期；销量是车企的核心指标。</li><li>三化主线筛选：电动化环节（热管理、轻量化、电驱、电机电控）单车价值高/极高、国产化率较高、国内企业竞争力较强；智能化环节（传感器、底盘电子、域控制器、HUD灯控）渗透率↗、国产化率偏低。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>大变革时代的赛道切换哲学：电动化通过改变车型构件方式实现核心技术赛道切换，把传统整车厂在&quot;三大件&quot;上日积月累的技术壁垒转化为&quot;电池、电机、电控&quot;新赛道，降低技术难度，为自主品牌提供弯道超车机会；动力性能上自主已无劣势（比亚迪汉、极氪001对比保时捷Taycan、model3、小鹏P7、id4）。</li><li>壁垒再定义：智能化成为下一战场，智能驾驶全栈自研+闭环数据形成新壁垒；开放架构下先行者的数据积累优势（特斯拉Autopilot、小鹏NGP）难以被后来者逾越。</li><li>国产替代空间：汽车供应链有望对标甚至优于手机供应链格局，国内企业在三电技术储备、高效响应与适应性上具备优势，价值量分散的更大市场有望孕育世界一流企业。</li><li>配置含义：以&quot;电动化、智能化、科技化&quot;为主线，综合单车价值、渗透率、国产化率、国内企业竞争力四个维度筛选环节；总量端把握&quot;补库+出口&quot;核心动力与低库存（库存系数1.46）下的补库需求，结构端把握新能源渗透率提升（2022年510万辆、同比+53%）与区域下探（限购城市21.5%）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;批发销量是车企卖给经销商的数量，因而直接与车企业绩相关；零售销量是经销商卖给消费者的数量，行业内多以上牌量（交强险口径）表征，零售销量的好坏将决定未来批发销量的水平。&quot;</div><div class="q">&quot;销量低增速、高波动背景下，成长导向的投资框架或面临调整……寻找行业与企业双重拐点。&quot;</div><div class="q">&quot;实力较强的车企的车型生命周期将具备四个特征：1）爬坡时间短；2）销量在竞品车型中高；3）成熟期持续时间长；4）换代及时。&quot;</div><div class="q">&quot;电动化：实现核心技术赛道切换，降低技术难度……从而为自主品牌提供超车机会。&quot;</div><div class="q">&quot;智能驾驶全栈自研，闭环数据将形成新的壁垒。&quot;</div><div class="q">&quot;电动化、智能化、科技化为主线，综合单车价值、渗透率以及国产化率和国内企业竞争力，以下环节具备较好的投资价值。&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 21 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">序</td><td>抽样文件（截屏2026-12-…）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">1</td><td>11.25.23</td></tr><tr><td style="font-family:var(--mono);font-size:11px">2</td><td>11.25.39</td></tr><tr><td style="font-family:var(--mono);font-size:11px">3</td><td>14.15.34</td></tr><tr><td style="font-family:var(--mono);font-size:11px">4</td><td>22.45.22</td></tr><tr><td style="font-family:var(--mono);font-size:11px">5</td><td>22.51.02</td></tr><tr><td style="font-family:var(--mono);font-size:11px">6</td><td>22.53.22</td></tr><tr><td style="font-family:var(--mono);font-size:11px">7</td><td>22.55.11</td></tr><tr><td style="font-family:var(--mono);font-size:11px">8</td><td>22.58.49</td></tr><tr><td style="font-family:var(--mono);font-size:11px">9</td><td>23.01.31</td></tr><tr><td style="font-family:var(--mono);font-size:11px">10</td><td>23.03.30</td></tr><tr><td style="font-family:var(--mono);font-size:11px">11</td><td>23.08.09</td></tr><tr><td style="font-family:var(--mono);font-size:11px">12</td><td>23.10.42</td></tr><tr><td style="font-family:var(--mono);font-size:11px">13</td><td>23.14.51</td></tr><tr><td style="font-family:var(--mono);font-size:11px">14</td><td>23.19.25</td></tr><tr><td style="font-family:var(--mono);font-size:11px">15</td><td>23.23.58</td></tr><tr><td style="font-family:var(--mono);font-size:11px">16</td><td>09.18.14（抽样序16为 12-12 09.18.14）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">17</td><td>09.21.14</td></tr><tr><td style="font-family:var(--mono);font-size:11px">18</td><td>09.24.40</td></tr><tr><td style="font-family:var(--mono);font-size:11px">19</td><td>09.26.19</td></tr><tr><td style="font-family:var(--mono);font-size:11px">20</td><td>09.29.19</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

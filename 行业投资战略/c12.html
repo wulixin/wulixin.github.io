@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>申万国银行业比较研究方法</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#4a7fa5">NO.12</div><h1>申万国银行业比较研究方法</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#4a7fa5">金融</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">申万宏源研究（资料来源多处标注&quot;申万宏源研究&quot;&quot;申万研究&quot;）。</span></div><div class="sc-thesis">以&quot;行业景气前瞻分析&quot;为核心基础、以&quot;景气+估值&quot;综合打分，在A股这一&quot;符合一定规律的股票市场&quot;中，通过&quot;驱动力+信号验证&quot;机制与中观数据库把握行业超额收益机会的上游方法论体系。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>A股市场是个符合一定规律的股票市场（理论前提第一条）。</li><li>股票涨跌（超额收益）是有原因的，不是随机游走型的；根据对历史规制规律的探索，股票涨跌（超额收益）是可以预测的。</li><li>行业比较的理论基础：以行业景气的前瞻分析为核心基础，市场估值体系规律作用下的行业轮换。</li><li>行业景气变化的实质是行业公司的盈利能力变化——判断景气即判断盈利能力变化。</li><li>关键假设表是各行业研究的统一前提假设，须立足行业传导关系；确定宏观假设前提是景气判断第一步。</li><li>&quot;驱动力+信号验证&quot;机制（凌鹏和黄鑫冬，2009年系统提出）：完善了各行业的景气指标及相互传导，可以通过高频数据跟踪和验证。</li><li>新兴行业股价 Y=F(α,β,ε)（林丽梅、王佳音2014年系统提出）：α长期景气度决定长期超额收益率、β生命周期决定股价的斜率、ε短期市场特征决定短期波动方向。</li><li>分类估值原则：不同性质行业估值侧重角度不一样，不同性质行业进行机械估值对比没有意义。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 50 节点</span></h2><ol class="lst chain"><li>行业比较定位与基础体系</li><li>　前言：行业比较分析有助于把握行业的超额收益机会（page 3：2004-2014行业涨跌幅表现）</li><li>　理论前提（三条，见 Core theories 1-3）</li><li>景气之一：行业景气趋势判断主要方法（page 10）</li><li>　实质：行业公司的盈利能力变化</li><li>　确定宏观假设前提：关键假设表（统一前提假设；立足行业传导关系）</li><li>　确定影响大多数行业景气变化的核心因素</li><li>　　未来1-2年经济发展的核心驱动因素：投资拉动？出口导向？消费拉动？商品牛市？基础设施瓶颈？</li><li>　确定各行业景气变化趋势</li><li>　　简单定性判断：经济核心驱动因素的关系</li><li>　　数量模型：关键假设参数推导行业需求（行业模型）</li><li>　　注意行业政策和行业自身演化阶段</li><li>&quot;驱动力+信号验证&quot;机制（page 4）</li><li>　产业链传导链（箭头：下游需求向左传导、成本向右传导）</li><li>　　下游选股：房地产、乘用车、家电、农林牧渔、必需品消费、出口（外生变量之一：需求如何产生？）</li><li>　　中游择时：化工、钢铁、建材、电力、机械、造纸</li><li>　　上游随势：煤炭、有色、石油（外生变量之二：成本如何确定？）</li><li>　三大补充视角</li><li>　　物流做主题：铁路、公路、机场、港口、航运（物流角度验证经济变化）</li><li>　　TMT靠创新：电子元器件、软件、硬件、通讯、传媒</li><li>　　金融打底仓：银行、保险、证券（流动性角度观察实体虚拟市场价格）</li><li>&quot;驱动力+信号验证&quot;机制之载体：中观数据库（三层，page 6）</li><li>　第一层：下游需求（33个指标）、下游开工（9个指标）</li><li>　第二层：社会库存（3个指标）、中游价格（15个指标）、中游利润（7个指标）、厂商库存（6个指标）、中游产量（14个指标）</li><li>　第三层：上游库存（14个指标）、国内上游价格（4个指标）、航运指数（1个指标）、国际上游价格（10个指标）</li><li>自上而下盈利预测如何做（page 15）</li><li>　申万盈利预测与业绩分析均以重点公司为研究对象，实现宏微观相结合</li><li>　分类预测再合成：上市公司分为金融服务、石油石化、剔除石油石化的制造业和非金融服务业四大类</li><li>　　金融：银行（利润占比47.5%、公司占比0.68%）、保险、证券、多元金融</li><li>　　非金融的服务业：交通运输（3.5%、3.56%）、房地产（2.2%、6.23%）、商业贸易（1.32%、3.92%）、信息服务（0.80%、5.63%）、餐饮旅游（0.17%、1.23%）</li><li>　　石油石化：石油开采（7.1%、0.04%）、石油化工（4.5%、0.68%）</li><li>　　制造业剔除石油石化：石油石化之外的制造业（21.90%、76.57%）</li><li>　　预测方法对应：银行以自上而下为主，其他自下而上；非金融服务业自下而上为主；石油石化以自下而上为主、结合自上而下；制造业（剔除石油石化）自上而下</li><li>估值分析：分类为先、各选指标（page 15后）</li><li>　分类估值原则（不同性质行业侧重角度不同）</li><li>　成长性估值角度：PE、PEG（牛市侧重）</li><li>　资产/价值估值角度：PB、NAV、资产重置价值、每股产能（收入）（熊市侧重）</li><li>　适用类别：稳定增长、一般制造（成长性）；强周期、（金融）服务业（价值/资产）</li><li>&quot;景气+估值&quot;行业比较结果的最终确定（综合打分）</li><li>　对不同行业景气、估值设置权重，综合打分</li><li>　重点考虑：景气指标、估值指标，适当考虑其他因素</li><li>　看好：预期景气向好、估值合理／偏低</li><li>　看淡：景气向坏、估值偏高</li><li>　对于估值达到相对顶部，但景气度仍然向好的行业要多一份警惕，相反亦然</li><li>新兴行业比较（下半部分，page 17 起）</li><li>　驱动要素分解：Y=F(α,β,ε)</li><li>　四种驱动类型：技术驱动、消费升级、商业模式、政府行为</li><li>　生命周期判断：概念期、导入期、成长期、成熟期、衰退期</li><li>　不同周期的市场和股价表现特征（page 32）</li><li>　贡献与不足（page 33-34 附近）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 33 条</span></h2><ol class="lst"><li>数据源/资料来源：申万宏源研究、申万研究；中观数据库；Bloomberg；资源网；Gartner；中汽协；石化协会；Wind（截图未明确出现Wind，仅列实际可见来源）。</li><li>载体：中观数据库——&quot;驱动力+信号验证&quot;机制之载体（page 6）</li><li>　第一层：下游需求、下游开工</li><li>　　下游需求：33个指标</li><li>　　下游开工：9个指标</li><li>　第二层：社会库存、中游价格、中游利润、厂商库存、中游产量</li><li>　　社会库存：3个指标；中游价格：15个指标；中游利润：7个指标；厂商库存：6个指标；中游产量：14个指标</li><li>　第三层：上游库存、国内上游价格、航运指数、国际上游价格</li><li>　　上游库存：14个指标；国内上游价格：4个指标；航运指数：1个指标；国际上游价格：10个指标</li><li>指标（重点跟踪口径）</li><li>　中游价格（判断经济过热的重要依据，page 11）：钢铁（期货价格——螺纹钢期货主力合约价；终端销售价格——上海地区代表品种价格和钢材加权价格；出厂价——宝钢、鞍钢的板材价和沙钢、河北钢铁的螺纹钢价格）；水泥（全国平均价格和华东的水泥价格，有区域之分）；化工（选取聚乙烯、纯碱、氮肥和钾肥、涤纶等五个品种跟踪价格）</li><li>　上游价格（page 14）：布伦特期油价、LME有色期货价、大同煤价（&quot;均领先大同煤价两个月左右&quot;）；CRB工业指数等（图注较模糊，标注&quot;截图模糊&quot;）</li><li>　估值指标：市盈率（PE）、市盈率/增速（PEG）、市净率（PB）、重估资产价值（NAV）、资产重置价值、每股产能（收入）</li><li>模型</li><li>　行业模型：用关键假设参数推导行业需求（数量模型）</li><li>　新兴行业定价模型：Y=F(α,β,ε)</li><li>　生命周期判断模型（渗透率、行业增速、产品品种、盈利能力、竞争者数量、进入壁垒、企业/消费者/政府行为等维度）</li><li>验证</li><li>　高频数据跟踪和验证（&quot;驱动力+信号验证&quot;机制）</li><li>　反证法：从对应的中游产品消耗量来反证房地产和汽车的开工状况（page 9，图中&quot;相关系数：0.61&quot;；图注&quot;涤纶/地产新开工相关度&quot;&quot;汽车产量同比&quot;等小字模糊，标注&quot;截图模糊&quot;）</li><li>　综合看几种产品的产量变化来做大致推断</li><li>口径/分类</li><li>　盈利预测分类（page 15）：上市公司分为金融服务、石油石化、剔除石油石化的制造业和非金融服务业四大类</li><li>　　金融：银行（47.5%、0.68%）、保险、证券、多元金融——银行以自上而下为主，其他自下而上</li><li>　　非金融的服务业：交通运输（3.5%、3.56%）、房地产（2.2%、6.23%）、商业贸易（1.32%、3.92%）、信息服务（0.80%、5.63%）、餐饮旅游（0.17%、1.23%）——自下而上为主</li><li>　　石油石化：石油开采（7.1%、0.04%）、石油化工（4.5%、0.68%）——以自下而上为主，结合自上而下</li><li>　　制造业剔除石油石化：石油石化之外的制造业（21.90%、76.57%）——自上而下</li><li>　估值分类口径：（金融）服务业、稳定增长、强周期、一般制造四大类（page 16 相关表述见&quot;估值分析：分类为先、各选指标&quot;）</li><li>　新兴行业生命周期判断口径（page 23、26、page 30附近）：</li><li>　　消费升级驱动：渗透率（概念期几乎为0／导入期0-5%／成长期迅速提升／成熟期接近海外成熟市场水平或边际提升空间不大／衰退期稳定甚至下滑）；行业增速（成长期30-50%／成熟期平稳增长10-20%）；产品品种（成长期有龙头产品）；盈利能力（成长期提升）；竞争者数量（成长期快速增加）；进入壁垒（导入期先发优势和资金壁垒／成长期规模和品牌壁垒／成熟期成本壁垒）</li><li>　　商业模式驱动：渗透率（新商业模式业务占比，概念期几乎为0／导入期0-5%／成长期迅速提升／成熟期稳定／衰退期稳定甚至下滑）；参与企业个数（概念期无／导入期1-2家／成长期持续增加／成熟期几大巨头鼎立、集中度高／衰退期逐渐退出）</li><li>　　政府行为驱动：政策进程（概念期&quot;呼吁，并无实质举措&quot;／导入期&quot;目标和具体方案制定阶段未公布，但市场有传闻且预期升温，可能有泡沫&quot;／成长期方案开始启动落实／成熟期逐步达成政策目标／衰退期逐步退出）</li><li>　　技术驱动（page 32）：市场特征/股价表现相关表格文字较小，&quot;截图模糊&quot;</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>以&quot;行业景气的前瞻分析&quot;为核心基础，围绕盈利能力变化做行业比较。</li><li>承认并利用&quot;A股符合一定规律、超额收益可预测&quot;这一前提，用规律而非随机视角做配置。</li><li>坚持&quot;分类为先&quot;：按行业性质分类后各选指标、各定方法，不做跨性质机械对比。</li><li>宏观—中观—微观结合：以关键假设表统一前提，用中观数据库做传导验证，以重点公司为研究对象实现宏微观结合。</li><li>自上而下与自下而上按行业属性分工（银行以自上而下为主；多数行业自下而上为主）。</li><li>把握行业超额收益机会，追求行业轮换中的相对收益。</li><li>新兴行业以 α（长期景气）、β（生命周期）、ε（短期市场特征）三因子框架分解驱动要素。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>产业链节奏：&quot;上游随势、中游择时、下游选股&quot;（page 4）。</li><li>主题与底仓分工：&quot;物流做主题、TMT靠创新、金融打底仓&quot;（page 4：铁路/公路/机场/港口/航运做主题；电子元器件/软件硬件/通讯传媒靠创新；银行/保险/证券打底仓）。</li><li>生命周期节奏：按概念期→导入期→成长期→成熟期→衰退期判断渗透率、增速、竞争者与壁垒，匹配不同阶段策略。</li><li>估值风格切换：牛市侧重成长性估值角度，熊市侧重资产价值角度（page 16相关原则）。</li><li>跟踪核心驱动：围绕未来1-2年核心驱动（投资/出口/消费/商品牛市/基础设施瓶颈）确定受益赛道。</li><li>高频验证节奏：用中观数据库高频数据对景气指标与相互传导做持续跟踪和验证。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>&quot;景气+估值&quot;综合打分：对景气指标与估值指标设置权重后综合打分（page 17）。</li><li>看好/看淡判定：景气向好且估值未高估→看好；景气向坏但估值中未体现、景气平稳但估值被高估→看淡。</li><li>顶部/底部警惕：对估值达到相对顶部但景气度仍然向好的行业要多一份警惕，相反亦然。</li><li>价格信号跟踪：中游价格看钢铁/水泥/化工（判断经济过热的重要依据）；上游看布伦特油价、LME有色、大同煤价的领先滞后关系（约两个月）。</li><li>反证信号：以中观产品消耗量/产量反证房地产与汽车开工状况，综合多个产品产量做推断。</li><li>拐点补充信号：对估值达到相对顶部但景气仍向上的情形保持警惕；结合行业政策与自身演化阶段修正判断。</li><li>生命周期信号：导入期看先发优势/资金壁垒与政策传闻预期，成长期看规模与品牌壁垒、营销与产能扩充，成熟期看价格战、强化营销与性价比。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>行业比较分析有助于把握行业的超额收益机会；2004-2014各行业涨跌幅差异显著（page 3 表格数据模糊，标注&quot;截图模糊&quot;）。</li><li>股票涨跌（超额收益）不是随机游走，探索历史规制规律后&quot;是可以预测的&quot;。</li><li>未来1-2年经济发展的核心驱动因素可归为：投资拉动、出口导向、消费拉动、商品牛市、基础设施瓶颈。</li><li>&quot;驱动力+信号验证&quot;机制由凌鹏和黄鑫冬于2009年系统提出，完善了各行业景气指标及相互传导，可通过高频数据跟踪和验证。</li><li>中观数据库分三层：下游需求33个指标、下游开工9个指标；中游社会库存3、中游价格15、中游利润7、厂商库存6、中游产量14；上游库存14、国内上游价格4、航运指数1、国际上游价格10。</li><li>下游需求的变化最终会反应在下游开工上，但其中时滞无法精确测算；历史经验+厂商调研难以覆盖全局；图示例相关系数0.61（page 9）。</li><li>中游价格是判断经济过热的重要依据；钢铁价格分期货价格、终端销售价格、四大钢厂出厂价三个层次；水泥有区域之分（全国平均价格与华东价格）；化工选取聚乙烯、纯碱、氮肥钾肥、涤纶等五个品种。</li><li>煤炭是中国在上游价格中唯一有定价力的，有色、石油和铁矿石基本定价权在外；布伦特期油价和LME有色期货价基本同步，均领先大同煤价两个月左右（page 14，资料来源Bloomberg、资源网、申万宏源研究）。</li><li>盈利预测四大类中，银行利润占比47.5%、公司占比0.68%，石油石化之外制造业利润占比21.90%、公司占比76.57%（page 15）。</li><li>新兴行业股价 Y=F(α,β,ε) 由林丽梅、王佳音于2014年系统提出；α决定长期超额收益和市值空间，β决定股价变动的斜率和方向，ε对短期波动有叠加作用。</li><li>消费升级驱动生命周期：成长期行业增速30-50%、成熟期平稳增长10-20%；导入期渗透率0-5%（page 23）。</li><li>新兴行业比较的贡献：首次对新兴行业的整体比较梳理、提炼了四种驱动力因素和相应的生命周期规律；不足：定量分析不多、经验判断要求高，估值分析方面较为薄弱（page 34附近）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>收益来源观：行业比较的核心是识别并把握&quot;行业超额收益机会&quot;，在符合规律的A股市场中通过前瞻分析获取相对收益。</li><li>核心—卫星思路：以&quot;金融打底仓&quot;（银行、保险、证券）作为底仓配置，以&quot;物流做主题&quot;&quot;TMT靠创新&quot;等作为进攻性/主题性配置（page 4）。</li><li>产业链位置观：上游随势（煤炭/有色/石油）、中游择时（化工/钢铁/建材/电力/机械/造纸）、下游选股（房地产/乘用车/家电/农林牧渔/必需品消费/出口）——不同环节用不同动作。</li><li>估值风格观：牛市更侧重成长性估值（PE、PEG），熊市更加注重安全的资产价值（PB、NAV、资产重置价值、每股产能/收入）。</li><li>风险纪律：估值达到相对顶部但景气仍向好时要多一份警惕，相反亦然；看好看淡由&quot;景气+估值&quot;综合打分决定。</li><li>新兴行业配置：以 α/β/ε 分解，按技术驱动、消费升级、商业模式、政府行为四种驱动及生命周期阶段匹配策略。</li><li>局限认知：新兴行业比较定量分析不多、经验判断要求高、估值分析较为薄弱，配置时须留有安全边际。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;行业比较分析有助于把握行业的超额收益机会。&quot;</div><div class="q">&quot;股票涨跌（超额收益）是有原因的，不是随机游走型的，根据对历史规制规律的探索，股票涨跌（超额收益）是可以预测的。&quot;</div><div class="q">&quot;行业景气变化的实质是行业公司的盈利能力变化。&quot;</div><div class="q">&quot;上游随势、中游择时、下游选股&quot;（page 4）；&quot;物流做主题、TMT靠创新、金融打底仓&quot;。</div><div class="q">&quot;煤炭是中国在上游价格中唯一有定价力&quot;（有色、石油和铁矿石基本定价权在外）。</div><div class="q">&quot;不同性质行业进行机械估值对比没有意义&quot;；&quot;对于估值达到相对顶部，但景气度仍然向好的行业要多一份警惕，相反亦然。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

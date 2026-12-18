@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>东吴证券消费行业研究框架：品牌-渠道-供应链研究</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b0703a">NO.01</div><h1>东吴证券消费行业研究框架：品牌-渠道-供应链研究</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b0703a">消费</span></div><div class="sc-thesis">以&quot;品牌计分板&quot;解释消费品公司竞争力来源，用&quot;渠道—品牌—供应链&quot;三分法定位利润最丰厚的环节，并以&quot;渗透率↑—市占率↑—价格↑&quot;三阶段与&quot;品牌1.0至4.0分级体系&quot;框架，指导消费品投资的方向判断、赛道选择与可执行信号。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>品牌计分板理论：品牌溢价 = 品牌认知 = &quot;品牌所有动作反馈在时间上的积分&quot;，其中反馈包括品牌LOGO、设计特色、销售渠道、营销广告、粉丝互动等一切与品牌相关的活动。</li><li>产业链三分法：消费品产业链大致分为供应链、品牌、渠道三个环节，终端是消费者；品牌是商家和消费者之间的信用契约，供应链本质上是规模效应下的制造业，渠道是分销触达机制。</li><li>品牌溢价本源论：&quot;用料成本&quot;和&quot;设计&quot;都不是品牌溢价的决定性因素，品牌本质上还是&quot;认知&quot;，是消费者动态认知的集合与时间积淀的产物。</li><li>品牌增长三逻辑：提渗透率、提市占率、提价格（重难点页表述为&quot;渗透率↑—市占率↑—价格↑&quot;三阶段）。</li><li>戈登模型估值论：PE = 1 / (r - g)，r 为贴现率、g 为永续增长率且 g 不会高于 r；具备涨价能力（高 g）的公司理论上应享有更高估值。</li><li>提价≠溢价：提价是稀缺能力，只有少数品牌具备；&quot;提价逻辑&quot;更多体现在高价产品替代低价产品，而非直接涨价。</li><li>品牌分级体系：按定价能力将品牌分为1.0至4.0四个阶段（另有4.0+现象），提价能力逐级增强。</li><li>消费即终端论：消费品是所有产业的终端，很多公司初期以&quot;科技股&quot;形象示人，真正脱颖而出后变成消费品公司（苹果为典型案例）。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 37 节点</span></h2><ol class="lst chain"><li class="hi">总框架：消费品研究体系（渠道—品牌—供应链）</li><li class="hi">　供应链企业：各种原材料供应商和代工厂，负责产品生产环节</li><li>　　举例：桐昆股份、百宏实业（原料供应商）；申洲国际、晶苑国际（成衣制造商）；立讯精密、歌尔股份（本质上属消费品供应链环节，截图部分模糊）</li><li>　　特征：整体利润率明显低于品牌商、略高于渠道环节；毛利率通常 15%-30%，净利率通常 5%-10%（申洲国际为例外）</li><li>　　利润分化：靠近成品环节、且与知名品牌商有稳定合作关系的供应商利润空间高；上游原材料环节盈利空间偏低</li><li class="hi">　品牌商：消费产业链的枢纽，利润率最高的环节</li><li>　　特征：毛利率通常高达 50%-70%，净利率可高达 10%-20%；大约 40%-50% 的期间费用率，其中约 30% 是销售费用</li><li>　　逻辑：花大力气营销是为了不断维持品牌认知，在&quot;品牌计分板&quot;上不断得分</li><li>　　举例：茅台、苹果、阿迪达斯</li><li class="hi">　渠道商：经销商、商超百货、电商平台等，核心作用是直接链接消费者与品牌厂家</li><li>　　举例：永辉超市（商超）、百联股份（百货）、和睦体育（经销商，截图模糊）、天猫/京东（电商平台）、壹网壹创（电商服务商）</li><li>　　特征：总体利润率最低；毛利率约 15%-25%，净利率通常不高于 3%；利润率取决于品类和品牌、主要取决于上下游话语权</li><li class="hi">　消费者：所有产业的终端</li><li class="hi">品牌竞争力框架：&quot;品牌计分板&quot;（核心公式图）</li><li>　品牌溢价 ＝ 品牌认知 ＝ ∫（品牌成立 → 至今）品牌动作反馈 dt × 时间</li><li class="hi">　　品牌动作反馈（一切和品牌相关的活动）：品牌LOGO、品牌设计特色、品牌销售渠道、品牌营销广告、品牌粉丝互动……</li><li class="hi">　　时间：品牌认知的形成需要时间的积淀（动态反馈 + 时间积淀双来源）</li><li class="hi">品牌成长路径框架：三阶段</li><li>　第一阶段：提渗透率 → 第二阶段：提市占率 → 第三阶段：提价格</li><li class="hi">品牌分级框架：按定价能力由低到高</li><li class="hi">　①品牌1.0 品牌即认知：消费者认可品牌的基础质量，品牌尚（在）组织生产，通过规模化降本提效；对应&quot;省心型&quot;消费需求</li><li>　　无品牌 → 消费者需花大量时间挑选供应商，知识不足甚至买到不合格产品</li><li>　　品牌组织生产 → 品牌承担对供应商的筛选，消费者认准品牌即可买到质量有保障的商品，大幅降低搜索成本</li><li class="hi">　　消费需求二分：悦己型（买东西为了开心、体验感最重要，品牌功能为划分群体/彰显格调/文化认同枢纽） vs 省心型（买东西为了用、便利性和基础质量最重要，品牌功能为组织生产/提高效率/减少搜索成本）</li><li class="hi">　②品牌2.0 品牌即优选：多品牌竞争下消费者产生倾向性，愿意支付一定溢价；关键是&quot;拥有溢价&quot;，须以一定销量和整体认知为基础</li><li class="hi">　　溢价来源 ＝ &quot;文化属性认同感&quot; + &quot;功能性区隔差异性&quot;</li><li class="hi">　　好生意 ＝ 文化属性认同感 + 功能性区隔差异性 ＝ 行业集中度高、天然容易诞生好品牌</li><li>　　举例：李宁、中国李宁、安踏、特步等；篮球鞋＝李宁音速系列/安踏霸道系列，跑鞋＝李宁䨻（截图显示&quot;李宁麟系列&quot;，模糊）/特步160X系列</li><li>　　定性：溢价来自品牌的定价能力，而非&quot;成本加成法&quot;</li><li class="hi">　③品牌3.0 品牌即品类：品牌一定程度上和整个品类等同，拥有领先的市占率和知名度</li><li class="hi">　④品牌4.0 品牌即身份：品牌成为身份的象征，因此具备非常高且较稳定的溢价</li><li class="hi">　　4.0+ 形成二级市场（现象）：品牌力强的品牌，产品产生广泛流通的二级市场，具备一定&quot;通货&quot;属性；二手流通价格甚至可能超过产品原始定价（如飞天茅台53度）</li><li class="hi">价值链利润分配框架（化妆品产业链示例）</li><li>　原料及包装物供应 8元 → 生产制造商 10元（增值倍率125%）→ 品牌商 35元（增值倍率350%）→ 代理商 50元（增值倍率143%）→ 渠道商 100元（增值倍率200%）→ 消费者</li><li>　对应毛利率：生产制造 10%-30% / 品牌 60%-80% / 代理 15%-30% / 渠道 40%-50%</li><li>　对应净利率：生产制造 2%-10% / 品牌 5%-15% / 代理 5%-10% / 渠道 5%-10%</li><li>　结论：品牌商、渠道商定价，品牌是利润空间最大、盈利最丰厚的一环</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 5 条</span></h2><ol class="lst"><li>数据源：wind、Bloomberg、Euromonitor、COACH 公司官网、时代集团招股书、国茅行情公众号、茅粉智潜公众号（截图模糊）、各上市公司年报。</li><li>指标构建：用&quot;品牌动作反馈在时间上的积分&quot;度量品牌认知/品牌溢价；用毛利率、净利率、期间费用率（销售费用占比）刻画各环节盈利结构；用增值倍率与价值链价格剖分刻画利润分配；用高端个护产品销售额占比衡量消费升级；用飞天茅台53度经销商调货价观察二级市场溢价。</li><li>模型：戈登模型 PE = 1/(r − g) 及 r=3%/4%/5%/6%、g=2%/3%/4%/4.5%/5% 的 PE 敏感性表格；品牌分级1.0—4.0模型。</li><li>验证方法：以苹果市值阶段划分（科技股→消费品公司）验证&quot;消费即终端&quot;；以时代集团控股第一大客户(COACH)及前五大客户占营收比佐证奢侈品包代工成本与客户集中度；以波司登产品结构升级、化妆品高端个护市占率提升验证&quot;提价靠高价替代低价&quot;；以飞天茅台批价验证&quot;4.0+通货属性&quot;。</li><li>口径：化妆品价值链数据为&quot;相关上市公司2019年年报数据算数平均&quot;；市占率为&quot;销售额%&quot;口径；苹果市值为亿美元口径；飞天茅台为&quot;2019年产原箱调货均价（元/瓶）&quot;。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (7)</h3><ol><li>把消费品投资的主战场放在品牌商环节——它是产业链中利润率最高、利润空间最大的一环（毛利 50%-70%、净利 10%-20%）。</li><li>以&quot;品牌计分板&quot;为竞争力总纲：竞争力本质是品牌认知，是&quot;品牌动作反馈在时间上的积分&quot;，须动态反馈 + 时间积淀双维评估。</li><li>认定&quot;消费股：慢牛辈出，适合大仓位长线投资&quot;，以长线持有而非波段思维对待优质消费标的。</li><li>把&quot;提价能力/定价权&quot;作为核心筛选因子：提价≠溢价，只有少数品牌具备，具备者应享更高估值（戈登模型高 g）。</li><li>顺应消费升级大方向：高价产品替代低价产品、高端品类市占率提升（如高端个护销售额占比逐年提升）。</li><li>理解&quot;消费品是所有产业的终端&quot;：对由&quot;科技股&quot;蜕变而来的公司（如苹果），按消费品公司逻辑重估其价值与盈利阶段。</li><li>在利率下行（r 下降）环境中，优先配置具备涨价能力（高 g）的标的——其合理估值增长弹性更大，具备成为&quot;核心资产&quot;的潜力。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>按&quot;渗透率↑→市占率↑→价格↑&quot;三阶段判断标的所处成长阶段，据此匹配持有周期与预期收益来源。</li><li>用品牌分级（1.0→2.0→3.0→4.0→4.0+）给标的定级，随品牌力升级跟踪其定价能力与估值中枢上移。</li><li>赛道优选&quot;好生意&quot;：文化属性认同感 + 功能性区隔差异性兼具、行业集中度高、天然容易诞生好品牌的品类（课件以运动鞋服李宁/安踏/特步为例）。</li><li>品牌商与供应商搭配视角：在品牌商之外，关注靠近成品环节、且与知名品牌商有稳定合作关系的供应商（如申洲国际），其利润空间高于上游原材料环节。</li><li>区分&quot;省心型&quot;与&quot;悦己型&quot;需求赛道：前者重便利与基础质量、靠规模化降本提效（1.0），后者重体验与格调、靠文化认同与区隔差异获取溢价（2.0及以上）。</li><li>节奏上关注提价的&quot;结构性&quot;实现方式：跟踪新品/高价品销售占比提升，而非等待直接涨价。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>盈利结构信号：毛利率落在 50%-70%、净利率 10%-20% 区间，识别为品牌商；供应商毛利 15%-30%/净利 5%-10%，渠道商毛利 15%-25%/净利≤3%——据利润率给产业链环节定位。</li><li>营销投入信号：跟踪期间费用率 40%-50%、其中销售费用约 30% 的强度，判断品牌是否在&quot;品牌计分板&quot;上持续得分（维持品牌认知）。</li><li>产品结构升级信号：跟踪高价品替代低价品的销售占比，如我国高端个护销售额占比由 2014 年 20% 升至 2021 年 38%，大众美妆个护由 70% 降至 53%；波司登主力价格带由 689 元升至约 2000 元、&quot;极寒&quot;系列 2359 元、最高&quot;登峰&quot;系列万元以上——作为&quot;提价&quot;兑现的确认信号。</li><li>估值信号（戈登模型）：r=5% 时 g=3% 对应 PE 50x，g=2% 对应 PE 33x（前者估值高出约 50%）；r 由 5% 降至 4% 时，g=3% 的合理估值从 50x→100x（+100%），g=2% 从 33x→50x（+50%）——用 g、r 变动测算涨价能力标的的估值弹性。</li><li>二级市场溢价信号：对品牌力强的标的跟踪其产品批价/调货价，飞天茅台53度经销商调货价由 2580 元升至 2021 年 8 月 3820 元，作为&quot;4.0+通货属性&quot;与品牌溢价的验证信号。</li><li>客户集中度信号：看代工商客户集中度（时代集团控股第一大客户 COACH 占比 2009/2010/2011 为 41.6%/52.6%/53.2%，前五大客户占比 75.6%/84.1%/82.4%），判断其对品牌订单的依赖与议价地位。</li><li>分级动作：品牌1.0看规模化降本与搜索成本下降；2.0看溢价与文化认同/功能区隔；3.0看市占率与知名度；4.0看身份属性与超高稳定溢价；4.0+看二级市场流通价格——按级设定不同的跟踪指标与估值容忍度。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 13 条</span></h2><ol class="lst"><li>品牌商毛利率通常高达 50%-70%，净利率可高达 10%-20%；供应商毛利率 15%-30%、净利率 5%-10%；渠道商毛利率 15%-25%、净利率不高于 3%——品牌是利润最丰厚的环节。</li><li>品牌溢价 = 品牌认知 = 品牌所有动作反馈在时间上的积分；&quot;用料成本&quot;和&quot;设计&quot;都不是决定性因素。</li><li>苹果从创立到上涨到 3000 亿美元时是科技公司（0~2,971 亿美元市值），从 3000 亿上涨到 30000 亿美元时是消费品公司（2,971~29,016 亿美元市值）；苹果为投资者创造大量盈利的时点，正是其作为消费品公司的时候。数据来源 wind、东吴证券研究所。</li><li>海外奢侈品品牌股价长期慢牛：爱马仕国际约 9.80 倍（2011—2021，前复权），开云集团、LVMH集团紧随；海外必选消费中宝洁公司 3.55 倍、可口可乐 2.53 倍、联合利华 2.52 倍——消费股适合大仓位长线投资。</li><li>品牌增长三逻辑：提渗透率、提市占率、提价格；重难点页明确&quot;消费品成长是通过渗透率↑—市占率↑—价格↑三个阶段&quot;。</li><li>提价逻辑更多体现在高价产品替代低价产品，而非直接涨价；典型案例为化妆品行业与羽绒服行业。</li><li>我国高端个护销售额占比 2014—2021 年由 20%→20%→21%→24%→27%→31%→35%→38%，大众美妆个护由 70%→69%→68%→65%→62%→58%→55%→53%（数据来源 Euromonitor、东吴证券研究所）。</li><li>波司登通过高端替代完成主力产品价格带提升：主力由&quot;面包&quot;羽绒服售价 689 元升级为&quot;极寒&quot;系列 2359 元，主力价格带提升至约 2000 元，最高端&quot;登峰&quot;系列售价可达万元以上。</li><li>戈登模型 PE = 1/(r − g)：r=5%、g=3% 时 PE 为 50x，g=2% 时为 33x（估值高约 50%）；r 从 5% 降至 4%，g=3% 标的合理估值上升 100%（50x→100x），g=2% 上升 50%（33x→50x）。</li><li>化妆品产业链价值分配（2019 年报算术平均）：原料 8 元→制造 10 元（增值125%）→品牌 35 元（增值350%）→代理 50 元（增值143%）→渠道 100 元（增值200%）→消费者；品牌商毛利 60%-80% 为各环节最高。</li><li>时代集团控股第一大客户（COACH）占营收比 2009 年 41.6%、2010 年 52.6%、2011 年 53.2%；前五大客户占比 75.6%、84.1%、82.4%——奢侈品包代工客户高度集中，&quot;万元手袋进货成本可能仅百元&quot;。</li><li>飞天茅台53度经销商调货价持续上升，2019 年 9 月约 2580 元，2021 年 8 月高达 3820 元，体现&quot;4.0+品牌即身份/二级市场通货&quot;属性。数据来源国茅行情公众号、茅粉智潜公众号、东吴证券研究所。</li><li>品牌分级：1.0 品牌即认知（规模化、省心型）、2.0 品牌即优选（拥有溢价）、3.0 品牌即品类（领先市占率与知名度）、4.0 品牌即身份（非常高且稳定的溢价），4.0+ 形成二级市场——提价能力逐级增强。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>哲学：赚&quot;品牌认知积淀&quot;的钱——竞争力和溢价来自认知的长期积分，而非成本加成；赚&quot;消费终端&quot;的钱——消费品是所有产业的终端，长期胜出者终将以消费品公司形态为投资者创造大量盈利。</li><li>配置含义：以品牌商为组合核心（利润最丰厚、毛利率与净利率最高），以&quot;定价权/提价能力&quot;为选股主线；对具备涨价能力（高 g）的标的在利率下行期给予更高估值容忍度，视作&quot;核心资产&quot;。</li><li>节奏含义：按&quot;渗透率→市占率→价格&quot;三阶段与品牌1.0—4.0分级动态调整权重；用高价品替代低价品的销售占比、二级市场批价等信号验证提价兑现。</li><li>风险/边界：品牌溢价需以一定销量与整体认知为基础（2.0及以上才有意义）；渠道环节利润率最低且取决于上下游话语权；上游原材料供应商盈利空间偏低——配置上区别对待产业链各环节。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;品牌是商家和消费者之间的信用契约，供应链本质上是规模效应下的制造业，渠道是分销触达机制。&quot;</div><div class="q">&quot;品牌本质上，还是&#x27;认知&#x27;……我们提出公式&#x27;品牌认知&#x27; = &#x27;品牌所有动作反馈在时间上的积分&#x27;（品牌计分板理论）。&quot;</div><div class="q">&quot;提价逻辑很好理解，但这其实是个较为稀缺的能力。提价≠溢价，只有少数品牌具备提价能力。&quot;</div><div class="q">&quot;&#x27;提价逻辑&#x27;更多体现在高价产品替代低价产品，而非直接涨价。&quot;</div><div class="q">&quot;根据定价能力，我们将品牌分成4个阶段：①品牌即认知→②品牌即优选→③品牌即品类→④品牌即身份。&quot;</div><div class="q">&quot;消费股：慢牛辈出，适合大仓位长线投资。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

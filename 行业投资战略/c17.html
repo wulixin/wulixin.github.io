@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券家用电器行业研究框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#b0703a">NO.17</div><h1>长江证券家用电器行业研究框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#b0703a">消费</span></div><div class="sc-thesis">以&quot;行业空间—买入并持有—竞争格局&quot;十三字箴言为总纲，用地产传导时滞、保有量提升、市占率/CR3 与&quot;大空间、小变化&quot;护城河框架，筛选出可长期持有的家电龙头个股。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>十三字箴言：行业空间、买入并持有、竞争格局——三个齿轮咬合，&quot;买入并持有&quot;为红色大齿轮居中（截图 #6，17.09.40）。</li><li>产业链三段论：家电行业产业链主要包括上游原材料及零部件、中游制造、下游渠道销售三大部分（截图 #2，16.53.09）。</li><li>地产传导非对称：下行有所迟滞、改善几近同步；高点滞后周期不平衡且有收窄趋势，低点滞后基本同步或仅略微滞后（截图 #4，17.05.06）。</li><li>长期空间测度三法：销量角度可通过应用场景模拟、相近品类保有量及内销量配比、可比区域保有量比较来测度长期销量上限，最终收敛于市场人口规模（截图 #7，17.11.56）。</li><li>竞争格局从市占率出发：以龙头公司市占率与 CR3 刻画各品类竞争格局（截图 #8，17.17.03）。</li><li>&quot;大空间、小变化&quot;选股：大空间提供长期增长，小变化（先发优势、马太效应）支撑长期领先，护城河即&quot;难以复制的长期竞争优势&quot;（截图 #16，17.51.22）。</li><li>赛道矩阵：标准化程度高低 × 行业集中度高低决定赛道能否诞生持续增长的大公司；标准化程度更高的大行业赛道上更容易诞生大公司（截图 #16，17.51.22）。</li><li>动因二分：白电销量可拆为趋势性动因（保有量提升）与阶段性动因（地产、天气、渠道库存）（截图 #9、#10，17.36.09 / 17.37.50）。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 32 节点</span></h2><ol class="lst chain"><li class="hi">总纲：十三字箴言（截图 #6，17.09.40）</li><li class="hi">　行业空间（左齿轮）→ 买入并持有（中轴、红色大齿轮）← 竞争格局（右齿轮）</li><li class="hi">产业链全景（截图 #2，16.53.09）：原材料 → 零部件 → 中游制造 → 渠道销售 → 终端需求</li><li>　产品层：钢、铝、铜、液晶屏、模组等 → 压缩机、电机、面板、集成电路、IC 芯片等 → 空调、冰箱、洗衣机、彩电及小家电生产 → 家电连锁、专卖店、经销商及电商等 → 城镇市场、农村市场、海外市场</li><li>　企业层：上游大宗原材料企业 → 长虹华意、三花智控…… → 【关键节点：中游制造】格力电器、美的集团、海尔智家、四川长虹、TCL 集团、海信电器、老板电器、苏泊尔 → 国美电器、苏宁电器、京东、天猫……</li><li>　要点：上市公司集中于中游整机厂与上游零部件；上游零部件公司受发展空间及议价能力限制，多开拓第二主业；整机企业代采购可保障零部件质量；&quot;新零售&quot;&quot;网批&quot;等新模式为渠道带来新变化。</li><li class="hi">产品分类（截图 #3，16.57.26）：家用电器 → 白电（空调、冰箱、洗衣机）／黑电（电视）／厨房大电（油烟机、燃气灶、消毒柜）／小家电（厨房小家电、家居小家电、个护小家电）</li><li>　代表企业：白电＝美的集团、格力电器、海尔智家、海信家电、长虹美菱；黑电＝TCL 集团、海信电器、四川长虹；厨电＝方太电器、老板电器、华帝股份、浙江美大、万和电气；小家电＝苏泊尔、九阳股份、飞科电器。</li><li class="hi">地产影响三维框架（截图 #5，17.06.53）：地产 → ①销量／②价格／③估值</li><li>　①销量：滞后周期（向下拐点迟滞、向上拐点同步）、影响幅度</li><li>　②价格：财富效应、竞争策略</li><li>　③估值：反映节奏／领先滞后（页面局部&quot;截图模糊&quot;）</li><li class="hi">空调需求构成（截图 #10，17.37.50）</li><li>　新增需求 ← 保有量提升（城镇、农村）＋【关键节点：新房装修】</li><li>　更新需求（城镇、农村）</li><li class="hi">　城镇＋农村 → 总需求</li><li>　结论：空调需求由装修、保有量提升及更新需求构成。</li><li class="hi">长期空间测度（截图 #7，17.11.56，以空调为例）</li><li>　应用场景比较：不仅是家庭（家庭、商用楼、餐饮、厂房等）</li><li>　相近品类保有量比较：城乡差异将会缩小</li><li>　相近品类内销量比较：距 3 倍冰箱仍有差距</li><li>　可比区域保有量比较：日本 281.3／中国台湾 229.6／中国城镇 128.6／中国农村 52.6</li><li class="hi">竞争格局度量（截图 #8，17.17.03）：从市占率出发 → 龙头公司市占率 + CR3（六品类对照，见 Core views）</li><li class="hi">&quot;大空间、小变化&quot;选股矩阵（截图 #16，17.51.22）</li><li>　组合一（概率略低）：大变化（极为显著的竞争优势／极强的持续迭代创新能力）＋ 大空间（提高&quot;域&quot;可能性／规模效应，提供长期增长）</li><li>　组合二（概率更高）：大空间 ＋ 小变化（降低&quot;被颠覆&quot;概率／先发优势／马太效应，支撑长期领先）</li><li class="hi">　两者交汇 → 护城河＝难以复制的长期竞争优势</li><li>　&quot;小变化&quot;的本质（支撑长期稳定的竞争格局）：</li><li>　　业内公司：先行者具有先发优势、经营积累及时间成为优势马太、效应相对较为明显 → 稳态竞争格局</li><li>　　新进入者：只能以盈利模型与竞争对手做出差异、异化的可能性较小、弯道超车的概率较低 → 颠覆行业困难</li><li class="hi">基于当前技术水平的产业链梳理（截图 #17，17.52.21）</li><li>　原材料（铜材、钢材、铝材、塑料等）→ 核心部件（压缩机、电机、面板、阀门组件等）→ 整机制造（制造／设计-制造／研发-设计-制造）→ 渠道流通（按渠道类型：线上、线下、工程；按业务模式：直营、代理）→ 终端消费（按市场：城市、农村、海外；按需求：普及、更新）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 8 条</span></h2><ol class="lst"><li>数据源（截图 #20，17.57.32，原样保留口径说明）</li><li>　其他引用：Wind、Bloomberg、中怡康零售数据监测、产业在线、奥维云网、公司公告、美的集团官网、格力电器官网。</li><li>核心指标：均价同比、保有量（城镇／农村，每百户）、销量同比／累计同比、市占率、CR3／CR4、PE、净资产收益率、三年复合业绩增速、渗透率及渗透率变动(pct)、气温偏离、渠道库存。</li><li>模型／验证：</li><li>　Pearson 相关性检验（截图 #10，17.37.50）：累计四季移动平均值与销量 Pearson Correlation = -0.1729，Sig.(2-tailed) = 0.0474，N = 132；采用 2006 年至今月度数据共 132 个观测值（口径部分&quot;截图模糊&quot;）。</li><li>　地产关联度量化（截图 #14，17.47.54）：2016 年以来季度收入增速与地产销售增速相关性系数。</li><li>　国际对标：PE vs 三年复合业绩增速、PE vs 净资产收益率散点；主要家电企业 2019PE 横向排序（截图 #12，17.43.52）。</li><li>　交叉验证：可比区域保有量、相近品类内销量配比、城乡保有量差三重校验长期空间。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>以&quot;买入并持有&quot;为纲，赚企业长期成长的钱而非博弈差价（十三字箴言）。</li><li>寻求&quot;大空间，小变化&quot;中具备护城河的龙头个股。</li><li>优选标准化程度更高的大行业赛道——更容易诞生持续增长的大公司。</li><li>重视深度一体化护城河：核心部件（压缩机、电机）自制，&quot;产业链能力甚至比终端份额还要强&quot;。</li><li>以长期空间上限（最终收敛于市场人口规模）为锚，押注保有量提升的趋势性动因。</li><li>跟随行业集中度提升方向，配置份额有望稳步提升的龙头。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (6)</h3><ol><li>把握地产传导节奏：下行迟滞（高点滞后且收窄）、改善同步（低点基本同步）。</li><li>分类对待滞后周期：厨电滞后 3-4 个季度，白电滞后 6-7 个季度；考虑二手房后厨电约 4 季度、白电约 7 季度。</li><li>区分保有量阶段：空调农村普及空间大（上行通道），冰箱／洗衣机普及基本完成转更新需求驱动。</li><li>跟踪季节性变量：夏季天气（热夏／冷夏）是影响空调旺季销量的核心因素。</li><li>关注新品放量与成熟品类结构升级——小家电借此穿越地产周期。</li><li>跟踪成本转嫁节奏：2017 年以来均价上行、2019 年原材料红利、增值税下调利好整机企业。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>从市占率出发：用龙头公司市占率与 CR3 筛选高集中度赛道龙头。</li><li>以 PE vs 三年复合业绩增速、PE vs 净资产收益率散点做国际对标，锁定业绩估值匹配度高的白马。</li><li>用中怡康均价同比转正确认成本转嫁兑现（2016 年四季度起空调冰洗均价涨幅持续扩大）。</li><li>用季度收入增速与地产销售增速相关性系数量化个股地产关联度（生活电器 0.81 vs 空调 -0.34、大厨电 -0.59）。</li><li>用城乡保有量与可比区域保有量（日本 281.3／中国台湾 229.6）测算长期空间与渗透缺口。</li><li>用销量增速拐点与地产销售拐点的时滞匹配判断买卖时点。</li><li>用渗透率变动(pct)捕捉新兴品类放量信号。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>竞争格局分化显著（截图 #8，17.17.03）：空调龙头公司市占率 34.02%、CR3 68.77%；冰箱 30.38%／60.72%；洗衣机 30.70%／64.74%；电视 17.40%／44.08%；大厨电 19.16%／46.80%；小家电 &gt;30%／&gt;60%。</li><li>地产向下拐点滞后（截图 #4，17.05.06）：2000 年 Q3 空调滞后 6 季度、冰箱 8 季度；2003 年 Q1 空调 6／冰箱 6／洗衣机 5；2016 年 Q1 空调 5／洗衣机 8／油烟机 4。</li><li>地产改善近乎同步（截图 #4）：2012 年 Q1 空调／冰箱／洗衣机／油烟机滞后均为 0；2015 年 Q1 空调 4、冰箱／洗衣机／油烟机 0。</li><li>滞后周期结论（截图 #4）：考虑二手房后，厨电滞后 3-4 个季度、白电 6-7 个季度；单从新房角度厨电约 5 个季度、白电约 8 个季度；一二线城市厨电略超 3 个季度、白电略超 6 个季度。</li><li>可比区域保有量（截图 #7，17.11.56）：日本 281.3、中国台湾 229.6、中国城镇 128.6、中国农村 52.6；相近品类内销量比较显示家用空调距&quot;3 倍冰箱&quot;仍有差距（LCD TV 5387.30、洗衣机 4531.96、冰箱 4309.58、家用空调 9280.85）。</li><li>城乡保有量（截图 #7、#9）：城镇空调 142.18、冰箱 100.92、洗衣机 97.69、彩电 121.26；农村空调 65.25、冰箱 95.87、洗衣机 88.55。</li><li>农村普及判断（截图 #9，17.36.09）：受购买力提升及家电下乡等因素影响，农村冰箱在 09-11 年快速普及；目前农村空调保有量提升空间仍较大，或有望再现 09-11 年冰箱扩张趋势。</li><li>核心部件一体化（截图 #18，17.53.32）：2017 年美的销售空调压缩机 5800 万台，全球市场占有率第 1、份额超过 30%；格力空调压缩机产能达 5000 万台位居行业第 2，格力电器直接持有海立股份 10.41% 股权；2018 年格力电工实现收入 199 亿元、凌达压缩机实现 173 亿元。</li><li>小家电成长性（截图 #14，17.47.54）：生活电器零售额由 2012A 770 亿元增至 2018A 1424 亿元（2017A 同比 17%）；2016 年开始商品房销售增速逐步下滑，但小家电收入增速仍上涨，实现对地产周期的穿越。</li><li>地产关联度分化（截图 #14）：相关性系数——生活电器 0.81、净水器 0.42、豆浆机 0.24、彩电 -0.13、空调 -0.34、大厨电 -0.59（部分品类标签&quot;截图模糊&quot;）。</li><li>结构升级突破天花板（截图 #15，17.49.12）：电饭煲 IH 均价 853 元／台、非电脑型 320 元、非 IH 机型 166 元、电饭煲整体 178 元；产品结构升级带动均价提升是突破行业天花板的核心逻辑。</li><li>估值业绩匹配（截图 #12，17.43.52）：主要家电企业 2019PE——苏泊尔 31.43、大金工业 22.20、林内 18.37、SEB 17.04、美的集团 16.92、A.O.史密斯 16.89、老板电器 16.33、伊莱克斯 14.54、海尔智家 13.36、华帝股份 13.09、格力电器 11.77、海信家电 10.41、惠而浦 9.94（注：截图时间截至 2019/07/12）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>核心哲学：&quot;买入并持有&quot;优质龙头——以长期业绩增长为收益来源，依赖护城河而非择时博弈。</li><li>配置筛选链条：大空间（人口规模收敛的长期天花板、保有量提升）＋ 小变化（稳态竞争格局、难以复制的长期竞争优势）＋ 高集中度（龙头市占率/CR3 高）＋ 深度一体化（核心部件自制）＋ 估值业绩匹配（国际对标 PEG/ROE）。</li><li>板块映射：白电＝高集中度、深护城河、强产业链能力的底仓配置；厨电＝中高端格局稳固、龙头份额提升；小家电＝高成长性、穿越地产周期，关注新品放量与结构升级。</li><li>风险与节奏：地产下行对销量影响迟滞但改善同步，需区分高点/低点滞后；天气、渠道库存、原材料成本与增值税构成阶段性扰动；非地产因素易扰乱滞后节奏，需注意需求多元化及库存周期可交付状态差异对滞后周期的干扰。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;家电行业研究框架十三字箴言：行业空间、买入并持有、竞争格局。&quot;</div><div class="q">&quot;销量角度，可通过应用场景模拟、相近品类保有量及内销量配比、可比区域保有量比较来测度长期销量上限，最终收敛于市场人口规模。&quot;</div><div class="q">&quot;空调需求由装修、保有量提升及更新需求构成。&quot;</div><div class="q">&quot;寻求&#x27;大空间，小变化&#x27;中具备护城河的龙头个股。&quot;</div><div class="q">&quot;&#x27;小变化&#x27;的本质在于支撑一个长期稳定的竞争格局。&quot;</div><div class="q">&quot;对于我国白电龙头而言，其产业链能力甚至比终端份额还要强。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

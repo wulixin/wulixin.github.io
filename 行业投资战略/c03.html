@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>九方新能源投资框架</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d8f5c">NO.03</div><h1>九方新能源投资框架</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d8f5c">新能源</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">SAC 证券培训</span></div><div class="sc-thesis">以&quot;平价时代正在来临&quot;为主线，用&quot;行业概况→为何发展→子版块综述（风电/光伏/动力储能电池）→个股与风险&quot;四段式框架，建立新能源行业研究方法并把结论落到&quot;核心龙头类/机会类&quot;两层可执行的选股与风控清单。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>平价时代正在来临：补贴驱动结束，行业转入&quot;完全由市场驱动下的企业竞争力&quot;阶段。</li><li>平价的次序规律：高电价区首先平价（如欧洲）、资源区首先平价（国内北方先于南方）、集约化安装成本较低（大型项目占优）、规模化低成本企业首先具备平价竞争力、技术迭代追求更高性价比。</li><li>市场驱动下的竞争力三要素：完善的供应链体系、规模/技术/成本领先、国际化的销售。</li><li>新能源的宏观双重逻辑：既是海外基建投资（欧元区低增速、美国 08 金融危机、疫情后均以新能源为转型方向），又是碳金融制高点（碳交易让排放权产生价格）。</li><li>子板块各自的产业逻辑：风电&quot;大规模建设从陆上向海上蔓延&quot;、光伏&quot;最有希望完全替代火电的发电方式&quot;、电池&quot;电动车开始走进千家万户，储能需求逐渐提升&quot;。</li><li>技术迭代决定赛道胜负：光伏单晶替代多晶、N 型替代 P 型；风机直驱永磁逐渐占优、双馈异步逐渐减少、大型化、海上风电利于半直驱式。</li><li>个股二分法：核心龙头类（技术/成本护城河、龙头地位稳固、跟随行业成长、全球化程度较高）与机会类（随时调整）。</li><li>全球份额与国产化：风机&quot;零部件基本全部国产&quot;、光伏&quot;产业链各环节均占据全球主导&quot;（占据 80% 全球份额）、电池&quot;宁德时代一家独大&quot;（市占率 52%）。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 26 节点</span></h2><ol class="lst chain"><li>课程主线（P1–P4 目录结构）</li><li>　P1 新能源行业概况：发展历史、当前格局和未来趋势</li><li>　　平价时代正在来临（平价次序 + 市场驱动竞争力）</li><li>　　市场表现（15 年指数走势 + 五家龙头市值）</li><li>　　板块今年上涨原因和估值（五大原因 + 核心公司涨幅 100~200%）</li><li>　P2 为何要发展新能源：气候变化、能源革命、能源安全、减少污染、经济转型</li><li class="hi">　　经济转型和金融（关键节点）</li><li>　　　新能源是海外的基建投资</li><li>　　　碳交易，让排放权产生价格（京都议定书三种机制 CDM、JI、ET；欧盟 EU-ETS；美国 RGGI）</li><li>　　　碳金融的新制高点（美欧中争夺碳交易定价权，本质是货币战争）</li><li class="hi">　P3 新能源子版块综述（核心章节）</li><li>　　风电</li><li>　　　政策变动（补贴政策下调：标杆上网电价→指导电价→竞争电价；并网消纳问题及政策）</li><li>　　　主要供应链上市公司（零部件基本全部国产；整机与零部件分层）</li><li>　　　海上风机高增长（技术趋势 + 海上风电增速高于陆上 ~20%）</li><li>　　　除了海上、还有海外市场（国内国外市场基本割裂；零部件国际化程度较高）</li><li>　　光伏</li><li>　　　全球资源和安装形式（光照资源较好且用电负荷高；大型电站并网 vs 分布式屋顶自用 2:1）</li><li>　　　产业链各环节均占据全球主导（硅料-拉晶/铸锭-切割-电池片-电池组件-电站系统 + 胶膜/支架/盖板背板/逆变器）</li><li>　　　光伏电池的种类（晶硅 VS 薄膜；单晶 VS 多晶；N 型单晶 VS P 型单晶）</li><li>　　动力/储能电池</li><li>　　　新能源车类型（HEV/PHEV/BEV/EREV/FCEV；主流 PHEV 和 BEV；充电模式 vs 换电模式）</li><li>　　　国内动力电池格局（宁德时代一家独大、比亚迪自供、国轩高科磷酸铁锂伏二线）</li><li>　P4 个股和风险因素</li><li class="hi">　　新能源主要上市公司列表（关键节点：核心龙头类 / 机会类（随时调整））</li><li>　　个股逐一拆解：金风科技/明阳智能、当升科技/璞泰来、赣锋锂业/华友钴业（每只含盈利预测表 + 风险清单）</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 23 条</span></h2><ol class="lst"><li>数据源</li><li>　IRENA、中国证券研究：截止 2018 年世界各国各类新能源发电 LCOE 成本（美元/MWh）。</li><li>　CWEA（2013-2018 年国内海上风电装机）、GWEA/相关机构（2019 年，截图模糊）：历年新增装机与同比增速。</li><li>　政策文本：京都议定书（CDM、JI、ET）、欧盟 EU-ETS、美国 RGGI、《清洁能源消纳行动计划(2018-2020年)》。</li><li>　上市公司财报与一致预期：2017A–2022E 的收入、净利润、EPS、PE 表格。</li><li>　全球风机市场份额（2019 年，Total 64.8GW）、2019 年光伏各环节全球销量前十企业榜。</li><li>指标构建</li><li>　LCOE（平准化度电成本，美元/MWh）用于横向比较发电方式。</li><li>　电价口径三段：标杆上网电价 → 指导电价 → 竞争电价（元/千瓦时）；海上风电（近海）2019 年 0.85、2020 年 0.75。</li><li>　市占率：宁德时代 52%、璞泰来负极 22%、风机全球份额（Vestas(11)、SGRE(8)、GE(8) 等）。</li><li>　成本构成拆分：正极 17%、隔膜 13%、负极 6%（其余电解液等，饼图截图模糊）。</li><li>　估值与盈利：收入/净利润/EPS/PE，配合&quot;估值溢价率水平偏高&quot;判断。</li><li>模型/图示方法</li><li>　平价逻辑图：电价与成本随时间下行、产能（供给）与需求曲线随时间上行。</li><li>　产业链图谱：上游—中游—下游 + 配套环节。</li><li>　技术路线树：太阳能电池分类（晶硅/薄膜 → 多晶硅/单晶硅 → Perc/IBC/HIT/Topcon 等）。</li><li>　供应链国产化清单：按塔筒/轴和轴承/铸件/叶片/舱罩逐项对应公司。</li><li>验证方法</li><li>　全球对比：光照资源/辐照度地图对照用电负荷区（美国西部、欧洲、中国北方、印度、东南亚、南美、澳洲；中东、非洲光照好但用电少）。</li><li>　历史复盘：新能源指数 15 年走势（07 年牛市、政策大力、15 年牛市、平价预期）。</li><li>　同类公司横向对比：金风 vs 明阳、当升 vs 璞泰来、赣锋 vs 华友。</li><li>　供需拐点验证：锂精矿库存高、海外矿产停产破产 → 涨价预期。</li><li>口径说明：明确标注单位（美元/MWh、元/千瓦时、GW、亿），A 股市值口径（板块 ≈3.2 万亿、占全部 A 股市值 4%），比例口径（~20%、2:1、80%）；个别表格数字因截图模糊只保留可辨识部分。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>定主线：新能源进入&quot;平价时代&quot;，从补贴驱动切到市场驱动，选股锚定&quot;供应链体系 + 规模/技术/成本 + 国际化销售&quot;。</li><li>定空间：A 股新能源&quot;从概念到主业&quot;，相关上市公司数量、含金量和市值占比还将继续提升（当前板块 ≈3.2 万亿、占全部 A 股市值 4%）。</li><li>定长逻辑：碳交易定价权争夺&quot;本质是货币战争&quot;，新能源兼具海外基建投资属性，长期方向不改。</li><li>建两层组合：核心龙头类做底仓（护城河 + 龙头稳固 + 全球化 + 跟随行业成长），机会类做弹性（随时调整）。</li><li>资源为王：上游锂/钴的供需拐点（锂精矿库存高、海外矿停产破产）带来价格弹性。</li><li>估值纪律：板块上涨背景含&quot;估值溢价率水平偏高&quot;，需以业绩增速消化估值。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (7)</h3><ol><li>风电节奏：2020、2021 抢装增速较高 → 2022 年市场可能略有下降 → 之后行业增速可能会超预期；按此节奏调整整机仓位。</li><li>风电赛道：主攻海上风电（基数较小、增速有大幅提升潜力），跟踪大型化与&quot;10MW 漂浮式海上风机&quot;技术节点。</li><li>光伏赛道：凭&quot;占据 80% 全球份额&quot;的产业链主导权，沿技术迭代线布局——单晶替代多晶、N 型替代 P 型（Topcon、HIT、IBC）。</li><li>电池赛道：主流 PHEV/BEV 均用锂动力电池，关注高镍（氢氧化锂）、负极石墨化/炭化自给率与市占率提升。</li><li>储能赛道：换电模式下&quot;电池可梯次利用于储能&quot;，储能需求逐渐提升，作为延伸方向。</li><li>国际化维度：风机看零部件出口（塔筒、铸件出口比例较高，叶片有出口潜力）；光伏已国际化；电池看切入海外市场（华友供应国内和 LG）。</li><li>机会类择时：二线企业冲第一梯队预期、技术迭代后来居上、产业链价格波动导致各环节利润比例变化、个股业绩或事件性推动。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>抢装交易：在 2020-2021 抢装期布局整机——金风科技收入 25,129→50,078（2017A→2020E）、明阳智能收入 5,298→20,612；2022 年降速信号出现前减仓。</li><li>海上风电选标的：优先明阳智能（10MW 漂浮式海上风机、海上利好），金风科技作对照。</li><li>正极材料信号：当升科技——高镍产品逐渐放量（2.4 万吨，新建产能 5 万吨）、购买常州当升少数股权增厚业绩；盯产能投放与高镍放量。</li><li>负极材料信号：璞泰来——负极市占率 22%、石墨化/炭化自给率高、6 万吨扩产到 15 万吨、涂布机业务；盯产能扩张与海外切入。</li><li>锂资源信号：赣锋锂业——供需拐点到来、锂精矿库存高、涨价预期、氢氧化锂扩产符合高镍趋势；盯供需拐点与海外停产。</li><li>钴/铜信号：华友钴业——钴价继续看好、铜价看好（弱美元和全球通胀预期）、三元前驱体供应国内和 LG；盯价格与扩产。</li><li>风控动作（逐票挂风险清单）：抢装期后风机价格下降、海上风电成本下降和技术进程较慢、汇兑损失、新建产能消化、容百的竞争、价格下跌、无钴技术进展、海外疫情影响生产、公允价值变动。</li><li>估值动作：结合 PE 与增速做买卖点（如金风科技 2020E PE 15.89、明阳智能 17.6、当升科技 65.66、赣锋锂业 168.39），估值溢价偏高时控制仓位。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>截止 2018 年各国 LCOE（美元/MWh）：太阳能光伏 33/36、陆上风电 49/84、大规模水电 44/54、海上风电约 90–125、整体化石燃料发电约 27/256（部分读数截图模糊，来源 IRENA）。</li><li>新能源指数 15 年间大幅跑赢上证和深证；A 股最大的五家新能源公司：宁德时代 6000 亿、比亚迪 4500 亿、隆基股份 2800 亿、通威股份 1400 亿、亿纬锂能 1000 亿；新能源整个板块 ≈3.2 万亿，占全部 A 股市值比例 4%。</li><li>板块今年上涨五大原因：行业逻辑升华（平价）、短期业绩爆发（疫情和抢装）、龙头强者恒强（市占率提升）、政策不断出台（事件催化）、估值溢价率水平偏高；核心公司涨幅在 100~200%。</li><li>海上风电增速高于陆上（~20%）：资源稳定、不占用土地面积、临近沿海用电负荷区、成本压缩更有空间、依然有补贴处于平价前夜；国内海上风电新增装机 2017 年 116、2018 年 180、2019 年 270（GW 口径见原图），同比增速曾达 283%、43%、50%（部分截图模糊）。</li><li>风机补贴路径：2009~2016 标杆上网电价、2016~2019 指导电价、2019 之后竞争电价；并网消纳靠《清洁能源消纳行动计划(2018-2020年)》与加快特高压建设。</li><li>光伏企业&quot;早已完成了国际化，占据了 80% 全球份额，欧美双反也没能阻挡&quot;；2019 年各环节全球销量前十企业含协鑫、隆基、通威、晶科能源、华为、阳光电源、OCI、中环、Wacker、韩华、阿特斯、Power Electro...、新特能源、爱旭科技、ABB、新疆大全、天合光能、SolarEdge、东方希望、TMEIC、亚洲硅业、First solar、Hemlock、京运通、无锡尚德、古瑞瓦特等（个别名次截图模糊）。</li><li>国内动力电池格局：宁德时代一家独大（市占率 52%）、比亚迪自供为主、国轩高科磷酸铁锂伏二线，二线还有亿纬锂能、欣旺达、鹏辉、孚能等。</li><li>锂电池成本构成：正极 17%、隔膜 13%、负极 6%；主流新能源车是 PHEV 和 BEV，均使用锂动力电池。</li><li>金风科技(002202) 2020E：收入 50,078、净利润 3,225、EPS 0.76、PE 15.89；明阳智能(601615) 2020E：收入 20,612、净利润 1,407、EPS 0.96、PE 17.6；核心看点在 2020、2021 风电抢装，2022 年可能略有下降，之后增速可能超预期。</li><li>当升科技(300073) 2020E：净利润 352、EPS 0.8、PE 65.66（2019A 净利润 -209）；璞泰来(603659) 负极市占率 22%、6 万吨将扩产到 15 万吨（财务表部分截图模糊）。</li><li>赣锋锂业(002460) 2020E：净利润 575、EPS 0.43、PE 168.39；华友钴业(603799) 2020E：净利润 888、EPS 0.78、PE 59.1（2019A EPS 0.11、PE 355.5）。</li><li>核心龙头类名单（原样）：金风科技、明阳智能、隆基股份、通威股份、阳光电源、比亚迪、宁德时代、亿纬锂能、国轩高科、当升科技、璞泰来、恩捷股份、天赐材料、赣锋锂业、华友钴业。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>&quot;核心龙头 + 机会类&quot;两层配置：底仓买护城河与全球化确定性，弹性仓买二线突围与技术迭代，机会类&quot;随时调整&quot;。</li><li>先自上而下定方向（平价、碳金融、全球资源与份额），再自下而上用 2017A–2022E 收入/净利润/EPS/PE 表与风险清单做验证。</li><li>节奏感优先：风电按&quot;抢装—降速—超预期&quot;做仓位摆动；光伏/电池按&quot;技术迭代&quot;做赛道切换。</li><li>风险前置：每个标的都配套风险条目（价格、产能消化、汇兑、技术路线、海外），把风控写进买入理由。</li><li>估值与溢价意识：在&quot;估值溢价率水平偏高&quot;环境下，用 PE 与增速匹配度择时、控制仓位。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;平价时代正在来临。&quot;</div><div class="q">&quot;完全由市场驱动下的企业竞争力。&quot;</div><div class="q">&quot;新能源指数15年间大幅跑赢上证和深证。&quot;</div><div class="q">&quot;放眼未来，从概念到主业，A股新能源相关上市公司的数量、含金量和市值占比还将继续提升。&quot;</div><div class="q">&quot;海上风电增速高于陆上(~20%)，依然有补贴，处于平价前夜。&quot;</div><div class="q">&quot;核心龙头类：具有技术/成本护城河，龙头地位稳固，跟随行业成长，全球化程度较高。机会类（随时调整）：二线企业冲第一梯队预期。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

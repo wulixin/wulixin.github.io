@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券行业研究方法探讨——以建筑行业为例</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#8a6d3b">NO.23</div><h1>长江证券行业研究方法探讨——以建筑行业为例</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#8a6d3b">建筑</span><span class="chip-s" style="background:rgba(31,122,107,.14);color:var(--teal)">长江证券（CHANGJIANG SECURITIES）</span></div><div class="sc-thesis">以建筑行业为案例，讲解卖方/买方行业研究的通用目的、标准框架与分析方法，并落到&quot;发现价值、实现价值投资&quot;的落地路径。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>行研目的两段论：行业研究既要&quot;认识行业&quot;，也要&quot;实现价值投资&quot;——前者服务于产业投资决策咨询，后者服务于股票投资买卖建议。</li><li>行研递进四步：把握行业整体状况 → 预判产业发展趋势 → 发掘成长龙头 → 实现价值投资（截图&quot;研究的目的&quot;页，标注 01/02 两阶段）。</li><li>行研报告标准模型（六要素）：行业介绍、需求分析、供给分析、业务模式、竞争格局、盈利能力——构成&quot;行研报告框架&quot;六边形。</li><li>PEST 战略外部环境分析：从政治（Politics）、经济（Economic）、社会（Society）、技术（Technology）四方面把握宏观环境，是战略外部环境分析的基本工具。</li><li>波特五力模型：以&quot;竞争对手实力&quot;为中心，考察供应商、潜在的进入者、替代品、购买商五方力量，判断行业竞争格局与盈利吸引力。</li><li>行业生命周期理论：导入期 → 成长期 → 成熟期 → 衰退期，各阶段的行业特点与企业成功因素不同。</li><li>三种核心竞争力来源：成本优势、技术优势、品牌优势——决定企业能否获得超额收益与溢价。</li><li>订单驱动业绩论（建筑）：订单是收入增长的前置指标，建筑子行业因订单周期错位而景气度迥然不同。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 53 节点</span></h2><ol class="lst chain"><li class="hi">行研报告标准模型（六边形框架，标注关键节点）</li><li>　01 行业介绍：行业属性（2B\2C\2G）、上下游关系、产业链地位</li><li>　02 需求分析：市场容量及结构、需求驱动因素、区域分布、未来发展趋势</li><li>　03 供给分析：行业供给层次及规模、产能变化及驱动因素、未来变化方向</li><li>　04 业务模式：平台型、产品型、服务型，EPC、PC、BOT、PPP</li><li>　05 竞争格局：行业集中度及影响因子、核心竞争优势、未来发展趋势</li><li>　06 盈利能力：订单结构、规模效应、成本构成、占款程度、资产特征</li><li class="hi">研究的通用方法（四节点，关键节点已标注）</li><li>　公司选择：为何选择这家公司，是自上而下宏观推动，还是自下而上事件催化？</li><li>　环境与战略：公司所在行业景气度如何？公司具备哪些核心竞争优势？公司的盈利模式是怎样的？</li><li>　经营行为：公司的经营战略是怎样？营销能力如何？财务管理如何？资本运作如何？</li><li>　财务与估值：从公司财报入手，根据公司盈利驱动的核心假设，完成盈利预测与公司估值。</li><li class="hi">行业公司研究的视角（三视角）</li><li>　自上而下：从宏观环境着手，分析财政、货币、产业等政策，判断行业周期发展趋势，挖掘受益公司</li><li>　自下而上：分析企业商业模式、业务结构、内部管理等变化，寻找经营拐点</li><li>　横向比较：与国内甚至全球同业公司相比，判断公司合理内在价值</li><li class="hi">行业公司研究的角度（四角度）</li><li>　经济/信贷周期：经济的扩张与收缩，以及持续周期的长度，决定不同行业和企业的景气度</li><li>　供需及竞争格局：供需决定盈利空间，格局决定盈利分布</li><li>　经营风险：行业变迁或商业模式变化是否会损害企业中长期盈利能力</li><li>　筛选最佳标的：综合考量行业景气度、企业盈利弹性、三张表扩张情况</li><li class="hi">公司定性分析框架（以&quot;公司定性分析&quot;为中心，七大维度）</li><li>　战略规划：专业化 / 多元化，能否契合行业趋势</li><li>　行业地位：全国龙头 / 区域龙头，是否有提升空间</li><li>　经营风格：内生 / 外延，激进 / 保守</li><li>　公司期望：股权融资、高管减持、员工持股</li><li>　竞争优势：专业化、一体化、规模化、差异化、股东背景</li><li>　内部管理：管理层风格、资产运营效率、成本费用控制、员工激励程度</li><li>　成长动力：行业景气度、产业链一体化、规模扩张、效率提升</li><li class="hi">建筑行业多维度分析（决策树）</li><li>　股东背景 → 国资 / 民企</li><li>　技术水平 → 行业资质 → 总承包特级 / 专业一级</li><li>　行业格局 → 竞争性行业 / 垄断性行业 → 全国布局 / 深耕当地</li><li class="hi">建筑工程 EPC 业务模式流程图（关键节点）</li><li>　工程信息分析 → 招标文件获取 → 投标（投标保证金）→ 中标 → 签订合同（履约保证金）</li><li>　组建项目部 / 方案策划 / 勘察设计采购（申请贷款）→ 现场施工（按约分段验收，进度款 60-70%）</li><li>　竣工验收 / 决算支付（结算款 80-95%）→ 保修管理（质量保证金 5%-10%）→ 工程完结</li><li class="hi">行业的生命周期（四阶段）</li><li>　1 导入期：用户少、竞争对手少、产品新颖、成本高、利润率低；成功因素：开辟销售渠道、开发产品标准、利用金融杠杆、掌握技术秘诀</li><li>　2 成长期：用户大量增加、竞争加剧、广告费用较高但单位产品广告费用下降、单位产品净利润最高；成功因素：建立商标信誉、开拓新销售渠道、改进产品质量</li><li>　3 成熟期：新客户减少、主要靠老客户、竞争激烈、产品逐步标准化、成本费用减少、毛利净利双降；成功因素：保护现有市场、渗入别人的市场、加强与顾客关系、控制成本、提高效率、开发新品</li><li>　4 衰退期：用户对性价比要求很高、部分竞争对手出清、产品差别小、价格和毛利都很低；成功因素：选择市场区域、改善企业形象、缩减产能、保持低价、回收投资、面向新的增长领域</li><li class="hi">全景经济分析（六要素）</li><li>　1 需求弹性：根据宏观经济和产业发展判断需求增速</li><li>　2 供给弹性：M2 与社融能否保证企业产能得到充分释放</li><li>　3 毛利弹性：产业链地位及行业竞争格局决定毛利率波动的方向与幅度</li><li>　4 费用弹性：人力成本是否大幅上涨、融资成本有无显著提升</li><li>　5 非经常性损益：是否有行业补贴？能否持续？</li><li>　6 所得税费：是否享受税收减免优惠？</li><li class="hi">行业核心竞争力（三级平台）</li><li>　1 成本优势：可能来自于资源禀赋、规模经济、产业链一体化、管理水平、股东背景等</li><li>　2 技术优势：根植于企业的创新意识，实现于持续的研发投入，体现在产品的不可替代性</li><li>　3 品牌优势：帮助产品从客户认可中获得溢价，可能来自于优良的产品质量、周到的售后服务等</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 26 条</span></h2><ol class="lst"><li>资料搜集与调研四方法</li><li>　互联网搜索：百度/谷歌搜索、行业入门书籍、知乎、雪球、公司官网介绍等，对行业或企业形成初步认识</li><li>　专业数据库：专业网站（如政府部门网站、统计局）、行业协会（如建筑业协会）、投资数据库（如 Wind、彭博、CEIC）、咨询公司（如麦肯锡、前瞻产业）</li><li>　公司调研：就所遇到问题与公司管理层进行沟通，亦可以通过草根调研的方式对公司分子公司进行跟踪</li><li>　产业链跟踪：联系公司同业、产业链上下游企业以及相关行业专家进行信息收集</li><li>数据来源：图表中明确标注&quot;资料来源：Wind&quot;（基建投资、交运仓储投资、生态保护和环境治理业投资、建筑行业资产结构、现金流、资产负债率等图）。</li><li>业绩驱动分析（盈利预测核心假设）</li><li>　有效合同（存量合同、新签合同及合同转化率）-收入</li><li>　毛利率（分项分析合同报价及成本变化）</li><li>　费用率（销售费用率、管理费用率、财务费用率）</li><li>　减值损失（应收账款减值、存货跌价、投资性金融资产、商誉）</li><li>建筑业绩驱动关键指标与口径</li><li>　订单是收入增长的前置指标，新签增速往往领先收入增速 2-4 个季度，注意新签的结构变化和区域变化</li><li>　订单收入保障比 = 在手未完工合同额 / 最近 4 季度营收总额，该比值越大越好（在手合同是收入持续确认的保障）</li><li>　资金杠杆 = 收入 /（应收类资产总额 - 应付类负债总额），该比值越大越好</li><li>盈利能力分析指标与公式（口径）</li><li>　毛利率 =（营业收入 - 营业成本）/ 营业收入</li><li>　核心利润率 =（毛利润 - 税金和附加 - 期间费用 - 研发费用）/ 营业收入</li><li>　营业利润率 =（核心利润 + 投资收益等）/ 营业收入</li><li>　EBITDA 利润率 =（营业利润 + 折旧摊销费用 + 利息费用）/ 营业收入</li><li>　归属净利率 = 归属净利润 / 营业收入</li><li>　归属普通股股东净利率 =（归属净利润 - 优先股/永续债利息）/ 营业收入</li><li>收付现比分析（验证盈利质量）</li><li>　收付现比差 = 收现比 - 付现比</li><li>　折现能力 = 经营性现金流净额 / 净利润</li><li>验证逻辑：以&quot;公司选择—环境与战略—经营行为—财务与估值&quot;闭环验证；财报数据结合草根调研、产业链跟踪交叉验证。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (8)</h3><ol><li>研究最终服务于价值投资：一手做产业投资决策咨询，一手做股票投资买卖建议（研究目的 02）。</li><li>先定方向再选公司：公司选择先判断是&quot;自上而下宏观推动&quot;还是&quot;自下而上事件催化&quot;，再决定研究路径。</li><li>用 PEST 把握宏观大势：政治、经济、社会、技术四维度定位行业所处的外部环境。</li><li>用波特五力判断行业吸引力：以竞争对手实力为核心，评估供应商、进入者、替代品、购买商五方力量。</li><li>识别生命周期阶段定策略基调：导入/成长/成熟/衰退四阶段对应不同的行业特点与企业成功因素。</li><li>自上而下挖掘高景气赛道：从高景气度的行业中寻找最具发展潜力的公司。</li><li>横向比较判断内在价值：与国内甚至全球同业公司对比，判断公司合理内在价值。</li><li>以&quot;供需+格局&quot;定盈利：供需决定盈利空间，格局决定盈利分布。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (8)</h3><ol><li>搭六模块标准框架：按行业介绍、需求、供给、业务模式、竞争格局、盈利能力逐项成稿。</li><li>看建筑子行业订单周期错位：房建、装饰、公路、铁路、园林、钢结构、化学工程、市政、石油工程景气度&quot;迥然不同&quot;，按订单节奏择时。</li><li>拆需求来源（基建）：基建投资是稳增长工具；交通投资中央主导铁路、地方主导公路/轨道交通/市政道路；公共设施地方主导；水电热力地方主导。</li><li>辨业务模式差异：平台型、产品型、服务型，以及 EPC、PC、BOT、PPP 的现金流与权责结构差异。</li><li>做公司定性七维画像：战略规划、行业地位、经营风格、公司期望、竞争优势、内部管理、成长动力逐项打分。</li><li>用多维度分析给建筑公司分层：股东背景（国资/民企）、技术资质（总承包特级/专业一级）、行业格局（竞争性/垄断性→全国布局/深耕当地）。</li><li>按全景经济分析六要素拆解盈利弹性：需求、供给、毛利、费用、非经常性损益、所得税费。</li><li>四渠道建信息优势：互联网搜索 + 专业数据库 + 公司调研 + 产业链跟踪。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (8)</h3><ol><li>盯新签领先信号：新签增速往往领先收入增速 2-4 个季度，以新签变化提前判断收入拐点。</li><li>算订单收入保障比：= 在手未完工合同额 / 最近 4 季度营收总额，比值越大越好，确认收入持续性。</li><li>算资金杠杆：= 收入 /（应收类资产总额 - 应付类负债总额），比值越大越好，衡量占款与议价能力。</li><li>核 EPC 现金流节点：投标保证金、履约保证金；进度款 60-70%、结算款 80-95%、质量保证金 5%-10%（注意垫资与现金出纳节奏）。</li><li>用收现质量验证利润：收付现比差 = 收现比 - 付现比；折现能力 = 经营性现金流净额 / 净利润。</li><li>套用盈利能力公式逐层拆解：毛利率 → 核心利润率 → 营业利润率 → EBITDA 利润率 → 归属净利率 → 归属普通股股东净利率。</li><li>看资产结构识别行业属性：固定资产总资产占比不到 10%（轻资产）、应收款项总资产占比约 50%、自由现金流常年净流出、高负债。</li><li>按三优势筛龙头：成本优势、技术优势、品牌优势，判断谁能获得溢价与不可替代性。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>基建投资具有明显逆周期特征（图中&quot;基建投资逆周期特征明显&quot;，广义基建投资累计同比与 GDP 当季同比对照，时间轴约 2004-11 至 2019-11）。</li><li>建筑行业基本特征是轻资产：固定资产（厂房、机械设备、办公楼）总资产占比不到 10%。</li><li>建筑行业应收款项（应收票据、应收账款、存货——已完工未结算、长期应收款）总资产占比约 50%。</li><li>无论是 EPC 还是 PPP 模式，业务正常开展均需要建设方进行垫资，因此建筑行业的自由现金流常年净流出。</li><li>高负债是建筑行业的特征之一（资产负债率图示区间，中信建筑约 2008-2018 年在 75%-81% 附近波动）。</li><li>EPC 业务付款节点：进度款 60-70%、结算款 80-95%、质量保证金 5%-10%（截图模糊处按可见数字保留）。</li><li>建筑子行业景气度迥然不同——房建、装饰、公路、铁路、园林、钢结构、化学工程、市政、石油工程处于不同订单周期位置。</li><li>订单是收入增长的前置指标，新签增速往往领先收入增速 2-4 个季度。</li><li>订单收入保障比与资金杠杆两个比值越大越好（建筑业绩验证的核心指标）。</li><li>盈利能力需从毛利率逐层拆到归属普通股股东净利率，并用收现比-付现比、经营性现金流净额/净利润验证盈利质量。</li><li>行业研究要&quot;从高景气度的行业中寻找最具发展潜力的公司&quot;，最终落到买卖建议（截图&quot;实现价值投资&quot;）。</li><li>建筑行业多维度分析结论链：股东背景、技术资质、行业格局共同决定公司定位（国资/民企、总承包特级/专业一级、全国布局/深耕当地）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>价值投资导向：研究闭环的终点是&quot;实现价值投资&quot;——既服务产业投资决策咨询，也服务股票买卖建议。</li><li>景气度优先：先判断行业景气度与周期趋势（自上而下 / PEST / 生命周期 / 订单周期），再在其中选公司。</li><li>盈利质量优先：不只看利润表增速，更用现金流（收付现比差、折现能力）、占款（资金杠杆）、订单保障（订单收入保障比）交叉验证。</li><li>比较中定价：横向与国内甚至全球同业比较，判断公司合理内在价值。</li><li>分层配置思路：按股东背景、资质等级、行业格局（全国布局/深耕当地）、核心竞争力（成本/技术/品牌）对公司分层筛选。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;行业研究的目的是实现价值投资：1）给产业投资提供决策咨询，2）为股票投资提供买卖建议。&quot;</div><div class="q">&quot;从高景气度的行业中寻找最具发展潜力的公司。&quot;</div><div class="q">&quot;无论是 EPC 还是 PPP 模式，业务正常开展均需要建设方进行垫资，因此，建筑行业的自由现金流常年净流出。&quot;</div><div class="q">&quot;供需决定盈利空间，格局决定盈利分布。&quot;</div><div class="q">&quot;订单是收入增长的前置指标，新签增速往往领先收入增速 2-4 个季度，注意新签的结构变化和区域变化。&quot;</div><div class="q">&quot;公司选择：为何选择这家公司，是自上而下宏观推动，还是自下而上事件催化？&quot;</div></div></section><section class="blk card reveal"><h2>\u25c6 课件图表索引 <span class="en">Chart Index · 21 张</span></h2><div class="tbl-wrap"><table><thead><tr><th>截图文件</th><th>内容</th></tr></thead><tbody><tr><td style="font-family:var(--mono);font-size:11px">截图文件</td><td>图表/页面</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.47.07.png</td><td>课程封面</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.48.08.png</td><td>行研研究的目的（阶梯图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.49.03.png</td><td>行研报告标准模型（六边形）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.51.26.png</td><td>建筑需求之一：基建（多图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.52.51.png</td><td>建筑工程 EPC 业务模式流程图</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.54.31.png</td><td>建筑行业特征（三图）</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.56.20.png</td><td>PEST 分析</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 16.57.53.png</td><td>波特五力模型</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.02.52.png</td><td>行业公司研究的视角</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.04.59.png</td><td>研究的通用方法</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.06.58.png</td><td>举例：公司定性分析框架</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.10.29.png</td><td>建筑行业多维度分析</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.11.29.png</td><td>行业公司研究的角度</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.12.40.png</td><td>建筑子行业景气度迥然不同</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.13.53.png</td><td>行业的生命周期</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.16.04.png</td><td>如何搜集公司资料及调研公司</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.17.56.png</td><td>行业核心竞争力</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.19.56.png</td><td>业绩驱动因素分析</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.21.12.png</td><td>盈利能力分析</td></tr><tr><td style="font-family:var(--mono);font-size:11px">截屏2026-12-08 17.25.14.png</td><td>全景经济分析</td></tr></tbody></table></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>

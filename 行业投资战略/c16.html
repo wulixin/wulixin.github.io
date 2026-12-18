@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长江证券产业生命周期看行业比较</title><style>
+:root{--bg:#eef4f1;--deep:#e5eee9;--surface:#f7faf8;--elev:#fff;
+--glass:rgba(255,255,255,.74);--glass-h:rgba(255,255,255,.93);
+--bd:rgba(23,72,64,.13);--bd-h:rgba(31,122,107,.42);
+--teal:#1f7a6b;--teal-b:#12866f;--gold:#b0703a;--blue:#3d6f8e;--rose:#b4555c;
+--t1:#1a2b27;--t2:#4c605b;--muted:#7b8d88;--dim:#9daca7;
+--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+--r:16px;--rs:10px;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;
+background:var(--bg);color:var(--t1);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+background-image:linear-gradient(rgba(31,122,107,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,107,.045) 1px,transparent 1px);
+background-size:52px 52px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 78%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.32}
+.orb.a{width:460px;height:460px;background:#a8d5c8;top:-160px;left:-120px}
+.orb.b{width:380px;height:380px;background:#e6c9a8;top:32%;right:-140px}
+.orb.c{width:340px;height:340px;background:#b8d0e0;bottom:-120px;left:24%}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(18px);
+background:rgba(238,244,241,.82);border-bottom:1px solid var(--bd)}
+.nav-in{max-width:1180px;margin:0 auto;padding:11px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.3px}
+.brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1f7a6b,#12866f);
+color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-family:var(--mono)}
+.nav-l{display:flex;gap:4px;flex-wrap:wrap}
+.nav-l a{font-size:13px;color:var(--t2);padding:6px 11px;border-radius:8px;transition:.2s;font-weight:600}
+.nav-l a:hover{color:var(--teal);background:rgba(31,122,107,.08)}
+.back{margin-left:auto;font-size:12.5px;color:var(--teal);font-weight:700;padding:7px 13px;
+border:1px solid var(--bd-h);border-radius:9px;background:rgba(255,255,255,.6)}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold));
+z-index:60;transition:width .1s}
+/* hero */
+.hero{padding:132px 0 52px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;
+background:rgba(255,255,255,.72);border:1px solid var(--bd);font-size:12px;font-weight:700;
+color:var(--teal);letter-spacing:.5px;font-family:var(--mono)}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(31,122,107,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(31,122,107,0)}100%{box-shadow:0 0 0 0 rgba(31,122,107,0)}}
+.hero h1{font-size:clamp(32px,5.2vw,58px);line-height:1.16;margin:22px 0 14px;letter-spacing:-1.4px;font-weight:850}
+.hero h1 .g{background:linear-gradient(100deg,#1f7a6b,#2fa39b 45%,#b0703a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:17px;color:var(--t2);max-width:840px;line-height:1.8}
+.hero .lead b{color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:38px}
+.metric{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);padding:20px 18px;
+backdrop-filter:blur(12px);transition:var(--tr)}
+.metric:hover{background:var(--glass-h);transform:translateY(-3px);border-color:var(--bd-h)}
+.metric .num{font-family:var(--mono);font-size:32px;font-weight:800;letter-spacing:-1px;
+background:linear-gradient(120deg,var(--teal),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.metric .lab{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+/* section */
+section{padding:60px 0}
+.sec-h{margin-bottom:30px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:2px;font-weight:800;color:var(--teal);
+display:inline-flex;align-items:center;gap:9px;text-transform:uppercase}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--teal)}
+.sec-h h2{font-size:clamp(25px,3.4vw,36px);margin:12px 0 8px;letter-spacing:-.8px;font-weight:850}
+.sec-h h2 span{color:var(--teal)}
+.sec-h p{color:var(--t2);max-width:900px;font-size:14.5px}
+.card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(12px)}
+/* OS layers */
+.os{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.os-layer{padding:22px 18px;position:relative;overflow:hidden}
+.os-layer .ln{font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:800;letter-spacing:1px}
+.os-layer h3{font-size:17px;margin:9px 0 8px;font-weight:800}
+.os-layer p{font-size:12.5px;color:var(--t2);line-height:1.65}
+.os-layer .tag{display:inline-block;margin-top:10px;font-size:11px;font-family:var(--mono);
+padding:3px 8px;border-radius:6px;background:rgba(31,122,107,.1);color:var(--teal);font-weight:700}
+.os-layer::after{content:'\2192';position:absolute;right:-9px;top:50%;transform:translateY(-50%);
+color:var(--teal);font-size:19px;font-weight:800;z-index:2}
+.os-layer:last-child::after{display:none}
+/* triad */
+.triad{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tri{padding:26px 24px;border-top:4px solid var(--teal)}
+.tri:nth-child(2){border-color:var(--gold)}
+.tri:nth-child(3){border-color:var(--rose)}
+.tri .ico{font-size:26px}
+.tri h3{font-size:20px;margin:8px 0 4px;font-weight:850}
+.tri .en{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.tri p{font-size:13px;color:var(--t2);margin-top:12px}
+.tri ul{list-style:none;margin-top:14px}
+.tri li{font-size:12.5px;color:var(--t2);padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--bd)}
+.tri li::before{content:'\25B8';position:absolute;left:0;color:var(--teal)}
+/* matrix table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--bd)}
+table{width:100%;border-collapse:collapse;background:var(--glass);font-size:12.5px}
+th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{background:rgba(31,122,107,.08);color:var(--teal);font-weight:800;font-size:11.5px;
+letter-spacing:.6px;text-transform:uppercase;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.55)}
+td .org{font-weight:750;color:var(--t1)}
+.chip-s{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+font-family:var(--mono);color:#fff}
+/* archive */
+.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:240px;padding:12px 16px 12px 42px;border-radius:11px;border:1px solid var(--bd);
+background:var(--glass);font-size:14px;color:var(--t1);outline:none;position:relative;font-family:inherit}
+.search:focus{border-color:var(--bd-h);box-shadow:0 0 0 3px rgba(31,122,107,.09)}
+.search-wrap{position:relative;flex:1;min-width:240px}
+.search-wrap::before{content:'\2315';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px}
+.kbd{font-family:var(--mono);font-size:10px;background:var(--bg-deep);border:1px solid var(--bd);
+border-radius:5px;padding:2px 6px;color:var(--muted)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:800}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:6px 13px;border-radius:8px;border:1px solid var(--bd);background:var(--glass);
+font-size:12.5px;font-weight:700;color:var(--t2);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--bd-h)}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.course{background:var(--glass);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;
+backdrop-filter:blur(12px);transition:var(--tr);align-self:start}
+.course:hover{border-color:var(--bd-h);box-shadow:0 10px 30px rgba(23,72,64,.08)}
+.course-h{padding:18px 19px;cursor:pointer;display:flex;gap:13px;align-items:flex-start}
+.course-h:hover{background:rgba(255,255,255,.45)}
+.cnum{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;min-width:32px;height:32px;
+border-radius:9px;display:grid;place-items:center;flex:none}
+.cmeta{flex:1;min-width:0}
+.cmeta .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmeta h3{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
+.cmeta .org{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+.arrow{color:var(--muted);font-size:13px;transition:.25s;flex:none;margin-top:6px}
+.course.open .arrow{transform:rotate(90deg)}
+.course-b{display:none;padding:0 19px 19px;border-top:1px solid var(--bd)}
+.course.open .course-b{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.thesis{font-size:12.5px;color:var(--t2);line-height:1.75;padding:13px 0;border-bottom:1px solid var(--bd)}
+.mini{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+.mini .row{font-size:12px;color:var(--t2)}
+.mini .row b{display:inline-block;font-family:var(--mono);font-size:10px;color:#fff;
+padding:2px 7px;border-radius:5px;margin-right:7px;font-weight:800}
+.mini .row span{line-height:1.6}
+.more{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;color:var(--teal);
+padding:7px 13px;border:1px solid var(--bd-h);border-radius:8px;background:rgba(255,255,255,.6)}
+.more:hover{background:var(--teal);color:#fff}
+/* toolbox */
+.box-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{padding:22px}
+.box h3{font-size:15.5px;margin-bottom:12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.box ul{list-style:none}
+.box li{font-size:12.5px;color:var(--t2);padding:5px 0 5px 15px;position:relative;line-height:1.6}
+.box li::before{content:'\25AA';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+/* compass */
+.compass{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.rule{padding:22px}
+.rule h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.rule ol{list-style:none;counter-reset:r}
+.rule li{counter-increment:r;position:relative;padding:8px 0 8px 34px;font-size:12.5px;color:var(--t2);border-top:1px solid var(--bd)}
+.rule li::before{content:counter(r);position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:6px;
+background:rgba(31,122,107,.12);color:var(--teal);font-family:var(--mono);font-size:11px;font-weight:800;display:grid;place-items:center}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.q{padding:18px 20px;font-size:13px;color:var(--t2);line-height:1.7;position:relative;border-left:3px solid var(--gold)}
+.q::before{content:'\201C';position:absolute;top:-4px;right:12px;font-size:44px;color:rgba(176,112,58,.14);font-family:Georgia,serif}
+.q .src{display:block;margin-top:8px;font-size:11px;color:var(--muted);font-family:var(--mono)}
+/* single course page */
+.sc-hero{padding:118px 0 34px}
+.sc-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.sc-num{font-family:var(--mono);font-size:15px;font-weight:800;color:#fff;padding:10px 14px;border-radius:11px}
+.sc-hero h1{font-size:clamp(24px,3.6vw,40px);line-height:1.28;letter-spacing:-.8px;font-weight:850;margin-bottom:10px;flex:1;min-width:280px}
+.sc-thesis{padding:20px 24px;font-size:15px;line-height:1.85;color:var(--t1);border-left:4px solid var(--teal);margin-top:20px}
+.blk{margin-bottom:16px;padding:24px 26px}
+.blk h2{font-size:19px;font-weight:850;margin-bottom:16px;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
+.blk h2 .en{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.lst{list-style:none;counter-reset:it}
+.lst li{counter-increment:it;position:relative;padding:9px 0 9px 36px;font-size:13.5px;color:var(--t2);
+line-height:1.75;border-top:1px solid var(--bd)}
+.lst li:first-child{border-top:none}
+.lst li::before{content:counter(it,decimal-leading-zero);position:absolute;left:0;top:11px;
+font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--teal)}
+.chain{font-family:var(--mono);font-size:12.5px}
+.chain li{padding:5px 0 5px 30px;color:var(--t2);border:none}
+.chain li.hi{color:var(--t1);font-weight:800}
+.chain li::before{content:'\2514';color:var(--gold);font-size:11px}
+.play3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.play-col{padding:18px;border-radius:var(--rs);background:rgba(255,255,255,.5);border:1px solid var(--bd)}
+.play-col h3{font-size:14px;font-weight:850;margin-bottom:11px;padding-bottom:9px;border-bottom:2px solid var(--teal)}
+.play-col:nth-child(2) h3{border-color:var(--gold)}
+.play-col:nth-child(3) h3{border-color:var(--rose)}
+.play-col ol{list-style:none;counter-reset:p}
+.play-col li{counter-increment:p;position:relative;font-size:12px;color:var(--t2);line-height:1.7;
+padding:7px 0 7px 24px;border-top:1px solid var(--bd)}
+.play-col li::before{content:counter(p);position:absolute;left:0;top:8px;font-family:var(--mono);
+font-size:10px;font-weight:800;color:var(--teal)}
+.quote-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ft{padding:34px 0 60px;text-align:center;color:var(--muted);font-size:12px}
+.ft a{color:var(--teal);font-weight:700}
+@media(max-width:860px){.os,.triad,.compass,.play3{grid-template-columns:1fr}
+.os-layer::after{display:none}.nav-l{display:none}.hero h1{font-size:34px}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}.reveal.vis{opacity:1;transform:none}</style></head><body><canvas id="net"></canvas><div class="grid-bg"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="progress"></div><nav class="nav" id="nav"><div class="nav-in"><a class="brand" href="../index.html"><i>W</i><span>行业投资战略研究中心</span></a><div class="nav-l"><a href="../industry-strategy-center.html#overview">总览</a><a href="../industry-strategy-center.html#os">操作系统</a><a href="../industry-strategy-center.html#matrix">战略矩阵</a><a href="../industry-strategy-center.html#archive">课程库</a><a href="../industry-strategy-center.html#toolbox">方法工具</a><a href="../industry-strategy-center.html#compass">配置罗盘</a></div><a class="back" href="../industry-strategy-center.html">\2190 返回总览</a></div></nav><div class="wrap"><section class="sc-hero reveal"><div class="sc-head"><div class="sc-num" style="background:#3d6f8e">NO.16</div><h1>长江证券产业生命周期看行业比较</h1></div><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px"><span class="chip-s" style="background:#3d6f8e">方法论</span></div><div class="sc-thesis">以&quot;从总量到结构、从需求到供给&quot;为主线，用产业生命周期（营业收入增速 × 资本开支增速）框架，在结构市场下做供需结合的行业比较，重点识别&quot;成长的赛道&quot;&quot;龙头的进阶&quot;&quot;出清的末期（磨底）&quot;的细分行业。</div></section><section class="blk card reveal" style="padding:0"><div style="padding:24px 26px"><h2>\u25c6 核心理论 <span class="en">Core Theories · 8 条</span></h2><ol class="lst"><li>总量经济阶段（本世纪初—2015年）需求驱动：从本世纪初到2015年，总量驱动型经济发展的特征十分明显；本世纪初至2010年，无论是工业还是服务业，多数细分领域均是供不应求的状态；数据上体现为企业盈利高位、产业格局分散、需求驱动供给；落脚资本市场，需求端逻辑决定了2000年到2010年周期品及制造业的强势。</li><li>供需关系决定板块景气特征：2010年前消费品景气度本并不差，但周期板块景气更热，呈现显著的板块性特征；2011—2013年周期板块整体景气下行，大部分消费领域在互联网和消费升级驱动下景气度维持较高；2014—2016年消费板块景气度仍不错，但医药及信息技术景气度更突出。</li><li>2015年是分水岭：总量经济向结构市场转变，供给侧的影响在各行业都明显上升，大开大合的板块轮动或将在这一阶段成为过去时；核心原因是经济总量变化的影响力弱于产业结构变化对行业配置的影响，需求逻辑向供给侧平衡。</li><li>板块效应弱化、细分差异化显现：2015年后顺周期板块受损经济下行，但走出了水泥、挖机、重卡等细分行业机会；消费景气度虽平稳但显著弱于医药和信息技术，然而白酒、白电等细分行业依然表现突出；这些细分行业的龙头公司在板块逻辑受损下创造了丰厚的超额回报。</li><li>供需结合避免错失格局改善行业：供给侧权重提升意味着较多行业开始呈现竞争格局改善；一旦某个行业（不仅仅是顺周期领域）供求关系逐渐稳定、释放供给的难度提升，就不能再从传统产业链驱动因子的角度去思考投资机会；竞争格局良好、供需紧平衡的细分行业，在产能不再扩张时，即使需求增速下行，只要需求依然是正增长，龙头企业均能有不错的盈利。</li><li>产业生命周期四阶段框架（图16）：以营业收入增速为横轴、资本开支增速为纵轴，划分&quot;成长的赛道&quot;&quot;行业在洗牌&quot;&quot;出清的末期&quot;&quot;稳态成熟期&quot;，核心路径是&quot;龙头的进阶&quot;。</li><li>生命周期与分析方法的匹配：2010年前经济上行、供不应求，大部分板块处于&quot;初创期&quot;及&quot;成长期&quot;；2010—2015年传统行业步入&quot;过剩期&quot;，多数原材料及工业细分领域收入增速与资本开支双降——这两种情景下，自上而下分析总需求变化及产业链驱动分析行之有效；2015年后多数细分领域经济效益下降、行业洗牌在所难免，但部分行业竞争格局显著改善、迈入&quot;成熟期&quot;，龙头对上下游议价能力或有提升，经营能力、现金流状态进一步改善。</li><li>周期定位指导配置节奏：中期思维关注成长赛道期、龙头进阶期的行业，跟踪出清末期；短期关注&quot;成长赛道期&quot;和&quot;龙头进阶期&quot;的细分领域；中期看出清末期细分行业未来或将出现供给端逻辑，逐渐进入龙头进阶期。</li></ol></div></section><section class="blk card reveal"><h2>\u25c6 分析框架 <span class="en">Analytical Framework · 25 节点</span></h2><ol class="lst chain"><li class="hi">第一层：从总量到结构，从需求到供给（PART 01）</li><li>　总量经济下，行业比较关注需求端的变化</li><li>　　2010年前：供不应求 → 企业盈利高位、产业格局分散、需求驱动供给 → 周期品及制造业强势</li><li>　　2010—2015年：总量供给过剩、经济增速下降（图1，关键节点）</li><li>　　当下的经济环境与99-02年的环境类似，产业转型期（图2，关键节点）</li><li class="hi">第二层：行业比较逻辑——从板块到细分（PART 02）</li><li class="hi">　2015年前需求驱动，2015年后供给权重提升（关键节点：2015年）</li><li>　2015年前：大板块轮动显著（板块景气热度表：能源61.66%、材料71.94%、工业67.73%等）</li><li>　2015年后：板块效应弱化、细分差异化显现（图10：材料/工业/可选消费 → 水泥、玻璃、钢、铝；工程机械、农用机械、印刷包装机械、电机；家具、汽车零部件、厨电等）</li><li>　图11/12/13：顺周期、消费、医疗科技板块2010年至今景气热度 → 2015年后分化加剧</li><li class="hi">第三层：用产业生命周期定位不同行业所处的状态（PART 03）</li><li>　从跟踪需求到供需结合（图14水泥与钢铁盈利、图15龙头ROE(TTM)）</li><li class="hi">　产业生命周期阶段划分（图16，核心框架图）</li><li>　　横轴：营业收入增速；纵轴：资本开支增速</li><li>　　象限①成长的赛道（右上）｜象限②行业在洗牌（左上）</li><li>　　象限③出清的末期（左下）｜象限④稳态成熟期（右下）</li><li class="hi">　　关键节点：龙头的进阶（左下→右上的进阶箭头）</li><li>　典型行业生命周期轨迹（图17—22）</li><li>　　成长的赛道：IT服务（2005→2019）</li><li>　　行业在洗牌：专业连锁（2005→2013）</li><li>　　龙头的进阶：白酒（2005→2019）</li><li>　　成长→行业洗牌：LED（2005→2019）</li><li>　　出清的末期：行业名截图模糊（标注约2019/2009）</li><li>　　稳态成熟期：火电（2019）</li><li>　配置落点（表2）：成长的赛道 / 龙头的进阶 / 出清的末期（磨底）×2列</li></ol></section><section class="blk card reveal"><h2>\u25c6 研究方法与工具 <span class="en">Research Methods · 17 条</span></h2><ol class="lst"><li>数据源：Wind（万得）；长江证券研究所。</li><li>核心指标：营业收入增速（营收增速，%）；资本开支增速（%）；净资产收益率ROE(TTM)；景气热度/景气度（板块与细分行业）；企业盈利、产业格局（分散/集中）、供求关系、供需紧平衡；水泥/钢铁行业盈利（图14双轴，左轴水泥、右轴钢铁，截图模糊）；GDP及宏观序列（图2：GDP同比、GDP平减指数等，指标名截图模糊）。</li><li>模型/方法：</li><li>　产业生命周期阶段划分模型：营收增速 × 资本开支增速四象限定位（图16）。</li><li>　行业轨迹法：将细分行业历史&quot;营收增速—资本开支增速&quot;散点连成轨迹（水泥制造、IT服务、白酒、LED、火电等），观察阶段迁移。</li><li>　自上而下总需求变化分析 + 产业链驱动因子分析（适用于2015年前）。</li><li>　供需结合分析：供求关系趋稳 + 释放供给难度提升 → 竞争格局改善判断。</li><li>　龙头进阶判断：行业成熟后龙头议价能力提升 → 经营能力、现金流改善 → ROE平稳较优。</li><li>验证方式：</li><li>　图14水泥与钢铁行业盈利走势互证；</li><li>　图15传统制造业龙头 vs 行业整体ROE(TTM)对比（龙头平稳且较优）；</li><li>　图11—13顺周期/消费/医疗科技板块2010年至今景气热度长期序列，验证2015年后分化；</li><li>　表2结合行业组判断，阴影部分为&quot;可持续跟踪的细分行业&quot;。</li><li>口径说明：</li><li>　时间口径：2010年前、2010—2015年、2011—2013年、2014—2016年、2016年至今、2015年后；</li><li>　行业分类口径：一级行业 + 三级行业（保留&quot;Ⅲ&quot;等罗马数字后缀，如&quot;汽车零部件Ⅲ&quot;&quot;水泥制造Ⅲ&quot;&quot;IT服务&quot;）；</li><li>　图中年份标注：2005、2009、2013、2019等（轨迹起点/终点）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资战略 · 战术 · 战法 <span class="en">Strategy / Tactics / Execution</span></h2><div class="play3"><div class="play-col"><h3>战略 · 方向级 (6)</h3><ol><li>行业比较主线从&quot;需求端&quot;转向&quot;供需结合&quot;，从总量思维转向结构思维。</li><li>以产业生命周期阶段作为行业比较的顶层坐标，定位各行业处于成长赛道/洗牌/出清末期/稳态成熟期。</li><li>把&quot;龙头的进阶&quot;作为核心超额收益来源：竞争格局改善、供需紧平衡的细分行业，龙头在需求正增长下即可实现不错盈利。</li><li>放弃大开大合的板块轮动思维（2015年后板块效应弱化），下沉到细分领域寻找差异化机会。</li><li>中期视角：关注成长赛道期、龙头进阶期行业，持续跟踪出清末期（磨底）行业。</li><li>避免错失格局改善行业：供求关系趋稳、供给释放难度提升时，不再沿用传统产业链驱动因子框架。</li></ol></div><div class="play-col"><h3>战术 · 赛道节奏 (5)</h3><ol><li>短期聚焦&quot;成长赛道期&quot;与&quot;龙头进阶期&quot;细分领域（表2第一、二列）。</li><li>中期布局&quot;出清的末期（磨底）&quot;细分行业，等待供给端逻辑出现、向龙头进阶期迁移。</li><li>赛道切换节奏参照2015年分水岭：2015年前顺周期/板块轮动占优，2015年后细分赛道（水泥、挖机、重卡、白酒、白电、医药、信息技术）占优。</li><li>以&quot;营收增速—资本开支增速&quot;轨迹迁移作为赛道状态切换的跟踪信号（如LED从成长赛道进入行业洗牌）。</li><li>结合行业组判断，对表2阴影标注的细分行业做&quot;可持续跟踪&quot;优先级排序。</li></ol></div><div class="play-col"><h3>战法 · 信号动作 (7)</h3><ol><li>信号：营收增速上行 + 资本开支增速下行/低位 → 供给出清、&quot;出清的末期&quot;或&quot;龙头的进阶&quot;；动作：关注/布局龙头。</li><li>信号：营收增速与资本开支增速双升且高位 → &quot;成长赛道&quot;；动作：跟踪景气热度。</li><li>信号：产能不再扩张但需求仍正增长 → 供需紧平衡；动作：持有龙头，不因需求增速下行而离场。</li><li>信号：行业龙头ROE(TTM)平稳且优于行业整体（图15） → 验证龙头进阶；动作：确认持有。</li><li>信号：细分景气热度上行而所属板块景气走弱（图10板块内部分化） → 动作：下沉细分、配置强势三级行业。</li><li>信号：供求关系趋稳、释放供给难度提升 → 动作：切换至供需结合框架重估，不再仅用传统产业链驱动因子。</li><li>风险控制：2015年后大开大合板块轮动或不再奏效，避免以板块贝塔替代细分阿尔法。</li></ol></div></div></section><section class="blk card reveal"><h2>\u25c6 核心观点 <span class="en">Core Views · 12 条</span></h2><ol class="lst"><li>从本世纪初到2015年，总量驱动型经济发展特征十分明显；本世纪初至2010年多数细分领域供不应求。</li><li>2000年到2010年，需求端逻辑决定了周期品及制造业的强势（图1）。</li><li>2010—2015年，总量供给过剩、经济增速下降；图1注释含&quot;技术进步叠加消费升级、互联网繁荣、消费品趋势&quot;（部分文字截图模糊）。</li><li>当下的经济环境与99-02年的环境类似，处于产业转型期（图2）。</li><li>2015年前板块轮动显著：2010年前能源61.66%、材料71.94%、工业67.73%；2011—2013年可选消费56.29%、日常消费59.83%；2014—2016年医疗保健67.39%、信息技术62.72%；2016年至今信息技术70.22%、医疗保健60.36%、可选消费50.44%。</li><li>2016年至今能源景气热度降至23.56%（2010年前61.66%），信息技术升至70.22%（2010年前31.68%）。</li><li>2015年后经济总量变化的影响力弱于产业结构变化对行业配置的影响，需求逻辑向供给侧平衡（图10）。</li><li>2015年后顺周期板块受损经济下行，但走出水泥、挖机、重卡等细分机会；白酒、白电等细分行业依然突出（图11—13）。</li><li>结构市场上，竞争格局良好、供需紧平衡的细分行业，产能不再扩张时即使需求增速下行，只要需求依然是正增长，龙头企业均能有不错盈利（图14、图15）。</li><li>产业生命周期四阶段：成长的赛道、行业在洗牌、出清的末期、稳态成熟期，核心路径为&quot;龙头的进阶&quot;（图16）。</li><li>国内较多细分领域处于&quot;出清的末期&quot;和&quot;行业洗牌期&quot;，与过去数年的供给侧改革、金融去杠杆相关（表2页）。</li><li>案例水泥制造：轨迹自营收增速约20%、资本开支增速约10%起步，升至营收增速90%以上、资本开支增速70%—90%区间，终点红点约在营收增速95%、资本开支增速77%（读图估计，截图模糊，仅供参考）。</li></ol></section><section class="blk card reveal"><h2>\u25c6 投资哲学与配置启示 <span class="en">Investment Philosophy</span></h2><ol class="lst"><li>从&quot;需求单因子&quot;转向&quot;供需结合&quot;：在传统产业链驱动因子之外增加供给格局维度。</li><li>从板块贝塔转向细分阿尔法：2015年后板块效应弱化，下沉到三级行业。</li><li>以产业生命周期为配置时钟：成长赛道（进攻）—龙头进阶（核心持仓）—出清末期磨底（左侧布局）—稳态成熟期（现金流属性，课件未明确展开）。</li><li>龙头优先：竞争格局改善 + 供需紧平衡 + 议价能力提升 + ROE平稳较优 → 龙头超额回报。</li><li>跟踪机制：用营收增速与资本开支增速双指标持续跟踪行业阶段迁移；结合行业组判断维护可持续跟踪池（表2阴影）。</li><li>节奏：短期抓成长赛道与龙头进阶，中期跟踪出清末期向龙头进阶的迁移。</li><li>隐含风险：板块轮动策略在2015年后或失效；需求正增长是龙头盈利的前提条件。</li></ol></section><section class="blk card reveal"><h2>\u25c6 核心金句 <span class="en">Key Quotes</span></h2><div class="quote-list"><div class="q">&quot;总量经济下，行业比较关注需求端的变化。&quot;</div><div class="q">&quot;2015年前需求驱动，2015年后供给权重提升。&quot;</div><div class="q">&quot;总量经济向结构市场转变、供给侧的影响在各行业都明显上升，导致大开大合的板块轮动或将在这一阶段成为过去时。&quot;</div><div class="q">&quot;在结构市场上，部分竞争格局良好、供需紧平衡的细分行业，在产能不再扩张时，即使需求增速下行，但只要需求依然是正增长，龙头企业均能有不错的盈利。&quot;</div><div class="q">&quot;中期思维：关注成长赛道期、龙头进阶期的行业，跟踪出清末期；短期来看，关注&#x27;成长赛道期&#x27;和&#x27;龙头进阶期&#x27;的细分领域。&quot;</div><div class="q">&quot;一旦某个行业（不仅仅是顺周期领域）供求关系开始逐渐稳定，同时释放供给的难度提升，这些行业或许就不能再从传统产业链驱动因子的角度去思考投资机会。&quot;</div></div></section><div class="ft">SAC 行业研究框架系列课程 · 结构化知识库 · <a href="../industry-strategy-center.html">返回总览</a></div></div><script>
+(function(){var c=document.getElementById('net');if(!c)return;var x=c.getContext('2d'),W,H,pts=[];
+function rsz(){W=c.width=innerWidth;H=c.height=innerHeight;pts=[];for(var i=0;i<Math.min(70,W*H/18000);i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28})}
+rsz();addEventListener('resize',rsz);
+function loop(){x.clearRect(0,0,W,H);for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fillStyle='rgba(31,122,107,.35)';x.fill();
+for(var j=i+1;j<pts.length;j++){var q=pts[j],d=(p.x-q.x)**2+(p.y-q.y)**2;
+if(d<16000){x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.strokeStyle='rgba(31,122,107,'+(.13-d/160000)+')';x.lineWidth=.7;x.stroke()}}}
+requestAnimationFrame(loop)}loop();
+var pg=document.querySelector('.progress');addEventListener('scroll',function(){var h=document.documentElement;
+pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el)});
+})();
+</script></body></html>
